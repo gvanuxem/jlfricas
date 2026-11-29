@@ -1,6 +1,4 @@
-# Test it in jlFriCAS using the )read command: )read Pari.jl
 # libpari is required on your system. See your package manager.
-# AI helped generated. Will possibly break jlFriCAS (segmentation fault).
 
 module LibPari
 
@@ -174,8 +172,6 @@ end
 
 # --- Example Usage ---
 function run_examples()
-    println("Initializing PARI...")
-    pari_init(4 * 1024 * 1024, 500000)
 
     try
         # --- Example 1: `eval_str` ---
@@ -250,12 +246,13 @@ function run_examples()
 
     finally
         println("\nClosing PARI library...")
-        #pari_close()
+        # pari_close()
     end
 end
 
 end # module LibPari
 
 # Run the examples
-LibPari.run_examples()
-
+#LibPari.run_examples()
+println("Initializing PARI...")
+LibPari.pari_init(4 * 1024 * 1024, 500000)

@@ -18,6 +18,7 @@ stamp-databases:
 stamp: $(fricas_target_libdir)/summary \
 		$(fricas_target_libdir)/copyright \
 		$(fricas_target_libdir)/credits \
+		$(fricas_target_libdir)/Pari.jl \
 		$(fricas_target_bindir)/fricas \
 		$(fricas_target_bindir)/fricas-readline \
 		$(fricas_target_bindir)/jlfricas \
@@ -61,6 +62,11 @@ $(fricas_target_libdir)/SPADEDIT: $(srcdir)/SPADEDIT
 	cp $< $@
 	chmod +x $@
 
+$(fricas_target_libdir)/Pari.jl:
+	if test -f $(srcdir)/Pari.jl ; then \
+		cp $(srcdir)/Pari.jl $(fricas_target_libdir)/ ; \
+	fi ;
+
 $(fricas_target_libdir)/command.list: $(srcdir)/gen-cpl.lisp \
    stamp-databases
 	echo ")read $(abs_srcdir)/gen-cpl.lisp" > gen-cpl.in
@@ -91,3 +97,4 @@ clean-local:
 	-rm -f gen-cpl.in gen-cpl.$(FASLEXT) gen-cpl.data
 
 distclean-local: clean-local
+	-rm -f Pari.jl

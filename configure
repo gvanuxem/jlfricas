@@ -7762,6 +7762,20 @@ esac
 fi
 
 
+
+# Check whether --with-julia-config was given.
+if test ${with_julia_config+y}
+then :
+  withval=$with_julia_config; JULIA_WRAP_SO_TARGET=julia_wrap_so
+             JULIA_CPPFLAGS=$(julia $withval --cflags)
+             JULIA_LDFLAGS=$(julia $withval --ldflags)
+             JULIA_LIB=$(julia $withval --ldlibs)
+             JULIA_LIBDIR=$(julia -e 'print(joinpath(Sys.BINDIR, "../lib/"))')
+
+fi
+
+
+
 ## Check if Julia is really compatible with the Lisp flavour
 ## and add the Lisp requirements, if any
 
@@ -7810,11 +7824,9 @@ fi
 
 
    test -n "$JULIA" || as_fn_error $? "'julia' not found in $PATH" "$LINENO" 5
-    if test "$fricas_lisp_flavor" = 'GNU Common Lisp (GCL)' ; then
-        JULIA_LISP_REQUIREMENTS=""
-        true
-    elif test "$fricas_lisp_flavor" = SBCL ; then
+    if test "$fricas_lisp_flavor" = SBCL ; then
         JULIA_LISP_REQUIREMENTS="(require :asdf)(require :sb-concurrency)"
+        cp contrib/Pari.jl src/etc/
         true
     elif test "$fricas_lisp_flavor" = 'Clozure Common Lisp' ; then
         case $(uname -m) in
@@ -7826,6 +7838,7 @@ else case e in #(
   e) JULIA_LISP_REQUIREMENTS="(require :asdf)(require :queues)" ;;
 esac
 fi
+              cp contrib/Pari.jl src/etc/
             ;;
         *)
             as_fn_error $? "Julia support is only valid with Clozure CL on AMD/Intel
@@ -7835,19 +7848,6 @@ fi
         as_fn_error $? "Julia support is only valid with SBCL or Clozure CL" "$LINENO" 5
     fi
 fi
-
-
-# Check whether --with-julia-config was given.
-if test ${with_julia_config+y}
-then :
-  withval=$with_julia_config; JULIA_WRAP_SO_TARGET=julia_wrap_so
-             JULIA_CPPFLAGS=$(julia $withval --cflags)
-             JULIA_LDFLAGS=$(julia $withval --ldflags)
-             JULIA_LIB=$(julia $withval --ldlibs)
-             JULIA_LIBDIR=$(julia -e 'print(joinpath(Sys.BINDIR, "../lib/"))')
-
-fi
-
 
 # Now Check that Common Lisp requirements are available.
 

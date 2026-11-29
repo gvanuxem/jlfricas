@@ -127,6 +127,7 @@ src/doc/util.ht
 src/doc/viewports
 
 src/etc/gen-cpl.in
+src/etc/Pari.jl
 
 src/interp/database.date
 

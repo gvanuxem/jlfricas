@@ -968,33 +968,6 @@ AC_ARG_ENABLE([mathlink],
   )]
 )
 
-## Check if Julia is really compatible with the Lisp flavour
-## and add the Lisp requirements, if any
-
-if test -n "$JULIA_WRAP_SO_TARGET" ; then
-    FRICAS_CHECK_PROG([JULIA], [julia], ['julia' not found in $PATH])
-    if test "$fricas_lisp_flavor" = 'GNU Common Lisp (GCL)' ; then
-        JULIA_LISP_REQUIREMENTS=""
-        true
-    elif test "$fricas_lisp_flavor" = SBCL ; then
-        JULIA_LISP_REQUIREMENTS="(require :asdf)(require :sb-concurrency)"
-        true
-    elif test "$fricas_lisp_flavor" = 'Clozure Common Lisp' ; then
-        case $(uname -m) in
-            arm*|i386|i486|i586|i686|x86_64)
-            AS_IF([test x"$USE_QUICKLISP" = xyes],
-              [JULIA_LISP_REQUIREMENTS="(load \"$QUICKLISPPATH/setup.lisp\")(require :queues)"],
-              [JULIA_LISP_REQUIREMENTS="(require :asdf)(require :queues)"])
-            ;;
-        *)
-            AC_MSG_ERROR([Julia support is only valid with Clozure CL on AMD/Intel
-                       or ARM processors])
-        esac
-    else
-        AC_MSG_ERROR([Julia support is only valid with SBCL or Clozure CL])
-    fi
-fi
-
 AC_ARG_WITH([julia-config],
             [AS_HELP_STRING([--with-julia-config=PATH],
                     [use julia-config.jl script path given instead of the default one
@@ -1005,6 +978,33 @@ AC_ARG_WITH([julia-config],
              JULIA_LIB=$(julia $withval --ldlibs)
              JULIA_LIBDIR=$(julia -e 'print(joinpath(Sys.BINDIR, "../lib/"))')
              ])
+
+
+## Check if Julia is really compatible with the Lisp flavour
+## and add the Lisp requirements, if any
+
+if test -n "$JULIA_WRAP_SO_TARGET" ; then
+    FRICAS_CHECK_PROG([JULIA], [julia], ['julia' not found in $PATH])
+    if test "$fricas_lisp_flavor" = SBCL ; then
+        JULIA_LISP_REQUIREMENTS="(require :asdf)(require :sb-concurrency)"
+        cp contrib/Pari.jl src/etc/
+        true
+    elif test "$fricas_lisp_flavor" = 'Clozure Common Lisp' ; then
+        case $(uname -m) in
+            arm*|i386|i486|i586|i686|x86_64)
+            AS_IF([test x"$USE_QUICKLISP" = xyes],
+              [JULIA_LISP_REQUIREMENTS="(load \"$QUICKLISPPATH/setup.lisp\")(require :queues)"],
+              [JULIA_LISP_REQUIREMENTS="(require :asdf)(require :queues)"])
+              cp contrib/Pari.jl src/etc/
+            ;;
+        *)
+            AC_MSG_ERROR([Julia support is only valid with Clozure CL on AMD/Intel
+                       or ARM processors])
+        esac
+    else
+        AC_MSG_ERROR([Julia support is only valid with SBCL or Clozure CL])
+    fi
+fi
 
 # Now Check that Common Lisp requirements are available.
 

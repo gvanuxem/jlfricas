@@ -38,6 +38,8 @@ JLObjectType() : Category == JLType() with
     ++ missing?(obj) checks whether or not obj is missing.
     jlDisplay : % -> Void
     ++ jlDisplay(v) pretty prints v (à la Julia).
+    jlPrint : % -> Void
+    ++ jlPrint(v) prints v (à la Julia).
     jlText : (%, String) -> List(String)
     ++ jlText(obj, mimest) returns the text representation of obj
     ++ as a list of String lines with mime subtype mimest, for example
@@ -127,6 +129,8 @@ JLObjectType() : Category == JLType() with
 
     jlDisplay(v) ==
       jl_call1_void_wrapped_index("display", jlId(v))$Lisp
+    jlPrint(v) ==
+      jl_call1_void_wrapped_index("println", jlId(v))$Lisp
     jlApply(func, a) ==
       defined?(func)
       junfunc(func, a)
