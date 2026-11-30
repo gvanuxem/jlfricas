@@ -4,8 +4,9 @@
 ++ Description:
 ++  Category of polynomials using the Nemo Julia package.
 NMPolynomialCategory(R : NMRing, E : OrderedAbelianMonoidSup,
-  VarSet : OrderedSet) : Category == Join(NMCommutativeRing,
-    PolynomialCategory(R, E, VarSet))
+  VarSet : OrderedSet) : Category == Join(NMRing,
+    PolynomialCategory(R, E, VarSet)) with
+      if R has CommutativeRing then NMCommutativeRing
 
 )abbrev category NUPC NMUnivariatePolynomialCategory
 ++ Author: Grégory Vanuxem
@@ -13,7 +14,7 @@ NMPolynomialCategory(R : NMRing, E : OrderedAbelianMonoidSup,
 ++ Description:
 ++  Category of univariate polynomials using the Nemo Julia package.
 NMUnivariatePolynomialCategory(R : NMRing) : Category ==
-  Join(NMCommutativeRing, UnivariatePolynomialCategory(R),
+  Join(UnivariatePolynomialCategory(R),
     NMPolynomialCategory(R, NonNegativeInteger, SingletonAsOrderedSet))
 
 )abbrev category NGPC NMGeneralizedPolynomialCategory
@@ -23,8 +24,10 @@ NMUnivariatePolynomialCategory(R : NMRing) : Category ==
 ++  Category for generalized Nemo polynomials (such as Puiseux and universal
 ++  Laurent polynomials) with rational or negative exponents.
 NMGeneralizedPolynomialCategory(R : NMRing, VarSet : OrderedSet) : Category ==
-  Join(NMCommutativeRing, PartialDifferentialRing(VarSet), RetractableTo(R)) with
-    if R has CommutativeRing then Algebra(R)
+  Join(NMRing, PartialDifferentialRing(VarSet), RetractableTo(R)) with
+    if R has CommutativeRing then
+      NMCommutativeRing
+      Algebra(R)
 
 )abbrev domain NUP NMUnivariatePolynomial
 ++ Univariate polynomial domain using the Nemo Julia package
@@ -172,12 +175,22 @@ NMUnivariatePolynomial(R : NMRing, x : Symbol):
     ++ shiftLeft(p) left shift p in-place.
     shiftRight! : (%, NNI) -> %
     ++ shiftRight(p) right shift p in-place.
+    jlNMOutput : Boolean -> Boolean
+    ++ Controls the output.
+    ++ false means FriCAS "output" when possible,
+    ++ true means default Nemo output (default is false).
     coerce   : Variable(x) -> %
     ++ coerce(x) converts the variable x to a Nemo univariate polynomial.
   Implementation ==> add
     import from JLUtilityFunctions
     import from JLStringUtilities
     jlInitialize(true)
+
+    nprint := false
+    jlNMOutput(flag) ==
+      oldnp := nprint
+      nprint := flag
+      oldnp
 
     tmp : SExpression := devaluate(R)$Lisp
     op_of_Ring : Symbol := CAR(tmp)$Lisp
@@ -389,7 +402,7 @@ NMUnivariatePolynomial(R : NMRing, x : Symbol):
         supp_temp := reductum supp_temp
       res
 
-    elt(p, at : R) : R == jbinfunc("evaluate",p,at)
+    elt(p : %, at : R) : R == jbinfunc("evaluate",p,at)
     eval(p : %, q : %) : % == compose(p, q)
     compose(p, q) ==
       jlref(concat ["compose(", getind(p),",", getind(q),",inner=:second)"])$%
@@ -400,7 +413,8 @@ NMUnivariatePolynomial(R : NMRing, x : Symbol):
     coerce(c : R) ==  jlref(concat([NUPRing,"[1](",getind(c),")"]))
     coerce(p : %) : OutputForm ==
       --outputForm(listOfTerms(p) pretend SUP, outputForm x) -- too expensive
-      str := jlRegexReplace(string(p), jlString("//"),jlString("/"))
+      str := jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
+      nprint => message(str)
       (ret := strToPoly(str)) case "failed" => message(str)
       coerce(ret)
 
@@ -488,15 +502,10 @@ NMUnivariateLaurentPolynomial(R : NMRing, x : Symbol):
     ++ range seg.
     coerce   : Variable(x) -> %
     ++ coerce(x) converts the variable x to a Nemo univariate polynomial.
-    nemoULPPrint : Boolean -> Boolean
-    ++ nemoULPPrint(bool) set the output mode. If set to false, use
-    ++ the FriCAS output mode if possible. Otherwise use the Nemo one (default).
   Implementation ==> add
     import from JLUtilityFunctions
     import from JLStringUtilities
     jlInitialize(true)
-
-    nprint := true
 
     tmp : SExpression := devaluate(R)$Lisp
     op_of_Ring : Symbol := CAR(tmp)$Lisp
@@ -514,18 +523,6 @@ NMUnivariateLaurentPolynomial(R : NMRing, x : Symbol):
     else
       jlEvalString(concat([NULPRing,"=laurent_polynomial_ring(",
         jlNMRing()$R, ",_"", string(x), "_")"])$String)
-
-    strToExpr(s : String) : Union(Expression(Fraction Integer), "failed") ==
-      jlRegexMatch?(s, jlRegex("[\[|{|O]")) => "failed"
-      str := concat("0$Expression(Fraction Integer)+", s)
-      af := parse(str)$InputForm
-      av := interpret_in_new_env(af)$InputForm
-      retractIfCan(av)$AnyFunctions1(Expression(Fraction Integer))
-
-    nemoULPPrint(b) ==
-      oldnprint := nprint
-      nprint:=b
-      oldnprint
 
     if R is NMFraction(NMInteger) then
       p : % + q : Fraction(Integer) == jbinfunc("+", p, coerce(q)@NRAT)
@@ -634,11 +631,7 @@ NMUnivariateLaurentPolynomial(R : NMRing, x : Symbol):
     coerce(i : Integer) == jlref(concat([NULPRing,"[1](",string(i),")"]))
     coerce(c : R) == jlref(concat [NULPRing,"[1](", getind(c),")"])
     coerce(p : %) : OutputForm ==
-      str := jlRegexReplace(string(p), jlString("//"),jlString("/"))
-      if nprint then message(str)
-      else
-        (ret := strToExpr(str)) case "failed" => message(str)
-        coerce(ret)
+      message jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
 
 )abbrev domain INPOLY InnerNMPolynomial
 ++ Generic sparse multivariate polynomial domain using
@@ -733,15 +726,27 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
     ++ It is determined at instantiation time.
     vectorOfTerms : % -> JLVector(%)
     ++ vectorOfTerms(p) returns the Julia vector whose elements are terms of p.
-    nemoPPrint : Boolean -> Boolean
-    ++ nemoPPrint(bool) set the output mode. If set to false (default), use
-    ++ the FriCAS output mode if possible. Otherwise use the Nemo one.
+    jlNMOutput : Boolean -> Boolean
+    ++ Controls the output.
+    ++ false means FriCAS "output" when possible,
+    ++ true means default Nemo output (default is false).
   Implementation ==> add
     import from JLUtilityFunctions
     import from JLStringUtilities
     jlInitialize(true)
 
+    strToPoly(s : String) : Union(Expression(Fraction Integer), "failed") ==
+      jlRegexMatch?(s, jlRegex("[\[|{|O]")) => "failed"
+      str := concat("0$Expression(Fraction Integer)+", s)
+      af := parse(str)$InputForm
+      av := interpret_in_new_env(af)$InputForm
+      retractIfCan(av)$AnyFunctions1(Expression(Fraction Integer))
+
     nprint := false
+    jlNMOutput(flag) ==
+      oldnp := nprint
+      nprint := flag
+      oldnp
 
     tmp : SExpression := devaluate(R)$Lisp
     op_of_Ring : Symbol := CAR(tmp)$Lisp
@@ -780,10 +785,6 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
     jlObject() == jlEvalString(concat(["string(", NUNPRing,")"]))@String
     internalOrdering() ==
       jlref(concat(["internal_ordering(",NUNPRing,")"]))$JLObject
-    nemoPPrint(b) ==
-      oldnprint := nprint
-      nprint:=b
-      oldnprint
 
     0 == jlref(concat(["zero(",NUNPRing,")"]))
     1 == jlref(concat(["one(",NUNPRing,")"]))
@@ -919,6 +920,7 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
       for i in 1..#terms repeat
         l := concat(l, terms.i)
       l
+
     -- TODO to FriCAS array returns
     primitiveMonomials(p) : JLVector(%) ==
       jlref(concat ["collect(monomials(", getind(p),"))"])$JLVector(%)
@@ -978,7 +980,6 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
     degree(p : %, index : PI) ==
       jlEvalString(concat(["degree(", getind(p),",", string(index),")"]))@NNI
 
-    -- unitCanonical(p) == junfunc("canonical_unit", p) -- The Nemo one
     recip(p) ==
       unit?(p) => p
       "failed"
@@ -1008,11 +1009,10 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
     coerce(c : R) == jlref(concat([NUNPRing, "(", getind(c),")"]))
     coerce(p : %) : OutputForm ==
       -- reverse order (TODO)
-      str := jlRegexReplace(string(p), jlString("//"),jlString("/"))
-      if nprint then message(str)
-      else
-        (ret := strToPoly(str)) case "failed" => message(str)
-        coerce(ret)
+      str := jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
+      nprint => message(str)
+      (ret := strToPoly(str)) case "failed" => message(str)
+      coerce(ret)
 
 )abbrev domain NPOLY NMPolynomial
 ++ Generic sparse multivariate polynomial domain using
@@ -1167,15 +1167,20 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
     ++ leading_monomial(lp) returns the leading monomial.
     leading_exponent_vector : % -> JLVector(JLObjInt64)
     ++ leading_exponent_vector(lp) returns the of leading exponent.
-    nemoMPPrint : Boolean -> Boolean
-    ++ nemoMPPrint(bool) set the output mode. If set to false (default), use
-    ++ the FriCAS output mode if possible. Otherwise use the Nemo one.
+    jlNMOutput : Boolean -> Boolean
+    ++ Controls the output.
+    ++ false means FriCAS "output" when possible,
+    ++ true means default Nemo output (default is false).
   Implementation ==> add
     import from JLUtilityFunctions
     import from JLStringUtilities
     jlInitialize(true)
 
     nprint := false
+    jlNMOutput(flag) ==
+      oldnp := nprint
+      nprint := flag
+      oldnp
 
     tmp : SExpression := devaluate(R)$Lisp
     op_of_Ring : Symbol := CAR(tmp)$Lisp
@@ -1229,10 +1234,6 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
     jlObject() == jlEvalString(concat(["string(", NMPRing,")"]))@String
     internalOrdering() ==
       jlref(concat(["internal_ordering(",NMPRing,"[1])"]))$JLObject
-    nemoMPPrint(b) ==
-      oldnprint := nprint
-      nprint:=b
-      oldnprint
 
     -- Precomputed OVL entries for fast index access in list-building methods
     OVL ==> OrderedVariableList(VarSet)
@@ -1453,7 +1454,6 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
     leading_monomial(p) == junfunc("leading_monomial", p)
     leading_exponent_vector(p) == junfunc("leading_exponent_vector", p)
 
-    -- unitCanonical(p) == junfunc("canonical_unit", p) -- The Nemo one
     recip(p) ==
       unit?(p) => p
       "failed"
@@ -1483,11 +1483,10 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
     coerce(c : R) == jlref(concat([NMPRing, "[1](", getind(c),")"]))
     coerce(p : %) : OutputForm ==
       -- reverse order (TODO)
-      str := jlRegexReplace(string(p), jlString("//"),jlString("/"))
-      if nprint then message(str)
-      else
-        (ret := strToPoly(str)) case "failed" => message(str)
-        coerce(ret)
+      str := jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
+      nprint => message(str)
+      (ret := strToPoly(str)) case "failed" => message(str)
+      coerce(ret)
 
 )abbrev domain NMP NMMultivariatePolynomial
 ++ Multivariate polynomial domain using the Julia package Nemo
@@ -1677,15 +1676,10 @@ NMMultivariateLaurentPolynomial(R : NMRing,
 
     --derivative : (%, OrderedVariableList(VarSet)) -> %
     --derivative : (%, NonNegativeInteger) -> %
-    nemoMLPPrint : Boolean -> Boolean
-    ++ nemoMLPPrint(bool) set the output mode. If set to false, use
-    ++ the FriCAS output mode if possible. Otherwise use the Nemo one (default).
   Implementation ==> add
     import from JLUtilityFunctions
     import from JLStringUtilities
     jlInitialize(true)
-
-    nprint := true
 
     tmp : SExpression := devaluate(R)$Lisp
     op_of_Ring : Symbol := CAR(tmp)$Lisp
@@ -1718,13 +1712,6 @@ NMMultivariateLaurentPolynomial(R : NMRing,
       jlEvalString(concat([NMLPRing, "=laurent_polynomial_ring(",
         jlNMRing()$R, ",", jvars,")"])$String)
 
-    strToExpr(s : String) : Union(Expression(Fraction Integer), "failed") ==
-      jlRegexMatch?(s, jlRegex("[\[|{|O]")) => "failed"
-      str := concat("0$Expression(Fraction Integer)+", s)
-      af := parse(str)$InputForm
-      av := interpret_in_new_env(af)$InputForm
-      retractIfCan(av)$AnyFunctions1(Expression(Fraction Integer))
-
     if R is NMFraction(NMInteger) then
       p : % + q : Fraction(Integer) == jbinfunc("+", p, coerce(q)@NRAT)
       p : % * q : Fraction(Integer) == jbinfunc("*", p, coerce(q)@NRAT)
@@ -1734,10 +1721,6 @@ NMMultivariateLaurentPolynomial(R : NMRing,
 
     jlNMRing() == NMLPRing
     jlObject() == jlEvalString(concat(["string(", NMLPRing,")"]))@String
-    nemoMLPPrint(b) ==
-      oldnprint := nprint
-      nprint:=b
-      oldnprint
 
     OVL ==> OrderedVariableList(VarSet)
     nvarsGlobal : NNI := #VarSet
@@ -1894,7 +1877,6 @@ NMMultivariateLaurentPolynomial(R : NMRing,
     primitiveMonomials(p) : JLVector(%) ==
       jlref(concat ["collect(monomials(", getind(p),"))"])$JLVector(%)
 
-
     -- Note: IndexedExponents uses NNI, so negative exponents (valid in Laurent
     -- polynomials) cannot be faithfully represented in this structure.
     -- Terms with exp < 0 are silently omitted; the Nemo object itself is unaffected.
@@ -1955,8 +1937,6 @@ NMMultivariateLaurentPolynomial(R : NMRing,
       coef := qelt(coeffs, 1)
       [evToIndex(ev1), coef]
 
-    -- unitCanonical(p) == junfunc("canonical_unit", p) -- The Nemo one
-
     if R has DivisionRing then
       recip(p) ==
         ret : JLObjTuple := jbinfunc("divides", 1$R, p)
@@ -1990,11 +1970,7 @@ NMMultivariateLaurentPolynomial(R : NMRing,
     coerce(i : Integer) == jlref(concat([NMLPRing, "[1](", string(i), ")"]))
     coerce(c : R) == jlref(concat([NMLPRing, "[1](", getind(c),")"]))
     coerce(p : %) : OutputForm ==
-      str := jlRegexReplace(string(p), jlString("//"),jlString("/"))
-      if nprint then message(str)
-      else
-        (ret := strToExpr(str)) case "failed" => message(str)
-        coerce(ret)
+      message jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
 
 )abbrev domain NMPP NMPuiseuxPolynomial
 ++ Multivariate Puiseux polynomial domain using Julia AbstractAlgebra/Nemo
@@ -2109,7 +2085,8 @@ NMPuiseuxPolynomial(R : NMField, VarSet : List Symbol) :
       jlref(concat([NPPRing, "[2][", string(i), "]"]))
     coerce(i : Integer) == jlref(concat([NPPRing, "[1](", string(i), ")"]))
     coerce(r : R) == jlref(concat([NPPRing, "[1](", getind(r), ")"]))
-    coerce(p : %) : OutputForm == message(string(p))
+    coerce(p : %) : OutputForm ==
+      message jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
 
 )abbrev domain NULPOLY NMUniversalLaurentPolynomial
 ++ Universal multivariate Laurent polynomial domain using Julia AbstractAlgebra/Nemo
@@ -2200,4 +2177,6 @@ NMUniversalLaurentPolynomial(R : NMRing) : Exports == Implementation where
     coerce(s : Symbol) == gen(s)
     coerce(i : Integer) == jlref(concat([ULPRing, "(", string(i), ")"]))
     coerce(r : R) == jlref(concat([ULPRing, "(", getind(r), ")"]))
-    coerce(p : %) : OutputForm == message(string(p))
+    coerce(p : %) : OutputForm ==
+      message jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
+
