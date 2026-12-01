@@ -133,8 +133,8 @@ testEquals("b/a", "a")
 testEquals("b+1", "0$NMPrimeField(5)")
 
 testcase "NMFiniteField arithmetic"
-a := jnff(2)$NFF(5,3);
-b := jnff(4)$NFF(5,3);
+a := jnff(2)$NFFIELD(5,3);
+b := jnff(4)$NFFIELD(5,3);
 testTrue("equal?(a+a, b)")
 testTrue("equal?(a-a, 0$NMFiniteField(5,3))")
 testTrue("equal?(a*a, b)")
@@ -192,7 +192,7 @@ testEquals("absoluteNorm(p7)", "p7")
 testcase "NMNumberField"
 PQ := NUP(NFRAC(NINT), 'x)
 xq := 'x::PQ
-K := NNF(NFRAC(NINT), PQ, xq^2 - 2, 'a)
+K := NNFIELD(NFRAC(NINT), PQ, xq^2 - 2, 'a)
 a := gen()$K
 testEquals("degree()$K", "2")
 testEquals("a^2", "2::K")

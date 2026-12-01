@@ -239,11 +239,6 @@
     ((id  :reader jlrefId   :initarg :id))
     (:default-initargs :id nil))
 
-(defmethod jlrefId ((obj integer))
-  (let ((idx (make-jlindex)))
-    (|jl_setindex_mwrap_eval_string| idx (format nil "Main.MathLink.WInteger(~D)" obj))
-    idx))
-
 (defmethod print-object((obj jlref) stream)
     (print-unreadable-object (obj stream :type t :identity t)
         (princ (jlrefId obj) stream)))

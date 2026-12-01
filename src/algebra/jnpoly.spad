@@ -1,4 +1,4 @@
-)abbrev category NPC NMPolynomialCategory
+)abbrev category NPCAT NMPolynomialCategory
 ++ Author: Grégory Vanuxem
 ++ Date Created: June, 2026
 ++ Description:
@@ -8,7 +8,7 @@ NMPolynomialCategory(R : NMRing, E : OrderedAbelianMonoidSup,
     PolynomialCategory(R, E, VarSet)) with
       if R has CommutativeRing then NMCommutativeRing
 
-)abbrev category NUPC NMUnivariatePolynomialCategory
+)abbrev category NUPCAT NMUnivariatePolynomialCategory
 ++ Author: Grégory Vanuxem
 ++ Date Created: May, 2026
 ++ Description:
@@ -17,7 +17,7 @@ NMUnivariatePolynomialCategory(R : NMRing) : Category ==
   Join(UnivariatePolynomialCategory(R),
     NMPolynomialCategory(R, NonNegativeInteger, SingletonAsOrderedSet))
 
-)abbrev category NGPC NMGeneralizedPolynomialCategory
+)abbrev category NGPCAT NMGeneralizedPolynomialCategory
 ++ Author: G. Vanuxem
 ++ Date Created: Nov, 2026
 ++ Description:

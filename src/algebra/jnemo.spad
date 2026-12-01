@@ -1133,7 +1133,7 @@ NMPrimeField(p : PositiveInteger) : Exports == Implementation where
     GF(ji : NMInteger) == coerce(ji)
     coerce(i : %) : OutputForm == message(string(i))
 
-)abbrev domain NFF NMFiniteField
+)abbrev domain NFFIELD NMFiniteField
 ++ Domain for Nemo Galois Fields (finite fields)
 ++ Author: G. Vanuxem
 ++ Date Created: Feb, 2024
@@ -2314,7 +2314,7 @@ NMFactored(R : Join(NMRing, IntegralDomain)) :
     coerce(ob : %) : OutputForm ==
       message jlRegexReplace(string(ob), jlRegex("//"), jlSubstitute("/"))
 
-)abbrev category NNFC NMNumberFieldCategory
+)abbrev category NNFCAT NMNumberFieldCategory
 ++ Category for Nemo algebraic number fields
 ++ Author: G. Vanuxem
 ++ Date Created: Nov, 2026
@@ -2410,7 +2410,7 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
       (ret := strToExpr(str)) case "failed" => message(str)
       coerce(ret)
 
-)abbrev domain NNF NMNumberField
+)abbrev domain NNFIELD NMNumberField
 ++ Domain for Nemo algebraic number fields
 ++ Author: G. Vanuxem
 ++ Date Created: Nov, 2026
@@ -2690,6 +2690,8 @@ NMFactoredFractionField(R : Join(NMCommutativeRing, IntegralDomain)) :
     ++ numer(x) returns the numerator of x.
     denom : % -> R
     ++ denom(x) returns the denominator of x.
+    derivative : (%, R) -> %
+    ++ derivative(f, r) returns the derivative of f w.r.t r.
     coerce : R -> %
     ++ coerce(r) coerces r into the factored fraction field.
     coerce : Integer -> %
@@ -2726,6 +2728,7 @@ NMFactoredFractionField(R : Join(NMCommutativeRing, IntegralDomain)) :
     recip(x) ==
       zero?(x) => "failed"
       inv(x)
+    derivative(f : %, r : R) == jbinfunc("derivative", f, r)
     coerce(r : R) == jlref(concat([FFR, "(", getind(r), ")"]))
     coerce(i : Integer) == jlref(concat([FFR, "(", string(i), ")"]))
     coerce(x : %) : OutputForm ==
