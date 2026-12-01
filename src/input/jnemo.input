@@ -193,7 +193,7 @@ testcase "NMNumberField"
 PQ := NUP(NFRAC(NINT), 'x)
 xq := 'x::PQ
 K := NNFIELD(NFRAC(NINT), PQ, xq^2 - 2, 'a)
-a := gen()$K
+a := generator()$K
 testEquals("degree()$K", "2")
 testEquals("a^2", "2::K")
 testEquals("norm(a + 1)", "(-1)::NFRAC(NINT)")
@@ -201,18 +201,18 @@ testEquals("trace(a + 1)", "2::NFRAC(NINT)")
 
 testcase "NMCyclotomicField and NMCyclotomicRealSubfield"
 C5 := NCYCF(5, 'z)
-z5 := gen()$C5
+z5 := generator()$C5
 testEquals("degree()$C5", "4")
 testEquals("z5^5", "1$C5")
 testEquals("trace(z5)", "(-1)::NFRAC(NINT)")
 CR5 := NCYCRSF(5, 'zr)
-zr5 := gen()$CR5
+zr5 := generator()$CR5
 testEquals("degree()$CR5", "2")
 testEquals("zr5^2 + zr5 - 1", "0$CR5")
 
 testcase "NMRationalFunctionField and NMMultivariateRationalFunctionField"
 RF1 := NRFF(NFRAC(NINT), 'x)
-rx := gen()$RF1
+rx := generator()$RF1
 testEquals("differentiate(rx/(rx + 1))", "1/((rx + 1)^2)")
 RF2 := NMRFF(NFRAC(NINT), ['x, 'y])
 V2 := OrderedVariableList(['x, 'y])

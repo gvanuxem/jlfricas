@@ -1051,6 +1051,7 @@ NMPolynomial(R : NMRing) == InnerNMPolynomial(R, coerce("lex")@JLSymbol)
 ++ coefficient ring. The coefficient ring may be non-commutative,
 ++ but the variables are assumed to commute. The monomial ordering
 ++ used for internal storage can be one of :lex, :deglex or :degrevlex.
+++ See \url{https://en.wikipedia.org/wiki/Monomial_order}
 ++  For example:
 ++   VarSet: List Symbol:=[x,y,z]
 ++   V := OrderedVariableList(VarSet)
@@ -1063,7 +1064,6 @@ NMPolynomial(R : NMRing) == InnerNMPolynomial(R, coerce("lex")@JLSymbol)
 ++   z := z:f:V::PRing
 ++   p:=x*2+3*y^2+17*z^13
 ++   p^7
--- https://en.wikipedia.org/wiki/Monomial_order
 InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
           Ordering : JLSymbol) : Exports == Implementation where
   INT       ==> Integer
@@ -1504,7 +1504,8 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
 ++ polynomials using the Julia package Nemo. It is parameterized by the
 ++ coefficient ring. The coefficient ring may be non-commutative,
 ++ but the variables are assumed to commute. The monomial ordering
-++ used for internal storage is lexicographic.
+++ used for internal storage is lexicographic. See
+++ \url{https://en.wikipedia.org/wiki/Monomial_order}
 ++  For example:
 ++   VarSet: List Symbol:=[x,y,z]
 ++   V := OrderedVariableList(VarSet)
@@ -1517,7 +1518,6 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
 ++   z := z:f:V::PRing
 ++   p:=x*2+3*y^2+17*z^13
 ++   p^7
--- https://en.wikipedia.org/wiki/Monomial_order
 NMMultivariatePolynomial(R : NMRing, VarSet : List Symbol) ==
           InnerNMMultivariatePolynomial(R, VarSet, coerce("lex")@JLSymbol)
 
@@ -1633,10 +1633,10 @@ NMMultivariateLaurentPolynomial(R : NMRing,
     ++ numberOfVariables() returns the number of variables.
     gens  : () -> JLVector(%)
     ++ gens() returns a vector of the generators (variables).
-    gen : Integer -> %
-    ++ gen(i) returns the i-th generator.
-    gen?  : % -> Boolean
-    ++ gen?(lp) checks whether or not lp is a generator.
+    generator : Integer -> %
+    ++ generator(i) returns the i-th generator.
+    generator?  : % -> Boolean
+    ++ generator?(lp) checks whether or not lp is a generator.
     variableIndex : % -> JLObjInt64
     ++ variableIndex(var) returns the index of the variable var.
     ++ Julia raises an error if var is not
@@ -1787,8 +1787,8 @@ NMMultivariateLaurentPolynomial(R : NMRing,
     symbols() == jlref(concat(["symbols(", NMLPRing,"[1])"]))
     numberOfVariables() == jlref(concat(["number_of_variables(", NMLPRing,"[1])"]))
     gens() == jlref(concat(["gens(",NMLPRing,"[1])"]))
-    gen(i) == jlref(concat(["gen(",NMLPRing, "[1],", string(i) ,")"]))
-    gen?(x) == junbfunc("is_gen", x)
+    generator(i) == jlref(concat(["gen(",NMLPRing, "[1],", string(i) ,")"]))
+    generator?(x) == junbfunc("is_gen", x)
     variableIndex(var) == junfunc("var_index", var)
 
     coefficients(p) : JLVector(R) ==
@@ -2021,8 +2021,8 @@ NMPuiseuxPolynomial(R : NMField, VarSet : List Symbol) :
     ++ constantCoefficient(p) returns the constant coefficient of p.
     gens : () -> JLVector(%)
     ++ gens() returns the generators (variables).
-    gen : PI -> %
-    ++ gen(i) returns the i-th generator.
+    generator : PI -> %
+    ++ generator(i) returns the i-th generator.
     differentiate : (%, OVL) -> %
     ++ differentiate(p, v) differentiates p with respect to v.
     coerce : OVL -> %
@@ -2075,7 +2075,7 @@ NMPuiseuxPolynomial(R : NMField, VarSet : List Symbol) :
     leadingCoefficient(p) == junfunc("leading_coefficient", p)
     constantCoefficient(p) == jlref(concat(["constant_coefficient(", getind(p), ")"]))$R
     gens() == jlref(concat(["gens(", NPPRing, "[1])"]))
-    gen(i) == jlref(concat(["gen(", NPPRing, "[1],", string(i), ")"]))
+    generator(i) == jlref(concat(["gen(", NPPRing, "[1],", string(i), ")"]))
     differentiate(p : %, v : OVL) : % == jbinfunc("derivative", p, v::%)
     retractIfCan(p : %) : Union(R, "failed") ==
       constant?(p) => constantCoefficient(p)
@@ -2127,8 +2127,8 @@ NMUniversalLaurentPolynomial(R : NMRing) : Exports == Implementation where
     ++ constantCoefficient(p) returns the constant coefficient of p.
     differentiate : (%, Symbol) -> %
     ++ differentiate(p, v) differentiates p with respect to v.
-    gen : Symbol -> %
-    ++ gen(s) returns the generator associated with symbol s.
+    generator : Symbol -> %
+    ++ generator(s) returns the generator associated with symbol s.
     coerce : Symbol -> %
     ++ coerce(s) converts symbol s to its generator.
     coerce : Integer -> %
@@ -2173,8 +2173,8 @@ NMUniversalLaurentPolynomial(R : NMRing) : Exports == Implementation where
     retractIfCan(p : %) : Union(R, "failed") ==
       constant?(p) => constantCoefficient(p)
       "failed"
-    gen(s : Symbol) == jlref(concat(["gen(", ULPRing, ",:", string(s), ")"]))
-    coerce(s : Symbol) == gen(s)
+    generator(s : Symbol) == jlref(concat(["gen(", ULPRing, ",:", string(s), ")"]))
+    coerce(s : Symbol) == generator(s)
     coerce(i : Integer) == jlref(concat([ULPRing, "(", string(i), ")"]))
     coerce(r : R) == jlref(concat([ULPRing, "(", getind(r), ")"]))
     coerce(p : %) : OutputForm ==

@@ -64,7 +64,7 @@ NMField() : Category == Join(NMCommutativeRing, Field)
 ++ Description:
 ++  This domain allows the manipulation of Nemo integers
 ++  using the Nemo Julia package (FLINT based).
-++ References: https://flintlib.org/; https://nemocas.github.io/Nemo.jl/stable/
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
 NMInteger() : Exports == Implementation where
   Z         ==> Integer
   JI64      ==> JLInt64
@@ -104,7 +104,7 @@ NMInteger() : Exports == Implementation where
     probablePrime? : % -> Boolean
     ++ probablePrime?(n) checks whether or not n is a probable prime
     ++ using a Baillie-PSW probable prime test with parameters chosen
-    ++ by Selfridge’s method. See https://flintlib.org/.
+    ++ by Selfridge’s method. See \url{https://flintlib.org/}.
     partition : % -> %
     ++ partition(n) returns the number of partitions of n.
     factorInteger : % -> NMFactored(%)
@@ -319,8 +319,8 @@ NMInteger() : Exports == Implementation where
 ++  i.e. algebraic closure of rational field,
 ++  represented by minimal polynomials using the Nemo Julia package
 ++  (Calcium library based).
-++  https://fredrikj.net/calcium/
-++ References: https://flintlib.org/; https://nemocas.github.io/Nemo.jl/stable/
+++  \url{https://fredrikj.net/calcium/}
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
 NMAlgebraicNumber() : Exports == Implementation where
   NNI       ==> NonNegativeInteger
   JI64      ==> JLInt64
@@ -693,10 +693,10 @@ NMResidueRing(R, P, poly) : Exports == Implementation where
     extendedGcd: (%, %) -> Record(g:%, s:%, t:%)
     ++ extendedGcd(x, y) returns the extended gcd of x and y.
     data : % -> P
-    ++ data(x) returns the data of x. See https://nemocas.github.io/AbstractAlgebra.jl/stable/residue_interface/
+    ++ data(x) returns the data of x. See \url{https://nemocas.github.io/AbstractAlgebra.jl/stable/residue_interface/}
     ++ for more information.
     lift : % -> P
-    ++ lift(x) returns the lift of x. See https://nemocas.github.io/AbstractAlgebra.jl/stable/residue_interface/
+    ++ lift(x) returns the lift of x. See \url{https://nemocas.github.io/AbstractAlgebra.jl/stable/residue_interface/}
     ++ for more information.
     coerce : Integer -> %
     ++ coerce(i) coerces i.
@@ -811,10 +811,10 @@ NMResidueField(R, P, poly) : Exports == Implementation where
     extendedGcd: (%, %) -> Record(g:%, s:%, t:%)
     ++ extendedGcd(x, y) returns the extended gcd of x and y.
     data : % -> P
-    ++ data(x) returns the data of x. See https://nemocas.github.io/AbstractAlgebra.jl/stable/residue_interface/
+    ++ data(x) returns the data of x. See \url{https://nemocas.github.io/AbstractAlgebra.jl/stable/residue_interface/}
     ++ for more information for the difference with lift.
     lift : % -> P
-    ++ lift(x) returns the lift of x. See https://nemocas.github.io/AbstractAlgebra.jl/stable/residue_interface/
+    ++ lift(x) returns the lift of x. See \url{https://nemocas.github.io/AbstractAlgebra.jl/stable/residue_interface/}
     ++ for more information for the difference with data.
     coerce : Integer -> %
     ++ coerce(i) coerces i.
@@ -904,7 +904,7 @@ NMResidueField(R, P, poly) : Exports == Implementation where
 ++ Description:
 ++  This domain allows the manipulation of Nemo integer mod n
 ++  elements using the Nemo Julia package (FLINT based).
-++ References: https://flintlib.org/; https://nemocas.github.io/Nemo.jl/stable/
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
 NMIntegerMod(p : PositiveInteger) : Exports == Implementation where
   PI      ==> PositiveInteger
   NNI     ==> NonNegativeInteger
@@ -978,7 +978,7 @@ NMIntegerMod(p : PositiveInteger) : Exports == Implementation where
 ++ Description:
 ++  This domain allows the manipulation of Nemo prime field
 ++  elements using the Nemo Julia package (FLINT based).
-++ References: https://flintlib.org/; https://nemocas.github.io/Nemo.jl/stable/
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
 -- TODO: trace, absoluteTrace, etc. See PF specific exports.
 NMPrimeField(p : PositiveInteger) : Exports == Implementation where
   PI        ==> PositiveInteger
@@ -1137,12 +1137,12 @@ NMPrimeField(p : PositiveInteger) : Exports == Implementation where
 ++ Domain for Nemo Galois Fields (finite fields)
 ++ Author: G. Vanuxem
 ++ Date Created: Feb, 2024
-++ Reference: https://flintlib.org/
+++ Reference: \url{https://flintlib.org/}
 ++ Last Modified: Jul. 2025
 ++ Description:
 ++  This domain allows the manipulation of Nemo Galois field
 ++  of p^n elements using the Nemo Julia package (FLINT based).
-++ References: https://flintlib.org/; https://nemocas.github.io/Nemo.jl/stable/
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
 NMFiniteField(p : PositiveInteger, n: PositiveInteger) : Exports == Implementation where
   PI        ==> PositiveInteger
   NNI       ==> NonNegativeInteger
@@ -1195,18 +1195,18 @@ NMFiniteField(p : PositiveInteger, n: PositiveInteger) : Exports == Implementati
 
     -- initialize
     not prime?(p) => error "NMFiniteField(p, n): argument p must be a prime"
-    NFF := concat(["NFF",string(p^n)])
-    jlEvalString(concat([NFF, "=GF(", string(p),",", string(n),")"]))@Void
-    NFFP := concat(NFF,"(")
+    NFINF := concat(["NFINF",string(p^n)])
+    jlEvalString(concat([NFINF, "=GF(", string(p),",", string(n),")"]))@Void
+    NFFP := concat(NFINF,"(")
 
-    jlNMRing() == NFF
-    jlObject() == jlEvalString(concat(["string(", NFF,")"]))@String
-    0 == jlref(concat(["zero(", NFF,")"]))
-    1 == jlref(concat(["one(", NFF,")"]))
+    jlNMRing() == NFINF
+    jlObject() == jlEvalString(concat(["string(", NFINF,")"]))@String
+    0 == jlref(concat(["zero(", NFINF,")"]))
+    1 == jlref(concat(["one(", NFINF,")"]))
 
     generator? x == junbfunc("is_gen",x)
     absolute? ==
-      jlEvalString(concat(["is_absolute(", NFF,")"]))@Boolean
+      jlEvalString(concat(["is_absolute(", NFINF,")"]))@Boolean
 
     x : % * y : NMInteger == jbinfunc("*", x, y)
     x : % * y : Integer == jlref(concat [getind(x), "*", string(y)])
@@ -1215,14 +1215,14 @@ NMFiniteField(p : PositiveInteger, n: PositiveInteger) : Exports == Implementati
     x quo y == jbinfunc("÷", x, y)
     -- x quo y == jbinfunc("div", x, y)
     x rem y ==
-      zero? y => error "rem$NFF: Division by 0"
+      zero? y => error "rem$NFINF: Division by 0"
       0
     recip(x) ==
       zero? x => "failed"
       junfunc("inv", x) pretend %
     inv(x) == junfunc("inv", x)
 
-    generator() == jlref(concat(["gen(", NFF,")"]))
+    generator() == jlref(concat(["gen(", NFINF,")"]))
     trace(a) == jlref(concat(["tr(", getind(a),")"]))$NMPrimeField(p)
     absoluteTrace(a) == jlref(concat(["absolute_tr(", getind(a),")"]))$NMPrimeField(p)
     norm(a) == jlref(concat(["norm(", getind(a),")"]))$NMPrimeField(p)
@@ -1258,7 +1258,7 @@ NMFiniteField(p : PositiveInteger, n: PositiveInteger) : Exports == Implementati
     sqrt(x) == junfunc("sqrt", x)
 
     convert(x : %) : Integer == parsei(string(x))
-    coerce(x : NMInteger) : % == junfunc(NFF, x)
+    coerce(x : NMInteger) : % == junfunc(NFINF, x)
     coerce(i : Integer) == jlref(concat([NFFP, string(i), ")"]))
     jnff(i : Integer) == coerce(i)
     jnff(ji : NMInteger) == coerce(ji)
@@ -1274,9 +1274,8 @@ NMFiniteField(p : PositiveInteger, n: PositiveInteger) : Exports == Implementati
 ++ Description:
 ++  \spadtype{InnerNMExactCalciumField} implements exact real/complex field
 ++  arithmetic using the Nemo Julia package. Inner domain using options,
-++  see https://fredrikj.net/calcium/ca.html#context-options for hints.
-++ References: https://flintlib.org/; https://nemocas.github.io/Nemo.jl/stable/
-++  See https://flintlib.org/doc/introduction_calcium.html for the C library.
+++  see \url{https://fredrikj.net/calcium/ca.html#context-options} for hints.
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
 --InnerNMExactCalciumField(jdict("Dict{Symbol,Int64}(:verbose=>0,:print_flags=>3)"))
 --InnerNMExactCalciumField(jdict("Dict{Symbol,Int64}(:verbose=>0,:print_flags=>643)"))
 InnerNMExactCalciumField(Options : JLObjDict) : Exports ==
@@ -1683,8 +1682,7 @@ InnerNMExactCalciumField(Options : JLObjDict) : Exports ==
 ++ Description:
 ++  \spadtype{NMExactCalciumField} implements exact real/complex field
 ++  arithmetic using the Nemo Julia package.
-++ References: https://flintlib.org/; https://nemocas.github.io/Nemo.jl/stable/
-++ See also: https://flintlib.org/doc/introduction_calcium.html for the C library.
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
 NMExactCalciumField() : Exports == Implementation where
   JI64      ==> JLInt64
   PI        ==> PositiveInteger
@@ -2078,7 +2076,7 @@ NMExactCalciumField() : Exports == Implementation where
 ++ Date Created:
 ++ Description:
 ++  Nemo Fractions over an integral domain.
-++ References: https://flintlib.org/; https://nemocas.github.io/Nemo.jl/stable/
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
 -- TODO: random everywhere.
 NMFraction(R : Join(NMCommutativeRing, IntegralDomain)) :
     Exports == Implementation where
@@ -2237,7 +2235,7 @@ NMFraction(R : Join(NMCommutativeRing, IntegralDomain)) :
 ++ Date Created: May, 2024
 ++ Description:
 ++  Nemo factored objects.
-++ References: https://flintlib.org/; https://nemocas.github.io/Nemo.jl/stable/
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
 NMFactored(R : Join(NMRing, IntegralDomain)) :
       Exports == Implementation where
   INT ==> Integer
@@ -2315,14 +2313,14 @@ NMFactored(R : Join(NMRing, IntegralDomain)) :
       message jlRegexReplace(string(ob), jlRegex("//"), jlSubstitute("/"))
 
 )abbrev category NNFCAT NMNumberFieldCategory
-++ Category for Nemo algebraic number fields
+++ Category for Nemo algebraic number fields.
 ++ Author: G. Vanuxem
 ++ Date Created: Nov, 2026
 ++ Description:
-++  Category for algebraic number fields using the Nemo Julia package.
+++  Category for algebraic number fields using the Julia Nemo package.
 NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
-    gen : () -> %
-    ++ gen() returns the generator of the number field.
+    generator : () -> %
+    ++ generator() returns the generator of the number field.
     degree : () -> PositiveInteger
     ++ degree() returns the degree of the number field over its base field.
     discriminant : () -> NMFraction(NMInteger)
@@ -2333,8 +2331,6 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
     ++ norm(x) returns the norm of x.
     trace : % -> NMFraction(NMInteger)
     ++ trace(x) returns the trace of x.
-    automorphismList : () -> JLVector(JLObject)
-    ++ automorphismList() returns the list of automorphisms of the number field.
     "*" : (%, Integer) -> %
     ++ x * i is multiplication by an integer.
     "*" : (Integer, %) -> %
@@ -2366,12 +2362,12 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
     junfunc(func, a) ==> make_jlref_wcall1(func, a)$Lisp
     jbinfunc(func, a, b) ==> make_jlref_wcall2(func, a, b)$Lisp
 
-    strToExpr(s : String) : Union(Expression(Fraction Integer), "failed") ==
+    strToPoly(s : String) : Union(Polynomial(Fraction Integer), "failed") ==
       jlRegexMatch?(s, jlRegex("[\[|{|O]")) => "failed"
-      str := concat("0$Expression(Fraction Integer)+", s)
+      str := concat("0$Polynomial(Fraction Integer)+", s)
       af := parse(str)$InputForm
       av := interpret_in_new_env(af)$InputForm
-      retractIfCan(av)$AnyFunctions1(Expression(Fraction Integer))
+      retractIfCan(av)$AnyFunctions1(Polynomial(Fraction Integer))
 
     nprint := false
     jlNMOutput(flag) ==
@@ -2387,7 +2383,6 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
     basis() == jlref(concat(["basis(", jlNMRing(), ")"]))
     norm(x) == jlref(concat(["QQ(norm(", getind(x), "))"]))
     trace(x) == jlref(concat(["QQ(tr(", getind(x), "))"]))
-    automorphismList() == jlref(concat(["automorphism_list(", jlNMRing(), ")"]))
     x : % * y : Integer == jlref(concat([getind(x), "*", string(y)]))
     y : Integer * x : % == jlref(concat([string(y), "*", getind(x)]))
     x : % * y : NMInteger == jbinfunc("*", x, y)
@@ -2407,14 +2402,15 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
     coerce(x : %) : OutputForm ==
       str := jlRegexReplace(string(x), jlRegex("//"), jlSubstitute("/"))
       nprint => message(str)
-      (ret := strToExpr(str)) case "failed" => message(str)
+      (ret := strToPoly(str)) case "failed" => message(str)
       coerce(ret)
 
 )abbrev domain NNFIELD NMNumberField
-++ Domain for Nemo algebraic number fields
+++ Domain for Nemo algebraic number fields.
 ++ Author: G. Vanuxem
 ++ Date Created: Nov, 2026
 ++ Description:
+++  Domain for Julia Nemo algebraic number fields.
 ++  This domain wraps Julia Nemo's number_field(poly, s) constructor.
 NMNumberField(R : NMField, P : Join(NMUnivariatePolynomialCategory(R), GcdDomain),
     poly : P, s : Symbol) : Exports == Implementation where
@@ -2431,14 +2427,15 @@ NMNumberField(R : NMField, P : Join(NMUnivariatePolynomialCategory(R), GcdDomain
     NFRING := concat(NFD, "[1]")
     jlNMRing() == NFRING
     jlObject() == jlEvalString(concat(["string(", NFRING, ")"]))@String
-    gen() == jlref(concat([NFD, "[2]"]))
+    generator() == jlref(concat([NFD, "[2]"]))
 
 )abbrev domain NCYCF NMCyclotomicField
-++ Domain for Nemo cyclotomic number fields
+++ Domain for Nemo cyclotomic number fields.
 ++ Author: G. Vanuxem
 ++ Date Created: Nov, 2026
 ++ Description:
-++  This domain wraps Julia Nemo's cyclotomic_field(n, s) constructor.
+++  Domain for Julia Nemo cyclotomic fields.
+++  It wraps Julia Nemo's cyclotomic_field(n, s) constructor.
 NMCyclotomicField(n : PositiveInteger, s : Symbol) : Exports == Implementation where
   Exports ==> NMNumberFieldCategory()
   Implementation ==> add
@@ -2452,14 +2449,15 @@ NMCyclotomicField(n : PositiveInteger, s : Symbol) : Exports == Implementation w
     CYCFRING := concat(CYCFD, "[1]")
     jlNMRing() == CYCFRING
     jlObject() == jlEvalString(concat(["string(", CYCFRING, ")"]))@String
-    gen() == jlref(concat([CYCFD, "[2]"]))
+    generator() == jlref(concat([CYCFD, "[2]"]))
 
 )abbrev domain NCYCRSF NMCyclotomicRealSubfield
 ++ Domain for Nemo maximal real subfields of cyclotomic fields
 ++ Author: G. Vanuxem
 ++ Date Created: Nov, 2026
 ++ Description:
-++  This domain wraps Julia Nemo's cyclotomic_real_subfield(n, s) constructor.
+++  The maximal real subfield of the cyclotomic field $\mathbb{Q}(e^{2\pi i/n})$.
+++  It wraps Julia Nemo's cyclotomic_real_subfield(n, s) constructor.
 NMCyclotomicRealSubfield(n : PositiveInteger, s : Symbol) : Exports == Implementation where
   Exports ==> NMNumberFieldCategory()
   Implementation ==> add
@@ -2473,7 +2471,7 @@ NMCyclotomicRealSubfield(n : PositiveInteger, s : Symbol) : Exports == Implement
     CYCRSFRING := concat(CYCRSFD, "[1]")
     jlNMRing() == CYCRSFRING
     jlObject() == jlEvalString(concat(["string(", CYCRSFRING, ")"]))@String
-    gen() == jlref(concat([CYCRSFD, "[2]"]))
+    generator() == jlref(concat([CYCRSFD, "[2]"]))
 
 )abbrev domain NRFF NMRationalFunctionField
 ++ Domain for Nemo univariate rational function fields
@@ -2489,8 +2487,8 @@ NMRationalFunctionField(R : NMField, x : Symbol) : Exports == Implementation whe
   jbinfunc(func, a, b) ==> make_jlref_wcall2(func, a, b)$Lisp
   jbinbfunc(op, a, b) ==> jl_call2_bool_wrapped_index(op, jlId(a), jlId(b))$Lisp
   Exports ==> NMField with
-    gen : () -> %
-    ++ gen() returns the generator (indeterminate) of the rational function field.
+    generator : () -> %
+    ++ generator() returns the generator (indeterminate) of the rational function field.
     differentiate : % -> %
     ++ differentiate(f) differentiates f with respect to the generator.
     "*" : (%, Integer) -> %
@@ -2546,7 +2544,7 @@ NMRationalFunctionField(R : NMField, x : Symbol) : Exports == Implementation whe
     0 == jlref(concat(["zero(", RFFRING, ")"]))
     1 == jlref(concat(["one(", RFFRING, ")"]))
     characteristic() == characteristic()$R
-    gen() == jlref(concat([RFF, "[2]"]))
+    generator() == jlref(concat([RFF, "[2]"]))
     differentiate(f) == junfunc("derivative", f)
     f : % * i : Integer == jlref(concat([getind(f), "*", string(i)]))
     i : Integer * f : % == jlref(concat([string(i), "*", getind(f)]))
@@ -2557,7 +2555,7 @@ NMRationalFunctionField(R : NMField, x : Symbol) : Exports == Implementation whe
     recip(f) ==
       zero?(f) => "failed"
       inv(f)
-    coerce(v : Variable(x)) == gen()
+    coerce(v : Variable(x)) == generator()
     coerce(i : Integer) == jlref(concat([RFFRING, "(", string(i), ")"]))
     coerce(r : R) == jlref(concat([RFFRING, "(", getind(r), ")"]))
     coerce(f : %) : OutputForm ==
@@ -2688,10 +2686,31 @@ NMFactoredFractionField(R : Join(NMCommutativeRing, IntegralDomain)) :
     ++ i * x is integer multiplication.
     numer : % -> R
     ++ numer(x) returns the numerator of x.
+    ++ \example{R:=NMMultivariatePolynomial(NINT,['x,'y])}
+    ++ \example{RR:=NFFRAC(R)}
+    ++ \example{X:='x::OrderedVariableList(['x,'y])::RR}
+    ++ \example{Y:='y::OrderedVariableList(['x,'y])::RR}
+    ++ \example{p := X^6*(X+Y)^2*(X^2+Y)^3*(X+2*Y)^-3*(X+3*Y)^-4}
+    ++ \example{numer(p)}
     denom : % -> R
     ++ denom(x) returns the denominator of x.
+    ++ \example{R:=NMMultivariatePolynomial(NINT,['x,'y])}
+    ++ \example{RR:=NFFRAC(R)}
+    ++ \example{X:='x::OrderedVariableList(['x,'y])::RR}
+    ++ \example{Y:='y::OrderedVariableList(['x,'y])::RR}
+    ++ \example{p := X^6*(X+Y)^2*(X^2+Y)^3*(X+2*Y)^-3*(X+3*Y)^-4}
+    ++ \example{denom(p)}
     derivative : (%, R) -> %
     ++ derivative(f, r) returns the derivative of f w.r.t r.
+    ++ \example{R := NMMultivariatePolynomial(NINT,[x,y])}
+    ++ \example{x := x::OrderedVariableList(['x,'y])::R}
+    ++ \example{y := y::OrderedVariableList(['x,'y])::R}
+    ++ \example{RR := NFFRAC(R)}
+    ++ \example{X:='x::OrderedVariableList(['x,'y])::RR}
+    ++ \example{Y:='y::OrderedVariableList(['x,'y])::RR}
+    ++ \example{p := X^6*(X+Y)^2*(X^2+Y)^3*(X+2*Y)^-3*(X+3*Y)^-4}
+    ++ \example{derivative(p,x)}
+    ++ \example{derivative(p,y)}
     coerce : R -> %
     ++ coerce(r) coerces r into the factored fraction field.
     coerce : Integer -> %
