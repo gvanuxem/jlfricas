@@ -8,7 +8,7 @@ Julia WS complex numbers using the MathLink Julia package.
 
 **WSComplex is a domain constructor.**  
 **Abbreviation for WSComplex is WSCPLX**  
-**161 names for 240 operations in this domain.**
+**162 names for 241 operations in this domain.**
 
 ## Signatures
 
@@ -84,55 +84,56 @@ Julia WS complex numbers using the MathLink Julia package.
  jlGetJuliaIndex : % -> String    jlGetProperty : (%, JLSymbol) -> JLObject
  jlHead : % -> WSSymbol    jlId : % -> Integer
  jlNames : % -> JLObject    jlObject : () -> String
- jlPropertyNames : % -> JLObject    jlRef : % -> SExpression
- jlSymbolic : % -> String    jlText : (%, String) -> List(String)
- jlType : % -> Symbol    jlWSApply : (String, %) -> WSExpression
- jlWSApply : (String, %, %) -> WSExpression    jlWSApply : (String, %, %, %) -> WSExpression
- jlWSApply : (String, %, %, %, %) -> WSExpression    jlWSApply : (String, %, %, %, %, %) -> WSExpression
- jlWSApply : (String, List(%)) -> WSExpression    jlWSEval : (String, %) -> WSExpression
- jlWSEval : (String, %, %) -> WSExpression    jlWSEval : (String, %, %, %) -> WSExpression
- jlWSEval : (String, %, %, %, %) -> WSExpression    jlWSEval : (String, %, %, %, %, %) -> WSExpression
- jlWSEval : (String, List(%)) -> WSExpression    jlimref : String -> %
- jlref : String -> %    latex : % -> String
- lcm : (%, %) -> %    lcm : List(%) -> %
- lcmCoef : (%, %) -> Record(llcm_res: %,coeff1: %,coeff2: %)    leftPower : (%, NonNegativeInteger) -> %
- leftPower : (%, PositiveInteger) -> %    leftRecip : % -> Union(%,"failed")
- li : % -> %    lift : % -> SparseUnivariatePolynomial(WSReal)
- log : % -> %    log10 : % -> %
- log2 : % -> %    map : ((WSReal -> WSReal), %) -> %
- minimalPolynomial : % -> SparseUnivariatePolynomial(WSReal)    missing? : % -> Boolean
- multiEuclidean : (List(%), %) -> Union(List(%),"failed")    mutable? : % -> Boolean
- norm : % -> WSReal    nothing? : % -> Boolean
- nthRoot : (%, Integer) -> %    numeric : % -> WSExpression
- numeric : (%, PositiveInteger) -> WSExpression    numeric? : % -> Boolean
- one? : % -> Boolean    opposite? : (%, %) -> Boolean
- patternMatch : (%, Pattern(Float), PatternMatchResult(Float,%)) -> PatternMatchResult(Float,%)    pi : () -> %
- plenaryPower : (%, PositiveInteger) -> %    polarCoordinates : % -> Record(r: WSReal,phi: WSReal)
- prime? : % -> Boolean    principalIdeal : List(%) -> Record(coef: List(%),generator: %)
- ?quo? : (%, %) -> %    rank : () -> PositiveInteger
- real : % -> WSReal    recip : % -> Union(%,"failed")
- reduce : SparseUnivariatePolynomial(WSReal) -> %    reduce : Fraction(SparseUnivariatePolynomial(WSReal)) -> Union(%,"failed")
- reducedSystem : Matrix(%) -> Matrix(WSReal)    reducedSystem : (Matrix(%), Vector(%)) -> Record(mat: Matrix(WSReal),vec: Vector(WSReal))
- regularRepresentation : % -> Matrix(WSReal)    regularRepresentation : (%, Vector(%)) -> Matrix(WSReal)
- ?rem? : (%, %) -> %    represents : Vector(WSReal) -> %
- represents : (Vector(WSReal), Vector(%)) -> %    retract : % -> Fraction(Integer)
- retract : % -> Integer    retract : % -> WSReal
- retractIfCan : % -> Union(Fraction(Integer),"failed")    retractIfCan : % -> Union(Integer,"failed")
- retractIfCan : % -> Union(WSReal,"failed")    rightPower : (%, NonNegativeInteger) -> %
- rightPower : (%, PositiveInteger) -> %    rightRecip : % -> Union(%,"failed")
- sample : () -> %    sec : % -> %
- sech : % -> %    sin : % -> %
- sinc : % -> %    sinh : % -> %
- sizeLess? : (%, %) -> Boolean    smaller? : (%, %) -> Boolean
- sqrt : % -> %    squareFree : % -> Factored(%)
- squareFreePart : % -> %    string : % -> String
- subtractIfCan : (%, %) -> Union(%,"failed")    tan : % -> %
- tanh : % -> %    toString : % -> String
- toString : (%, WSExpression) -> String    trace : % -> WSReal
- traceMatrix : () -> Matrix(WSReal)    traceMatrix : Vector(%) -> Matrix(WSReal)
- unit? : % -> Boolean    unitCanonical : % -> %
- unitNormal : % -> Record(unit: %,canonical: %,associate: %)    urand01 : () -> %
- zero? : % -> Boolean    ?~=? : (%, %) -> Boolean
+ jlPrint : % -> Void    jlPropertyNames : % -> JLObject
+ jlRef : % -> SExpression    jlSymbolic : % -> String
+ jlText : (%, String) -> List(String)    jlType : % -> Symbol
+ jlWSApply : (String, %) -> WSExpression    jlWSApply : (String, %, %) -> WSExpression
+ jlWSApply : (String, %, %, %) -> WSExpression    jlWSApply : (String, %, %, %, %) -> WSExpression
+ jlWSApply : (String, %, %, %, %, %) -> WSExpression    jlWSApply : (String, List(%)) -> WSExpression
+ jlWSEval : (String, %) -> WSExpression    jlWSEval : (String, %, %) -> WSExpression
+ jlWSEval : (String, %, %, %) -> WSExpression    jlWSEval : (String, %, %, %, %) -> WSExpression
+ jlWSEval : (String, %, %, %, %, %) -> WSExpression    jlWSEval : (String, List(%)) -> WSExpression
+ jlimref : String -> %    jlref : String -> %
+ latex : % -> String    lcm : (%, %) -> %
+ lcm : List(%) -> %    lcmCoef : (%, %) -> Record(llcm_res: %,coeff1: %,coeff2: %)
+ leftPower : (%, NonNegativeInteger) -> %    leftPower : (%, PositiveInteger) -> %
+ leftRecip : % -> Union(%,"failed")    li : % -> %
+ lift : % -> SparseUnivariatePolynomial(WSReal)    log : % -> %
+ log10 : % -> %    log2 : % -> %
+ map : ((WSReal -> WSReal), %) -> %    minimalPolynomial : % -> SparseUnivariatePolynomial(WSReal)
+ missing? : % -> Boolean    multiEuclidean : (List(%), %) -> Union(List(%),"failed")
+ mutable? : % -> Boolean    norm : % -> WSReal
+ nothing? : % -> Boolean    nthRoot : (%, Integer) -> %
+ numeric : % -> WSExpression    numeric : (%, PositiveInteger) -> WSExpression
+ numeric? : % -> Boolean    one? : % -> Boolean
+ opposite? : (%, %) -> Boolean    patternMatch : (%, Pattern(Float), PatternMatchResult(Float,%)) -> PatternMatchResult(Float,%)
+ pi : () -> %    plenaryPower : (%, PositiveInteger) -> %
+ polarCoordinates : % -> Record(r: WSReal,phi: WSReal)    prime? : % -> Boolean
+ principalIdeal : List(%) -> Record(coef: List(%),generator: %)    ?quo? : (%, %) -> %
+ rank : () -> PositiveInteger    real : % -> WSReal
+ recip : % -> Union(%,"failed")    reduce : SparseUnivariatePolynomial(WSReal) -> %
+ reduce : Fraction(SparseUnivariatePolynomial(WSReal)) -> Union(%,"failed")    reducedSystem : Matrix(%) -> Matrix(WSReal)
+ reducedSystem : (Matrix(%), Vector(%)) -> Record(mat: Matrix(WSReal),vec: Vector(WSReal))    regularRepresentation : % -> Matrix(WSReal)
+ regularRepresentation : (%, Vector(%)) -> Matrix(WSReal)    ?rem? : (%, %) -> %
+ represents : Vector(WSReal) -> %    represents : (Vector(WSReal), Vector(%)) -> %
+ retract : % -> Fraction(Integer)    retract : % -> Integer
+ retract : % -> WSReal    retractIfCan : % -> Union(Fraction(Integer),"failed")
+ retractIfCan : % -> Union(Integer,"failed")    retractIfCan : % -> Union(WSReal,"failed")
+ rightPower : (%, NonNegativeInteger) -> %    rightPower : (%, PositiveInteger) -> %
+ rightRecip : % -> Union(%,"failed")    sample : () -> %
+ sec : % -> %    sech : % -> %
+ sin : % -> %    sinc : % -> %
+ sinh : % -> %    sizeLess? : (%, %) -> Boolean
+ smaller? : (%, %) -> Boolean    sqrt : % -> %
+ squareFree : % -> Factored(%)    squareFreePart : % -> %
+ string : % -> String    subtractIfCan : (%, %) -> Union(%,"failed")
+ tan : % -> %    tanh : % -> %
+ toString : % -> String    toString : (%, WSExpression) -> String
+ trace : % -> WSReal    traceMatrix : () -> Matrix(WSReal)
+ traceMatrix : Vector(%) -> Matrix(WSReal)    unit? : % -> Boolean
+ unitCanonical : % -> %    unitNormal : % -> Record(unit: %,canonical: %,associate: %)
+ urand01 : () -> %    zero? : % -> Boolean
+ ?~=? : (%, %) -> Boolean
 ```
 
 ## Operations
@@ -226,6 +227,7 @@ Julia WS complex numbers using the MathLink Julia package.
 | [`jlId`](#jlid) | jlId(obj) returns the Julia indexed dictionary index referencing the object obj. |
 | [`jlNames`](#jlnames) | jlNames(obj) returns the names of obj depending of the type of obj. |
 | [`jlObject`](#jlobject) | jlObject() returns the internal Julia name of the Julia module used. For example: |
+| [`jlPrint`](#jlprint) | jlPrint(v) prints v (à la Julia). |
 | [`jlPropertyNames`](#jlpropertynames) | jlPropertyNames(obj) returns the property/element names of obj. |
 | [`jlRef`](#jlref) | jlRef(obj) returns the internal Lisp representation of the Julia object obj. |
 | [`jlSymbolic`](#jlsymbolic) | jlSymbolic(expr) returns the symbolic 'FullForm'. |
@@ -1303,6 +1305,13 @@ jlObject()$NMUnivariatePolynomial(NINT,'x)
 ```
 
 - **Signature**: `() -> String`
+- **From**: [`JLObjectType`](JLObjectType.md)
+
+#### `jlPrint` <a id="jlprint"></a>
+
+jlPrint(v) prints v (à la Julia).
+
+- **Signature**: `% -> Void`
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 #### `jlPropertyNames` <a id="jlpropertynames"></a>

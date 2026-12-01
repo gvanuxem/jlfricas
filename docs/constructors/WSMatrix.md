@@ -70,81 +70,81 @@ Julia WS matrices using the MathLink Julia package.
  jlGetJuliaIndex : % -> String    jlGetProperty : (%, JLSymbol) -> JLObject
  jlHead : % -> WSSymbol    jlId : % -> Integer
  jlNames : % -> JLObject    jlObject : () -> String
- jlPropertyNames : % -> JLObject    jlRef : % -> SExpression
- jlSymbolic : % -> String    jlText : (%, String) -> List(String)
- jlType : % -> Symbol    jlWSApply : (String, List(%)) -> WSExpression
- jlWSApply : (String, %, %, %, %, %) -> WSExpression    jlWSApply : (String, %, %, %, %) -> WSExpression
- jlWSApply : (String, %, %, %) -> WSExpression    jlWSApply : (String, %, %) -> WSExpression
- jlWSApply : (String, %) -> WSExpression    jlWSEval : (String, List(%)) -> WSExpression
- jlWSEval : (String, %, %, %, %, %) -> WSExpression    jlWSEval : (String, %, %, %, %) -> WSExpression
- jlWSEval : (String, %, %, %) -> WSExpression    jlWSEval : (String, %, %) -> WSExpression
- jlWSEval : (String, %) -> WSExpression    jlimref : String -> %
- jlref : String -> %    join : (%, %) -> %
- jordan : % -> Record(s: %,j: %)    kroneckerProduct : (%, %) -> % if E has SRNG
- kroneckerProduct : List(%) -> % if E has SRNG    kroneckerSum : (%, %) -> %
- kroneckerSum : List(%) -> %    kronecker_prod1 : (%, Integer, List(List(NonNegativeInteger)), List(%), NonNegativeInteger, NonNegativeInteger, Union(E,one)) -> Void
- last : % -> WSVector(E)    latex : % -> String
- length : % -> WSInteger    less? : (%, NonNegativeInteger) -> Boolean
- linearSolve : (%, %) -> %    listOfLists : % -> List(List(E))
- lu : % -> Record(lu: %,p: %,c: %)    map : ((E -> E), %) -> %
- map : (((E, E) -> E), %, %) -> %    map : (((E, E) -> E), %, %, E) -> %
- map! : ((E -> E), %) -> %    matrix : WSVector(E) -> %
- matrix : List(List(E)) -> %    matrix : (NonNegativeInteger, NonNegativeInteger, ((Integer, Integer) -> E)) -> %
- matrixFunction : (WSExpression, %) -> WSMatrix(WSExpression)    max : (((E, E) -> Boolean), %) -> E if % has ATFINAG
- max : % -> E if % has ATFINAG and E has ORDSET    maxColIndex : % -> Integer
- maxRowIndex : % -> Integer    member? : (E, %) -> Boolean if % has ATFINAG and E has BASTYPE
- members : % -> List(E) if % has ATFINAG    min : % -> E if % has ATFINAG and E has ORDSET
- minColIndex : % -> Integer    minRowIndex : % -> Integer
- minordet : % -> E if E has COMRING    minors : (%, WSInteger) -> %
- minors : % -> %    missing? : % -> Boolean
- more? : (%, NonNegativeInteger) -> Boolean    mutable? : % -> Boolean
- ncols : % -> NonNegativeInteger    new : (NonNegativeInteger, NonNegativeInteger, E) -> %
- norm : (%, WSExpression) -> E    norm : % -> E
- nothing? : % -> Boolean    nrows : % -> NonNegativeInteger
- nullSpace : % -> WSList(WSVector(E))    nullSpace : % -> List(WSVector(E)) if E has INTDOM
- nullity : % -> NonNegativeInteger if E has INTDOM    numeric : (%, PositiveInteger) -> WSExpression
- numeric : % -> WSExpression    numeric? : % -> Boolean
- part : (%, WSInteger) -> WSVector(E)    parts : % -> List(E)
- permanent : % -> E    positiveDefinite? : % -> Boolean
- positivePower : (%, Integer) -> % if E has SRNG    prepend : (%, WSVector(E)) -> %
- pseudoInverse : % -> %    qelt : (%, Integer, Integer) -> E
- qelt : (%, Integer) -> WSVector(E)    qnew : (NonNegativeInteger, NonNegativeInteger) -> %
- qr : % -> Record(q: %,r: %)    qsetelt : (%, Integer, Integer, E) -> %
- qsetelt : (%, Integer, WSVector(E)) -> %    qsetelt! : (%, Integer, Integer, E) -> E
- qsetelt! : (%, Integer, WSVector(E)) -> %    randomComplexMatrix : (WSList(WSComplex), WSList(WSInteger)) -> WSMatrix(WSComplex)
- randomRealMatrix : (WSList(WSReal), WSList(WSInteger)) -> WSMatrix(WSReal)    rank : % -> NonNegativeInteger if E has INTDOM
- removeDuplicates : % -> %    replacePart : (%, %) -> %
- rest : % -> %    reverse : (%, WSList(WSInteger)) -> %
- reverse : (%, WSInteger) -> %    reverse : % -> %
- riffle : (%, %, %) -> %    riffle : (%, %) -> %
- row : (%, Integer) -> %    row : (%, Integer) -> WSVector(E)
- rowEchelon : % -> % if E has EUCDOM    rowSlice : % -> Segment(Integer)
- sample : () -> %    scalarMatrix : (NonNegativeInteger, E) -> %
- schur : % -> Record(q: %,t: %)    setColumn! : (%, Integer, WSVector(E)) -> %
- setIntersection : (%, %) -> %    setRow! : (%, Integer, WSVector(E)) -> %
- setelt : (%, Integer, Integer, E) -> %    setelt : (%, Integer, WSVector(E)) -> %
- setelt! : (%, Integer, List(Segment(Integer)), %) -> %    setelt! : (%, List(Segment(Integer)), Integer, %) -> %
- setelt! : (%, Integer, Integer, E) -> E    setelt! : (%, Integer, List(Integer), %) -> %
- setelt! : (%, List(Integer), Integer, %) -> %    setelt! : (%, List(Integer), List(Integer), %) -> %
- setelt! : (%, Segment(Integer), Segment(Integer), %) -> %    setelt! : (%, List(Integer), Segment(Integer), %) -> %
- setelt! : (%, Segment(Integer), List(Integer), %) -> %    setelt! : (%, Segment(Integer), List(Segment(Integer)), %) -> %
- setelt! : (%, List(Segment(Integer)), Segment(Integer), %) -> %    setelt! : (%, List(Segment(Integer)), List(Segment(Integer)), %) -> %
- setelt! : (%, Integer, WSVector(E)) -> %    setsubMatrix! : (%, Integer, Integer, %) -> %
- size? : (%, NonNegativeInteger) -> Boolean    smaller? : (%, %) -> Boolean if E has COMPAR
- sort : % -> %    sorted? : % -> Boolean
- square? : % -> Boolean    squareTop : % -> %
- string : % -> String    subMatrix : (%, Integer, Integer, Integer, Integer) -> %
- svd : % -> Record(S: %,sv: %,V: %)    svdvals : % -> WSList(E)
- swapColumns! : (%, Integer, Integer) -> %    swapRows! : (%, Integer, Integer) -> %
- symmetric? : % -> Boolean    take : (%, WSList(WSInteger)) -> %
- take : (%, Integer) -> %    toString : (%, WSExpression) -> String
- toString : % -> String    total : % -> WSVector(E) if WSVector(E) has WSNUM
- trace : % -> E    transpose : % -> %
- transpose : WSVector(E) -> %    union : (%, %) -> %
- vertConcat : (%, %) -> %    vertConcat : List(%) -> %
- vertSplit : (%, PositiveInteger) -> List(%)    vertSplit : (%, List(NonNegativeInteger)) -> List(%)
- zero : (NonNegativeInteger, NonNegativeInteger) -> %    zero? : % -> Boolean if E has ABELMON
- ?~=? : (%, %) -> Boolean
+ jlPrint : % -> Void    jlPropertyNames : % -> JLObject
+ jlRef : % -> SExpression    jlSymbolic : % -> String
+ jlText : (%, String) -> List(String)    jlType : % -> Symbol
+ jlWSApply : (String, List(%)) -> WSExpression    jlWSApply : (String, %, %, %, %, %) -> WSExpression
+ jlWSApply : (String, %, %, %, %) -> WSExpression    jlWSApply : (String, %, %, %) -> WSExpression
+ jlWSApply : (String, %, %) -> WSExpression    jlWSApply : (String, %) -> WSExpression
+ jlWSEval : (String, List(%)) -> WSExpression    jlWSEval : (String, %, %, %, %, %) -> WSExpression
+ jlWSEval : (String, %, %, %, %) -> WSExpression    jlWSEval : (String, %, %, %) -> WSExpression
+ jlWSEval : (String, %, %) -> WSExpression    jlWSEval : (String, %) -> WSExpression
+ jlimref : String -> %    jlref : String -> %
+ join : (%, %) -> %    jordan : % -> Record(s: %,j: %)
+ kroneckerProduct : (%, %) -> % if E has SRNG    kroneckerProduct : List(%) -> % if E has SRNG
+ kroneckerSum : (%, %) -> %    kroneckerSum : List(%) -> %
+ kronecker_prod1 : (%, Integer, List(List(NonNegativeInteger)), List(%), NonNegativeInteger, NonNegativeInteger, Union(E,one)) -> Void    last : % -> WSVector(E)
+ latex : % -> String    length : % -> WSInteger
+ less? : (%, NonNegativeInteger) -> Boolean    linearSolve : (%, %) -> %
+ listOfLists : % -> List(List(E))    lu : % -> Record(lu: %,p: %,c: %)
+ map : ((E -> E), %) -> %    map : (((E, E) -> E), %, %) -> %
+ map : (((E, E) -> E), %, %, E) -> %    map! : ((E -> E), %) -> %
+ matrix : WSVector(E) -> %    matrix : List(List(E)) -> %
+ matrix : (NonNegativeInteger, NonNegativeInteger, ((Integer, Integer) -> E)) -> %    matrixFunction : (WSExpression, %) -> WSMatrix(WSExpression)
+ max : (((E, E) -> Boolean), %) -> E if % has ATFINAG    max : % -> E if % has ATFINAG and E has ORDSET
+ maxColIndex : % -> Integer    maxRowIndex : % -> Integer
+ member? : (E, %) -> Boolean if % has ATFINAG and E has BASTYPE    members : % -> List(E) if % has ATFINAG
+ min : % -> E if % has ATFINAG and E has ORDSET    minColIndex : % -> Integer
+ minRowIndex : % -> Integer    minordet : % -> E if E has COMRING
+ minors : (%, WSInteger) -> %    minors : % -> %
+ missing? : % -> Boolean    more? : (%, NonNegativeInteger) -> Boolean
+ mutable? : % -> Boolean    ncols : % -> NonNegativeInteger
+ new : (NonNegativeInteger, NonNegativeInteger, E) -> %    norm : (%, WSExpression) -> E
+ norm : % -> E    nothing? : % -> Boolean
+ nrows : % -> NonNegativeInteger    nullSpace : % -> WSList(WSVector(E))
+ nullSpace : % -> List(WSVector(E)) if E has INTDOM    nullity : % -> NonNegativeInteger if E has INTDOM
+ numeric : (%, PositiveInteger) -> WSExpression    numeric : % -> WSExpression
+ numeric? : % -> Boolean    part : (%, WSInteger) -> WSVector(E)
+ parts : % -> List(E)    permanent : % -> E
+ positiveDefinite? : % -> Boolean    positivePower : (%, Integer) -> % if E has SRNG
+ prepend : (%, WSVector(E)) -> %    pseudoInverse : % -> %
+ qelt : (%, Integer, Integer) -> E    qelt : (%, Integer) -> WSVector(E)
+ qnew : (NonNegativeInteger, NonNegativeInteger) -> %    qr : % -> Record(q: %,r: %)
+ qsetelt : (%, Integer, Integer, E) -> %    qsetelt : (%, Integer, WSVector(E)) -> %
+ qsetelt! : (%, Integer, Integer, E) -> E    qsetelt! : (%, Integer, WSVector(E)) -> %
+ randomComplexMatrix : (WSList(WSComplex), WSList(WSInteger)) -> WSMatrix(WSComplex)    randomRealMatrix : (WSList(WSReal), WSList(WSInteger)) -> WSMatrix(WSReal)
+ rank : % -> NonNegativeInteger if E has INTDOM    removeDuplicates : % -> %
+ replacePart : (%, %) -> %    rest : % -> %
+ reverse : (%, WSList(WSInteger)) -> %    reverse : (%, WSInteger) -> %
+ reverse : % -> %    riffle : (%, %, %) -> %
+ riffle : (%, %) -> %    row : (%, Integer) -> %
+ row : (%, Integer) -> WSVector(E)    rowEchelon : % -> % if E has EUCDOM
+ rowSlice : % -> Segment(Integer)    sample : () -> %
+ scalarMatrix : (NonNegativeInteger, E) -> %    schur : % -> Record(q: %,t: %)
+ setColumn! : (%, Integer, WSVector(E)) -> %    setIntersection : (%, %) -> %
+ setRow! : (%, Integer, WSVector(E)) -> %    setelt : (%, Integer, Integer, E) -> %
+ setelt : (%, Integer, WSVector(E)) -> %    setelt! : (%, Integer, List(Segment(Integer)), %) -> %
+ setelt! : (%, List(Segment(Integer)), Integer, %) -> %    setelt! : (%, Integer, Integer, E) -> E
+ setelt! : (%, Integer, List(Integer), %) -> %    setelt! : (%, List(Integer), Integer, %) -> %
+ setelt! : (%, List(Integer), List(Integer), %) -> %    setelt! : (%, Segment(Integer), Segment(Integer), %) -> %
+ setelt! : (%, List(Integer), Segment(Integer), %) -> %    setelt! : (%, Segment(Integer), List(Integer), %) -> %
+ setelt! : (%, Segment(Integer), List(Segment(Integer)), %) -> %    setelt! : (%, List(Segment(Integer)), Segment(Integer), %) -> %
+ setelt! : (%, List(Segment(Integer)), List(Segment(Integer)), %) -> %    setelt! : (%, Integer, WSVector(E)) -> %
+ setsubMatrix! : (%, Integer, Integer, %) -> %    size? : (%, NonNegativeInteger) -> Boolean
+ smaller? : (%, %) -> Boolean if E has COMPAR    sort : % -> %
+ sorted? : % -> Boolean    square? : % -> Boolean
+ squareTop : % -> %    string : % -> String
+ subMatrix : (%, Integer, Integer, Integer, Integer) -> %    svd : % -> Record(S: %,sv: %,V: %)
+ svdvals : % -> WSList(E)    swapColumns! : (%, Integer, Integer) -> %
+ swapRows! : (%, Integer, Integer) -> %    symmetric? : % -> Boolean
+ take : (%, WSList(WSInteger)) -> %    take : (%, Integer) -> %
+ toString : (%, WSExpression) -> String    toString : % -> String
+ total : % -> WSVector(E) if WSVector(E) has WSNUM    trace : % -> E
+ transpose : % -> %    transpose : WSVector(E) -> %
+ union : (%, %) -> %    vertConcat : (%, %) -> %
+ vertConcat : List(%) -> %    vertSplit : (%, PositiveInteger) -> List(%)
+ vertSplit : (%, List(NonNegativeInteger)) -> List(%)    zero : (NonNegativeInteger, NonNegativeInteger) -> %
+ zero? : % -> Boolean if E has ABELMON    ?~=? : (%, %) -> Boolean
 ```
 
 ## Operations
@@ -222,6 +222,7 @@ Julia WS matrices using the MathLink Julia package.
 | [`jlId`](#jlid) | jlId(obj) returns the Julia indexed dictionary index referencing the object obj. |
 | [`jlNames`](#jlnames) | jlNames(obj) returns the names of obj depending of the type of obj. |
 | [`jlObject`](#jlobject) | jlObject() returns the internal Julia name of the Julia module used. For example: |
+| [`jlPrint`](#jlprint) | jlPrint(v) prints v (à la Julia). |
 | [`jlPropertyNames`](#jlpropertynames) | jlPropertyNames(obj) returns the property/element names of obj. |
 | [`jlRef`](#jlref) | jlRef(obj) returns the internal Lisp representation of the Julia object obj. |
 | [`jlSymbolic`](#jlsymbolic) | jlSymbolic(expr) returns the symbolic 'FullForm'. |
@@ -1239,6 +1240,13 @@ jlObject()$NMUnivariatePolynomial(NINT,'x)
 ```
 
 - **Signature**: `() -> String`
+- **From**: [`JLObjectType`](JLObjectType.md)
+
+#### `jlPrint` <a id="jlprint"></a>
+
+jlPrint(v) prints v (à la Julia).
+
+- **Signature**: `% -> Void`
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 #### `jlPropertyNames` <a id="jlpropertynames"></a>

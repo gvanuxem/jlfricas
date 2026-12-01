@@ -8,7 +8,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 
 **WSExpression is a domain constructor.**  
 **Abbreviation for WSExpression is WSEXPR**  
-**524 names for 852 operations in this domain.**
+**525 names for 853 operations in this domain.**
 
 ## Signatures
 
@@ -237,208 +237,209 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
  jlGetJuliaIndex : % -> String    jlGetProperty : (%, JLSymbol) -> JLObject
  jlHead : % -> WSSymbol    jlId : % -> Integer
  jlNames : % -> JLObject    jlObject : () -> String
- jlPropertyNames : % -> JLObject    jlRef : % -> SExpression
- jlSymbolic : % -> String    jlText : (%, String) -> List(String)
- jlType : % -> Symbol    jlWSAccuracy : % -> %
- jlWSApply : (String, %) -> %    jlWSApply : (String, %, %) -> %
- jlWSApply : (String, %, %, %) -> %    jlWSApply : (String, %, %, %, %) -> %
- jlWSApply : (String, %, %, %, %, %) -> %    jlWSApply : (String, List(%)) -> %
- jlWSApply : (String, %) -> WSExpression    jlWSApply : (String, %, %) -> WSExpression
- jlWSApply : (String, %, %, %) -> WSExpression    jlWSApply : (String, %, %, %, %) -> WSExpression
- jlWSApply : (String, %, %, %, %, %) -> WSExpression    jlWSApply : (String, List(%)) -> WSExpression
- jlWSDefined? : String -> Boolean    jlWSEval : (String, %) -> %
- jlWSEval : (String, %, %) -> %    jlWSEval : (String, %, %, %) -> %
- jlWSEval : (String, %, %, %, %) -> %    jlWSEval : (String, %, %, %, %, %) -> %
- jlWSEval : (String, List(%)) -> %    jlWSEval : (String, %) -> WSExpression
- jlWSEval : (String, %, %) -> WSExpression    jlWSEval : (String, %, %, %) -> WSExpression
- jlWSEval : (String, %, %, %, %) -> WSExpression    jlWSEval : (String, %, %, %, %, %) -> WSExpression
- jlWSEval : (String, List(%)) -> WSExpression    jlWSGreedyEval : Boolean -> Void
- jlWSPrecision : % -> %    jlWSSetAccuracy : (%, %) -> %
- jlWSSetOptions : (%, %) -> %    jlWSSetPrecision : (%, %) -> %
- jlimref : String -> %    jlref : String -> %
- join : (%, %) -> %    kelvinBei : (%, %) -> %
- kelvinBer : (%, %) -> %    kelvinKei : (%, %) -> %
- kelvinKer : (%, %) -> %    kernel : (BasicOperator, %) -> %
- kernel : (BasicOperator, List(%)) -> %    kernels : % -> List(Kernel(%))
- kernels : List(%) -> List(Kernel(%))    key? : (%, %) -> Boolean
- keys : % -> %    kleinInvariantJ : % -> %
- krawtchoukK : (%, %, %, %) -> %    kummerM : (%, %, %) -> %
- kummerU : (%, %, %) -> %    laguerreL : (%, %) -> %
- laguerreL : (%, %, %) -> %    lambertW : % -> %
- lambertW : (WSInteger, %) -> %    last : % -> %
- latex : % -> String    lcm : (%, %) -> %
- lcm : List(%) -> %    lcmCoef : (%, %) -> Record(llcm_res: %,coeff1: %,coeff2: %)
- leftPower : (%, NonNegativeInteger) -> %    leftPower : (%, PositiveInteger) -> %
- leftRecip : % -> Union(%,"failed")    legendreP : (%, %) -> %
- legendreP : (%, %, %) -> %    legendreQ : (%, %) -> %
- legendreQ : (%, %, %) -> %    length : % -> %
- length : % -> WSInteger    lerchPhi : (%, %, %) -> %
- level : (%, %) -> WSList(%)    level : (%, %, Boolean) -> WSList(%)
- li : % -> %    lift : % -> SparseUnivariatePolynomial(%)
- limit : (%, %) -> %    log : % -> %
- log10 : % -> %    log2 : % -> %
- logBarnesG : % -> %    logGamma : % -> %
- lommelS1 : (%, %, %) -> %    lommelS2 : (%, %, %) -> %
- lookup : (%, %) -> %    lookup : (%, %, %) -> %
- machineNumber? : % -> Boolean    mainKernel : % -> Union(Kernel(%),"failed")
- map : ((% -> %), %) -> %    map : ((% -> %), Kernel(%)) -> %
- mathieuC : (%, %, %) -> %    mathieuCPrime : (%, %, %) -> %
- mathieuCharacteristicA : (%, %) -> %    mathieuCharacteristicB : (%, %) -> %
- mathieuCharacteristicExponent : (%, %) -> %    mathieuS : (%, %, %) -> %
- mathieuSPrime : (%, %, %) -> %    matrixForm : % -> %
- maxLimit : (%, %) -> %    maximize : (%, %) -> %
- maximize : (%, %, %) -> %    maximize : (%, Symbol) -> %
- meixnerM : (%, %, %, %) -> %    meixnerP : (%, %, %, %) -> %
- member? : (%, %) -> Boolean    minLimit : (%, %) -> %
- minPoly : Kernel(%) -> SparseUnivariatePolynomial(%)    minimalPolynomial : (%, %) -> %
- minimalPolynomial : (%, %, %) -> %    minimalPolynomial : % -> SparseUnivariatePolynomial(%)
- minimize : (%, %) -> %    minimize : (%, %, %) -> %
- minimize : (%, Symbol) -> %    missing? : % -> Boolean
- modularLambda : % -> %    monomialList : % -> %
- multiEuclidean : (List(%), %) -> Union(List(%),"failed")    mutable? : % -> Boolean
- negative? : % -> Boolean    norm : % -> %
- normal : % -> %    normal : (%, %) -> %
- nothing? : % -> Boolean    nthRoot : (%, Integer) -> %
- number? : % -> Boolean    numberForm : % -> %
- numberForm : (%, %) -> %    numer : % -> SparseMultivariatePolynomial(%,Kernel(%))
- numerDenom : % -> WSList(%)    numerator : % -> %
- numeric : % -> WSExpression    numeric : (%, PositiveInteger) -> WSExpression
- numeric? : % -> Boolean    numericDSolve : (%, %, %) -> %
- numericDSolve : (%, %, %, %) -> %    numericDSolve : (Equation(%), %, %) -> %
- numericDSolveValue : (%, %, %) -> %    numericDSolveValue : (%, %, %, %) -> %
- numericDSolveValue : (Equation(%), %, %) -> %    numericIntegrate : (%, %) -> %
- numericIntegrate : (%, %, Segment(Integer)) -> %    numericMaximize : (%, %) -> %
- numericMaximize : (%, %, %) -> %    numericMaximize : (%, Symbol) -> %
- numericMinimize : (%, %) -> %    numericMinimize : (%, %, %) -> %
- numericMinimize : (%, Symbol) -> %    numericProduct : (%, %) -> %
- numericProduct : (%, %, Segment(Integer)) -> %    numericSolve : (%, %) -> %
- numericSolve : (Equation(%), %) -> %    numericSum : (%, %) -> %
- numericSum : (%, %, Segment(Integer)) -> %    one? : % -> Boolean
- operator : BasicOperator -> BasicOperator    operators : % -> List(BasicOperator)
- opposite? : (%, %) -> Boolean    padeApproximant : (%, %) -> %
- parabolicCylinderD : (%, %) -> %    paren : % -> %
- part : (%, WSInteger) -> %    percentForm : % -> %
- percentForm : (%, %) -> %    permutation : (%, %) -> %
- pi : () -> %    plenaryPower : (%, PositiveInteger) -> %
- pochhammer : (%, %) -> %    polygamma : (%, %) -> %
- polylog : (%, %) -> %    polylog : (%, %, %) -> %
- polynomial? : (%, %) -> Boolean    polynomial? : (%, WSList(%)) -> Boolean
- polynomialExpression? : (%, %) -> Boolean    polynomialExpression? : (%, WSList(%)) -> Boolean
- polynomialExtendedGCD : (%, %, %) -> %    polynomialGCD : (%, %) -> %
- polynomialGCD : (%, %, %) -> %    polynomialLCM : (%, %) -> %
- polynomialLCM : (%, %, %) -> %    polynomialMod : (%, %) -> %
- polynomialQuotient : (%, %, %) -> %    polynomialQuotientRemainder : (%, %, %) -> WSList(%)
- polynomialReduce : (%, %, %) -> %    polynomialRemainder : (%, %, %) -> %
- positive? : % -> Boolean    positiveInfinity : () -> %
- powerExpand : % -> %    powerExpand : (%, %) -> %
- prepend : (%, %) -> %    prime? : % -> Boolean
- principalIdeal : List(%) -> Record(coef: List(%),generator: %)    product : (%, %) -> %
- product : (%, %, Segment(Integer)) -> %    product : (%, SegmentBinding(%)) -> %
- product : (%, Symbol) -> %    qBinomial : (%, %, %) -> %
- qFactorial : (%, %) -> %    qGamma : (%, %) -> %
- qPochhammer : (%, %) -> %    qPochhammer : (%, %, %) -> %
- qPolyGamma : (%, %) -> %    qPolyGamma : (%, %, %) -> %
- qelt : (%, Integer) -> %    qsetelt : (%, Integer, %) -> %
- qsetelt! : (%, Integer, %) -> %    quantityForm : (%, %) -> %
- quantityForm : (%, WSList(%)) -> %    quantityMagnitude : % -> %
- quantityUnit : % -> %    ?quo? : (%, %) -> %
- racahR : (%, %, %, %, %, %) -> %    ramanujanTau : % -> %
- ramanujanTauL : % -> %    ramanujanTauTheta : % -> %
- ramanujanTauZ : % -> %    rank : () -> PositiveInteger
- rational? : % -> Boolean    rationalApproximation : % -> %
- rationalApproximation : (%, %) -> %    rationalExpression? : (%, %) -> Boolean
- rationalExpression? : (%, WSList(%)) -> Boolean    real : % -> %
- real? : % -> Boolean    realNumeric? : % -> Boolean
- realNumericSolve : (%, %) -> %    realNumericSolve : (Equation(%), %) -> %
- recip : % -> Union(%,"failed")    reduce : (%, %) -> %
- reduce : (%, %, %) -> %    reduce : (Equation(%), %) -> %
- reduce : (Equation(%), %, %) -> %    reduce : SparseUnivariatePolynomial(%) -> %
- reduce : Fraction(SparseUnivariatePolynomial(%)) -> Union(%,"failed")    reducedSystem : Matrix(%) -> Matrix(%)
- reducedSystem : (Matrix(%), Vector(%)) -> Record(mat: Matrix(%),vec: Vector(%))    refine : (%, %) -> %
- regularRepresentation : % -> Matrix(%)    regularRepresentation : (%, Vector(%)) -> Matrix(%)
- ?rem? : (%, %) -> %    removeDuplicates : % -> %
- replace : (%, %) -> %    replace : (%, %, %) -> %
- replaceAll : (%, %) -> %    replaceAt : (%, %, %) -> %
- replacePart : (%, %) -> %    replaceRepeated : (%, %) -> %
- represents : Vector(%) -> %    represents : (Vector(%), Vector(%)) -> %
- residue : (%, %) -> %    residueSum : (%, %) -> %
- rest : % -> %    resultant : (%, %, %) -> %
- retract : % -> %    retract : % -> Expression(Float)
- retract : % -> Expression(Integer)    retract : % -> Fraction(Integer) if % has RETRACT(FRAC(INT))
- retract : % -> Fraction(Polynomial(%))    retract : % -> Kernel(%)
- retract : % -> Polynomial(%)    retract : % -> Symbol
- retractIfCan : % -> Union(%,"failed")    retractIfCan : % -> Union(DoubleFloat,"failed")
- retractIfCan : % -> Union(Expression(Float),"failed")    retractIfCan : % -> Union(Expression(Integer),"failed")
- retractIfCan : % -> Union(Fraction(Integer),"failed") if % has RETRACT(FRAC(INT))    retractIfCan : % -> Union(Fraction(Polynomial(%)),"failed")
- retractIfCan : % -> Union(JLFloat64,"failed")    retractIfCan : % -> Union(Kernel(%),"failed")
- retractIfCan : % -> Union(Polynomial(%),"failed")    retractIfCan : % -> Union(Symbol,"failed")
- reverse : % -> %    reverse : (%, WSInteger) -> %
- reverse : (%, WSList(WSInteger)) -> %    riemannSiegelTheta : % -> %
- riemannSiegelZ : % -> %    riemannZeta : % -> %
- riemannZeta : (%, %) -> %    riffle : (%, %) -> %
- riffle : (%, %, %) -> %    rightPower : (%, NonNegativeInteger) -> %
- rightPower : (%, PositiveInteger) -> %    rightRecip : % -> Union(%,"failed")
- rootOf : % -> %    rootOf : (%, Symbol) -> %
- rootOf : Polynomial(%) -> %    rootOf : SparseUnivariatePolynomial(%) -> %
- rootOf : (SparseUnivariatePolynomial(%), Symbol) -> %    rootReduce : % -> %
- rootSum : (%, SparseUnivariatePolynomial(%), Symbol) -> %    rootsOf : % -> List(%)
- rootsOf : (%, Symbol) -> List(%)    rootsOf : Polynomial(%) -> List(%)
- rootsOf : SparseUnivariatePolynomial(%) -> List(%)    rootsOf : (SparseUnivariatePolynomial(%), Symbol) -> List(%)
- round : % -> %    sample : () -> %
- scientificForm : % -> %    scientificForm : (%, %) -> %
- sec : % -> %    sech : % -> %
- select : (%, %) -> %    select : (%, %, %) -> %
- series : (%, %) -> %    setIntersection : (%, %) -> %
- setelt : (%, Integer, %) -> %    setelt! : (%, Integer, %) -> %
- siegelTheta : (%, %) -> %    siegelTheta : (%, %, %) -> %
- sign : % -> %    simplify : % -> %
- simplify : (%, %) -> %    sin : % -> %
- sinc : % -> %    sinh : % -> %
- sizeLess? : (%, %) -> Boolean    smaller? : (%, %) -> Boolean
- solve : (%, %) -> WSList(WSList(%))    solve : (%, %, %) -> WSList(WSList(%))
- solve : (Equation(%), %) -> WSList(WSList(%))    solve : (Equation(%), %, %) -> WSList(WSList(%))
- solveLinearPolynomialEquation : (List(SparseUnivariatePolynomial(%)), SparseUnivariatePolynomial(%)) -> Union(List(SparseUnivariatePolynomial(%)),"failed") if % has PFECAT    sort : % -> %
- sorted? : % -> Boolean    sphericalBesselJ : (%, %) -> %
- sphericalBesselY : (%, %) -> %    sphericalHankelH1 : (%, %) -> %
- sphericalHankelH2 : (%, %) -> %    sphericalHarmonicY : (%, %, %, %) -> %
- sqrt : % -> %    squareFree : % -> Factored(%)
- squareFreePart : % -> %    squareFreePolynomial : SparseUnivariatePolynomial(%) -> Factored(SparseUnivariatePolynomial(%)) if % has PFECAT
- stieltjesGamma : % -> %    stieltjesGamma : (%, %) -> %
- string : % -> String    struveH : (%, %) -> %
- struveL : (%, %) -> %    subResultants : (%, %, %) -> %
- subst : (%, Equation(%)) -> %    subst : (%, List(Equation(%))) -> %
- subst : (%, List(Kernel(%)), List(%)) -> %    subtractIfCan : (%, %) -> Union(%,"failed")
- sum : (%, %) -> %    sum : (%, %, Segment(Integer)) -> %
- sum : (%, Symbol) -> %    summation : (%, SegmentBinding(%)) -> %
- summation : (%, Symbol) -> %    symmetricPolynomial : (%, WSList(%)) -> %
- symmetricReduction : (%, WSList(%)) -> WSList(%)    symmetricReduction : (%, WSList(%), WSList(%)) -> WSList(%)
- take : (%, Integer) -> %    take : (%, WSList(WSInteger)) -> %
- tan : % -> %    tanh : % -> %
- toExpression : String -> %    toExpression : (String, %) -> %
- toExpression : (String, %, %) -> %    toString : % -> String
- toString : (%, %) -> String    together : % -> %
- tower : % -> List(Kernel(%))    tower : List(%) -> List(Kernel(%))
- trace : % -> %    traceMatrix : () -> Matrix(%)
- traceMatrix : Vector(%) -> Matrix(%)    traditionalForm : % -> %
- trigExpand : % -> %    trigFactor : % -> %
- trigFactorList : % -> WSList(%)    trigReduce : % -> %
- trigToExp : % -> %    union : (%, %) -> %
- unit? : % -> Boolean    unitCanonical : % -> %
- unitNormal : % -> Record(unit: %,canonical: %,associate: %)    unitStep : % -> %
- univariate : (%, Kernel(%)) -> Fraction(SparseUnivariatePolynomial(%))    values : % -> %
- variables : % -> List(Symbol)    variables : List(%) -> List(Symbol)
- variables : % -> WSList(%)    weberE : (%, %) -> %
- weberE : (%, %, %) -> %    weierstrassP : (%, %, %) -> %
- weierstrassPInverse : (%, %, %) -> %    weierstrassPPrime : (%, %, %) -> %
- weierstrassSigma : (%, %, %) -> %    weierstrassZeta : (%, %, %) -> %
- whittakerM : (%, %, %) -> %    whittakerW : (%, %, %) -> %
- wilsonW : (%, %, %, %, %, %) -> %    zernikeR : (%, %, %) -> %
- zero? : % -> Boolean    zeroOf : % -> %
- zeroOf : (%, Symbol) -> %    zeroOf : Polynomial(%) -> %
- zeroOf : SparseUnivariatePolynomial(%) -> %    zeroOf : (SparseUnivariatePolynomial(%), Symbol) -> %
- zerosOf : % -> List(%)    zerosOf : (%, Symbol) -> List(%)
- zerosOf : Polynomial(%) -> List(%)    zerosOf : SparseUnivariatePolynomial(%) -> List(%)
- zerosOf : (SparseUnivariatePolynomial(%), Symbol) -> List(%)    ?~=? : (%, %) -> Boolean
+ jlPrint : % -> Void    jlPropertyNames : % -> JLObject
+ jlRef : % -> SExpression    jlSymbolic : % -> String
+ jlText : (%, String) -> List(String)    jlType : % -> Symbol
+ jlWSAccuracy : % -> %    jlWSApply : (String, %) -> %
+ jlWSApply : (String, %, %) -> %    jlWSApply : (String, %, %, %) -> %
+ jlWSApply : (String, %, %, %, %) -> %    jlWSApply : (String, %, %, %, %, %) -> %
+ jlWSApply : (String, List(%)) -> %    jlWSApply : (String, %) -> WSExpression
+ jlWSApply : (String, %, %) -> WSExpression    jlWSApply : (String, %, %, %) -> WSExpression
+ jlWSApply : (String, %, %, %, %) -> WSExpression    jlWSApply : (String, %, %, %, %, %) -> WSExpression
+ jlWSApply : (String, List(%)) -> WSExpression    jlWSDefined? : String -> Boolean
+ jlWSEval : (String, %) -> %    jlWSEval : (String, %, %) -> %
+ jlWSEval : (String, %, %, %) -> %    jlWSEval : (String, %, %, %, %) -> %
+ jlWSEval : (String, %, %, %, %, %) -> %    jlWSEval : (String, List(%)) -> %
+ jlWSEval : (String, %) -> WSExpression    jlWSEval : (String, %, %) -> WSExpression
+ jlWSEval : (String, %, %, %) -> WSExpression    jlWSEval : (String, %, %, %, %) -> WSExpression
+ jlWSEval : (String, %, %, %, %, %) -> WSExpression    jlWSEval : (String, List(%)) -> WSExpression
+ jlWSGreedyEval : Boolean -> Void    jlWSPrecision : % -> %
+ jlWSSetAccuracy : (%, %) -> %    jlWSSetOptions : (%, %) -> %
+ jlWSSetPrecision : (%, %) -> %    jlimref : String -> %
+ jlref : String -> %    join : (%, %) -> %
+ kelvinBei : (%, %) -> %    kelvinBer : (%, %) -> %
+ kelvinKei : (%, %) -> %    kelvinKer : (%, %) -> %
+ kernel : (BasicOperator, %) -> %    kernel : (BasicOperator, List(%)) -> %
+ kernels : % -> List(Kernel(%))    kernels : List(%) -> List(Kernel(%))
+ key? : (%, %) -> Boolean    keys : % -> %
+ kleinInvariantJ : % -> %    krawtchoukK : (%, %, %, %) -> %
+ kummerM : (%, %, %) -> %    kummerU : (%, %, %) -> %
+ laguerreL : (%, %) -> %    laguerreL : (%, %, %) -> %
+ lambertW : % -> %    lambertW : (WSInteger, %) -> %
+ last : % -> %    latex : % -> String
+ lcm : (%, %) -> %    lcm : List(%) -> %
+ lcmCoef : (%, %) -> Record(llcm_res: %,coeff1: %,coeff2: %)    leftPower : (%, NonNegativeInteger) -> %
+ leftPower : (%, PositiveInteger) -> %    leftRecip : % -> Union(%,"failed")
+ legendreP : (%, %) -> %    legendreP : (%, %, %) -> %
+ legendreQ : (%, %) -> %    legendreQ : (%, %, %) -> %
+ length : % -> %    length : % -> WSInteger
+ lerchPhi : (%, %, %) -> %    level : (%, %) -> WSList(%)
+ level : (%, %, Boolean) -> WSList(%)    li : % -> %
+ lift : % -> SparseUnivariatePolynomial(%)    limit : (%, %) -> %
+ log : % -> %    log10 : % -> %
+ log2 : % -> %    logBarnesG : % -> %
+ logGamma : % -> %    lommelS1 : (%, %, %) -> %
+ lommelS2 : (%, %, %) -> %    lookup : (%, %) -> %
+ lookup : (%, %, %) -> %    machineNumber? : % -> Boolean
+ mainKernel : % -> Union(Kernel(%),"failed")    map : ((% -> %), %) -> %
+ map : ((% -> %), Kernel(%)) -> %    mathieuC : (%, %, %) -> %
+ mathieuCPrime : (%, %, %) -> %    mathieuCharacteristicA : (%, %) -> %
+ mathieuCharacteristicB : (%, %) -> %    mathieuCharacteristicExponent : (%, %) -> %
+ mathieuS : (%, %, %) -> %    mathieuSPrime : (%, %, %) -> %
+ matrixForm : % -> %    maxLimit : (%, %) -> %
+ maximize : (%, %) -> %    maximize : (%, %, %) -> %
+ maximize : (%, Symbol) -> %    meixnerM : (%, %, %, %) -> %
+ meixnerP : (%, %, %, %) -> %    member? : (%, %) -> Boolean
+ minLimit : (%, %) -> %    minPoly : Kernel(%) -> SparseUnivariatePolynomial(%)
+ minimalPolynomial : (%, %) -> %    minimalPolynomial : (%, %, %) -> %
+ minimalPolynomial : % -> SparseUnivariatePolynomial(%)    minimize : (%, %) -> %
+ minimize : (%, %, %) -> %    minimize : (%, Symbol) -> %
+ missing? : % -> Boolean    modularLambda : % -> %
+ monomialList : % -> %    multiEuclidean : (List(%), %) -> Union(List(%),"failed")
+ mutable? : % -> Boolean    negative? : % -> Boolean
+ norm : % -> %    normal : % -> %
+ normal : (%, %) -> %    nothing? : % -> Boolean
+ nthRoot : (%, Integer) -> %    number? : % -> Boolean
+ numberForm : % -> %    numberForm : (%, %) -> %
+ numer : % -> SparseMultivariatePolynomial(%,Kernel(%))    numerDenom : % -> WSList(%)
+ numerator : % -> %    numeric : % -> WSExpression
+ numeric : (%, PositiveInteger) -> WSExpression    numeric? : % -> Boolean
+ numericDSolve : (%, %, %) -> %    numericDSolve : (%, %, %, %) -> %
+ numericDSolve : (Equation(%), %, %) -> %    numericDSolveValue : (%, %, %) -> %
+ numericDSolveValue : (%, %, %, %) -> %    numericDSolveValue : (Equation(%), %, %) -> %
+ numericIntegrate : (%, %) -> %    numericIntegrate : (%, %, Segment(Integer)) -> %
+ numericMaximize : (%, %) -> %    numericMaximize : (%, %, %) -> %
+ numericMaximize : (%, Symbol) -> %    numericMinimize : (%, %) -> %
+ numericMinimize : (%, %, %) -> %    numericMinimize : (%, Symbol) -> %
+ numericProduct : (%, %) -> %    numericProduct : (%, %, Segment(Integer)) -> %
+ numericSolve : (%, %) -> %    numericSolve : (Equation(%), %) -> %
+ numericSum : (%, %) -> %    numericSum : (%, %, Segment(Integer)) -> %
+ one? : % -> Boolean    operator : BasicOperator -> BasicOperator
+ operators : % -> List(BasicOperator)    opposite? : (%, %) -> Boolean
+ padeApproximant : (%, %) -> %    parabolicCylinderD : (%, %) -> %
+ paren : % -> %    part : (%, WSInteger) -> %
+ percentForm : % -> %    percentForm : (%, %) -> %
+ permutation : (%, %) -> %    pi : () -> %
+ plenaryPower : (%, PositiveInteger) -> %    pochhammer : (%, %) -> %
+ polygamma : (%, %) -> %    polylog : (%, %) -> %
+ polylog : (%, %, %) -> %    polynomial? : (%, %) -> Boolean
+ polynomial? : (%, WSList(%)) -> Boolean    polynomialExpression? : (%, %) -> Boolean
+ polynomialExpression? : (%, WSList(%)) -> Boolean    polynomialExtendedGCD : (%, %, %) -> %
+ polynomialGCD : (%, %) -> %    polynomialGCD : (%, %, %) -> %
+ polynomialLCM : (%, %) -> %    polynomialLCM : (%, %, %) -> %
+ polynomialMod : (%, %) -> %    polynomialQuotient : (%, %, %) -> %
+ polynomialQuotientRemainder : (%, %, %) -> WSList(%)    polynomialReduce : (%, %, %) -> %
+ polynomialRemainder : (%, %, %) -> %    positive? : % -> Boolean
+ positiveInfinity : () -> %    powerExpand : % -> %
+ powerExpand : (%, %) -> %    prepend : (%, %) -> %
+ prime? : % -> Boolean    principalIdeal : List(%) -> Record(coef: List(%),generator: %)
+ product : (%, %) -> %    product : (%, %, Segment(Integer)) -> %
+ product : (%, SegmentBinding(%)) -> %    product : (%, Symbol) -> %
+ qBinomial : (%, %, %) -> %    qFactorial : (%, %) -> %
+ qGamma : (%, %) -> %    qPochhammer : (%, %) -> %
+ qPochhammer : (%, %, %) -> %    qPolyGamma : (%, %) -> %
+ qPolyGamma : (%, %, %) -> %    qelt : (%, Integer) -> %
+ qsetelt : (%, Integer, %) -> %    qsetelt! : (%, Integer, %) -> %
+ quantityForm : (%, %) -> %    quantityForm : (%, WSList(%)) -> %
+ quantityMagnitude : % -> %    quantityUnit : % -> %
+ ?quo? : (%, %) -> %    racahR : (%, %, %, %, %, %) -> %
+ ramanujanTau : % -> %    ramanujanTauL : % -> %
+ ramanujanTauTheta : % -> %    ramanujanTauZ : % -> %
+ rank : () -> PositiveInteger    rational? : % -> Boolean
+ rationalApproximation : % -> %    rationalApproximation : (%, %) -> %
+ rationalExpression? : (%, %) -> Boolean    rationalExpression? : (%, WSList(%)) -> Boolean
+ real : % -> %    real? : % -> Boolean
+ realNumeric? : % -> Boolean    realNumericSolve : (%, %) -> %
+ realNumericSolve : (Equation(%), %) -> %    recip : % -> Union(%,"failed")
+ reduce : (%, %) -> %    reduce : (%, %, %) -> %
+ reduce : (Equation(%), %) -> %    reduce : (Equation(%), %, %) -> %
+ reduce : SparseUnivariatePolynomial(%) -> %    reduce : Fraction(SparseUnivariatePolynomial(%)) -> Union(%,"failed")
+ reducedSystem : Matrix(%) -> Matrix(%)    reducedSystem : (Matrix(%), Vector(%)) -> Record(mat: Matrix(%),vec: Vector(%))
+ refine : (%, %) -> %    regularRepresentation : % -> Matrix(%)
+ regularRepresentation : (%, Vector(%)) -> Matrix(%)    ?rem? : (%, %) -> %
+ removeDuplicates : % -> %    replace : (%, %) -> %
+ replace : (%, %, %) -> %    replaceAll : (%, %) -> %
+ replaceAt : (%, %, %) -> %    replacePart : (%, %) -> %
+ replaceRepeated : (%, %) -> %    represents : Vector(%) -> %
+ represents : (Vector(%), Vector(%)) -> %    residue : (%, %) -> %
+ residueSum : (%, %) -> %    rest : % -> %
+ resultant : (%, %, %) -> %    retract : % -> %
+ retract : % -> Expression(Float)    retract : % -> Expression(Integer)
+ retract : % -> Fraction(Integer) if % has RETRACT(FRAC(INT))    retract : % -> Fraction(Polynomial(%))
+ retract : % -> Kernel(%)    retract : % -> Polynomial(%)
+ retract : % -> Symbol    retractIfCan : % -> Union(%,"failed")
+ retractIfCan : % -> Union(DoubleFloat,"failed")    retractIfCan : % -> Union(Expression(Float),"failed")
+ retractIfCan : % -> Union(Expression(Integer),"failed")    retractIfCan : % -> Union(Fraction(Integer),"failed") if % has RETRACT(FRAC(INT))
+ retractIfCan : % -> Union(Fraction(Polynomial(%)),"failed")    retractIfCan : % -> Union(JLFloat64,"failed")
+ retractIfCan : % -> Union(Kernel(%),"failed")    retractIfCan : % -> Union(Polynomial(%),"failed")
+ retractIfCan : % -> Union(Symbol,"failed")    reverse : % -> %
+ reverse : (%, WSInteger) -> %    reverse : (%, WSList(WSInteger)) -> %
+ riemannSiegelTheta : % -> %    riemannSiegelZ : % -> %
+ riemannZeta : % -> %    riemannZeta : (%, %) -> %
+ riffle : (%, %) -> %    riffle : (%, %, %) -> %
+ rightPower : (%, NonNegativeInteger) -> %    rightPower : (%, PositiveInteger) -> %
+ rightRecip : % -> Union(%,"failed")    rootOf : % -> %
+ rootOf : (%, Symbol) -> %    rootOf : Polynomial(%) -> %
+ rootOf : SparseUnivariatePolynomial(%) -> %    rootOf : (SparseUnivariatePolynomial(%), Symbol) -> %
+ rootReduce : % -> %    rootSum : (%, SparseUnivariatePolynomial(%), Symbol) -> %
+ rootsOf : % -> List(%)    rootsOf : (%, Symbol) -> List(%)
+ rootsOf : Polynomial(%) -> List(%)    rootsOf : SparseUnivariatePolynomial(%) -> List(%)
+ rootsOf : (SparseUnivariatePolynomial(%), Symbol) -> List(%)    round : % -> %
+ sample : () -> %    scientificForm : % -> %
+ scientificForm : (%, %) -> %    sec : % -> %
+ sech : % -> %    select : (%, %) -> %
+ select : (%, %, %) -> %    series : (%, %) -> %
+ setIntersection : (%, %) -> %    setelt : (%, Integer, %) -> %
+ setelt! : (%, Integer, %) -> %    siegelTheta : (%, %) -> %
+ siegelTheta : (%, %, %) -> %    sign : % -> %
+ simplify : % -> %    simplify : (%, %) -> %
+ sin : % -> %    sinc : % -> %
+ sinh : % -> %    sizeLess? : (%, %) -> Boolean
+ smaller? : (%, %) -> Boolean    solve : (%, %) -> WSList(WSList(%))
+ solve : (%, %, %) -> WSList(WSList(%))    solve : (Equation(%), %) -> WSList(WSList(%))
+ solve : (Equation(%), %, %) -> WSList(WSList(%))    solveLinearPolynomialEquation : (List(SparseUnivariatePolynomial(%)), SparseUnivariatePolynomial(%)) -> Union(List(SparseUnivariatePolynomial(%)),"failed") if % has PFECAT
+ sort : % -> %    sorted? : % -> Boolean
+ sphericalBesselJ : (%, %) -> %    sphericalBesselY : (%, %) -> %
+ sphericalHankelH1 : (%, %) -> %    sphericalHankelH2 : (%, %) -> %
+ sphericalHarmonicY : (%, %, %, %) -> %    sqrt : % -> %
+ squareFree : % -> Factored(%)    squareFreePart : % -> %
+ squareFreePolynomial : SparseUnivariatePolynomial(%) -> Factored(SparseUnivariatePolynomial(%)) if % has PFECAT    stieltjesGamma : % -> %
+ stieltjesGamma : (%, %) -> %    string : % -> String
+ struveH : (%, %) -> %    struveL : (%, %) -> %
+ subResultants : (%, %, %) -> %    subst : (%, Equation(%)) -> %
+ subst : (%, List(Equation(%))) -> %    subst : (%, List(Kernel(%)), List(%)) -> %
+ subtractIfCan : (%, %) -> Union(%,"failed")    sum : (%, %) -> %
+ sum : (%, %, Segment(Integer)) -> %    sum : (%, Symbol) -> %
+ summation : (%, SegmentBinding(%)) -> %    summation : (%, Symbol) -> %
+ symmetricPolynomial : (%, WSList(%)) -> %    symmetricReduction : (%, WSList(%)) -> WSList(%)
+ symmetricReduction : (%, WSList(%), WSList(%)) -> WSList(%)    take : (%, Integer) -> %
+ take : (%, WSList(WSInteger)) -> %    tan : % -> %
+ tanh : % -> %    toExpression : String -> %
+ toExpression : (String, %) -> %    toExpression : (String, %, %) -> %
+ toString : % -> String    toString : (%, %) -> String
+ together : % -> %    tower : % -> List(Kernel(%))
+ tower : List(%) -> List(Kernel(%))    trace : % -> %
+ traceMatrix : () -> Matrix(%)    traceMatrix : Vector(%) -> Matrix(%)
+ traditionalForm : % -> %    trigExpand : % -> %
+ trigFactor : % -> %    trigFactorList : % -> WSList(%)
+ trigReduce : % -> %    trigToExp : % -> %
+ union : (%, %) -> %    unit? : % -> Boolean
+ unitCanonical : % -> %    unitNormal : % -> Record(unit: %,canonical: %,associate: %)
+ unitStep : % -> %    univariate : (%, Kernel(%)) -> Fraction(SparseUnivariatePolynomial(%))
+ values : % -> %    variables : % -> List(Symbol)
+ variables : List(%) -> List(Symbol)    variables : % -> WSList(%)
+ weberE : (%, %) -> %    weberE : (%, %, %) -> %
+ weierstrassP : (%, %, %) -> %    weierstrassPInverse : (%, %, %) -> %
+ weierstrassPPrime : (%, %, %) -> %    weierstrassSigma : (%, %, %) -> %
+ weierstrassZeta : (%, %, %) -> %    whittakerM : (%, %, %) -> %
+ whittakerW : (%, %, %) -> %    wilsonW : (%, %, %, %, %, %) -> %
+ zernikeR : (%, %, %) -> %    zero? : % -> Boolean
+ zeroOf : % -> %    zeroOf : (%, Symbol) -> %
+ zeroOf : Polynomial(%) -> %    zeroOf : SparseUnivariatePolynomial(%) -> %
+ zeroOf : (SparseUnivariatePolynomial(%), Symbol) -> %    zerosOf : % -> List(%)
+ zerosOf : (%, Symbol) -> List(%)    zerosOf : Polynomial(%) -> List(%)
+ zerosOf : SparseUnivariatePolynomial(%) -> List(%)    zerosOf : (SparseUnivariatePolynomial(%), Symbol) -> List(%)
+ ?~=? : (%, %) -> Boolean
 ```
 
 ## Operations
@@ -705,6 +706,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`jlId`](#jlid) | jlId(obj) returns the Julia indexed dictionary index referencing the object obj. |
 | [`jlNames`](#jlnames) | jlNames(obj) returns the names of obj depending of the type of obj. |
 | [`jlObject`](#jlobject) | jlObject() returns the internal Julia name of the Julia module used. For example: |
+| [`jlPrint`](#jlprint) | jlPrint(v) prints v (à la Julia). |
 | [`jlPropertyNames`](#jlpropertynames) | jlPropertyNames(obj) returns the property/element names of obj. |
 | [`jlRef`](#jlref) | jlRef(obj) returns the internal Lisp representation of the Julia object obj. |
 | [`jlSymbolic`](#jlsymbolic) | jlSymbolic(expr) returns the symbolic 'FullForm'. |
@@ -4052,6 +4054,13 @@ jlObject()$NMUnivariatePolynomial(NINT,'x)
 ```
 
 - **Signature**: `() -> String`
+- **From**: [`JLObjectType`](JLObjectType.md)
+
+#### `jlPrint` <a id="jlprint"></a>
+
+jlPrint(v) prints v (à la Julia).
+
+- **Signature**: `% -> Void`
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 #### `jlPropertyNames` <a id="jlpropertynames"></a>

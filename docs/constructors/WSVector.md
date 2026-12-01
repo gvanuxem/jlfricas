@@ -56,60 +56,61 @@ Julia WS vectors using the MathLink Julia package.
  jlGetField : (%, JLSymbol) -> JLObject    jlGetJuliaIndex : % -> String
  jlGetProperty : (%, JLSymbol) -> JLObject    jlHead : % -> WSSymbol
  jlId : % -> Integer    jlNames : % -> JLObject
- jlObject : () -> String    jlPropertyNames : % -> JLObject
- jlRef : % -> SExpression    jlSymbolic : % -> String
- jlText : (%, String) -> List(String)    jlType : % -> Symbol
- jlWSApply : (String, List(%)) -> WSExpression    jlWSApply : (String, %, %, %, %, %) -> WSExpression
- jlWSApply : (String, %, %, %, %) -> WSExpression    jlWSApply : (String, %, %, %) -> WSExpression
- jlWSApply : (String, %, %) -> WSExpression    jlWSApply : (String, %) -> WSExpression
- jlWSEval : (String, List(%)) -> WSExpression    jlWSEval : (String, %, %, %, %, %) -> WSExpression
- jlWSEval : (String, %, %, %, %) -> WSExpression    jlWSEval : (String, %, %, %) -> WSExpression
- jlWSEval : (String, %, %) -> WSExpression    jlWSEval : (String, %) -> WSExpression
- jlimref : String -> %    jlref : String -> %
- join : (%, %) -> %    last : % -> E
- latex : % -> String    leftTrim : (%, E) -> % if % has ATFINAG and E has BASTYPE
- length : % -> E if E has RADCAT and E has RING    length : % -> WSInteger
- less? : (%, NonNegativeInteger) -> Boolean    map : ((E -> E), %) -> %
- map : (((E, E) -> E), %, %) -> %    map! : ((E -> E), %) -> % if % has ATSHMUT
- max : (((E, E) -> Boolean), %) -> E if % has ATFINAG    max : % -> E if % has ATFINAG and E has ORDSET
- max : (%, %) -> % if % has ATFINAG and E has ORDSET    maxIndex : % -> Integer if Integer has ORDSET
- member? : (E, %) -> Boolean if % has ATFINAG and E has BASTYPE    members : % -> List(E) if % has ATFINAG
- merge : (((E, E) -> Boolean), %, %) -> % if % has ATFINAG    merge : (%, %) -> % if % has ATFINAG and E has ORDSET
- merge_unique : (((E, E) -> Boolean), %, %) -> % if % has ATFINAG and E has BASTYPE    min : % -> E if % has ATFINAG and E has ORDSET
- min : (%, %) -> % if % has ATFINAG and E has ORDSET    minIndex : % -> Integer if Integer has ORDSET
- missing? : % -> Boolean    more? : (%, NonNegativeInteger) -> Boolean
- mutable? : % -> Boolean    negative? : % -> Boolean if % has SETCATZ and % has ATFINAG and E has ORDSET
- new : (NonNegativeInteger, E) -> %    norm : % -> E
- nothing? : % -> Boolean    numeric : (%, PositiveInteger) -> WSExpression
- numeric : % -> WSExpression    numeric? : % -> Boolean
- outerProduct : (%, %) -> Matrix(E) if E has RING    part : (%, WSInteger) -> E
- parts : % -> List(E) if % has ATFINAG    position : ((E -> Boolean), %) -> Integer if % has ATFINAG
- position : (E, %) -> Integer if % has ATFINAG and E has BASTYPE    position : (E, %, Integer) -> Integer if % has ATFINAG and E has BASTYPE
- positive? : % -> Boolean if % has SETCATZ and % has ATFINAG and E has ORDSET    prepend : (%, E) -> %
- qelt : (%, Integer) -> E    qsetelt : (%, Integer, E) -> %
- qsetelt! : (%, Integer, E) -> E if % has ATSHMUT    qsetelt! : (%, Integer, E) -> %
- reduce : (((E, E) -> E), %, E, E) -> E if % has ATFINAG and E has BASTYPE    reduce : (((E, E) -> E), %, E) -> E if % has ATFINAG
- reduce : (((E, E) -> E), %) -> E if % has ATFINAG    remove : (E, %) -> % if % has ATFINAG and E has BASTYPE
- remove : ((E -> Boolean), %) -> % if % has ATFINAG    removeDuplicates : % -> %
- replacePart : (%, %) -> %    rest : % -> %
- reverse : (%, WSList(WSInteger)) -> %    reverse : (%, WSInteger) -> %
- reverse : % -> %    reverse! : % -> % if % has ATFINAG and % has ATSHMUT
- riffle : (%, %, %) -> %    riffle : (%, %) -> %
- rightTrim : (%, E) -> % if % has ATFINAG and E has BASTYPE    sample : () -> %
- select : ((E -> Boolean), %) -> % if % has ATFINAG    setIntersection : (%, %) -> %
- setelt : (%, Integer, E) -> %    setelt! : (%, Integer, E) -> E if % has ATSHMUT
- setelt! : (%, UniversalSegment(Integer), E) -> E if % has ATSHMUT    setelt! : (%, Integer, E) -> %
- sign : % -> Integer if % has SETCATZ and % has ATFINAG and E has ORDSET    size? : (%, NonNegativeInteger) -> Boolean
- smaller? : (%, %) -> Boolean if % has ATFINAG and E has COMPAR or % has ATFINAG and E has ORDSET    sort : (((E, E) -> Boolean), %) -> % if % has ATFINAG
- sort : % -> %    sort! : (((E, E) -> Boolean), %) -> % if % has ATFINAG and % has ATSHMUT
- sort! : % -> % if % has ATFINAG and % has ATSHMUT and E has ORDSET    sorted? : (((E, E) -> Boolean), %) -> Boolean if % has ATFINAG
- sorted? : % -> Boolean    string : % -> String
- swap! : (%, Integer, Integer) -> Void if % has ATSHMUT    take : (%, WSList(WSInteger)) -> %
- take : (%, Integer) -> %    toString : % -> String
- total : % -> E if E has WSNUM    transpose : % -> %
- trim : (%, E) -> % if % has ATFINAG and E has BASTYPE    union : (%, %) -> %
- vector : WSList(E) -> %    zero : NonNegativeInteger -> % if E has ABELMON
- zero? : % -> Boolean if E has ABELMON    ?~=? : (%, %) -> Boolean
+ jlObject : () -> String    jlPrint : % -> Void
+ jlPropertyNames : % -> JLObject    jlRef : % -> SExpression
+ jlSymbolic : % -> String    jlText : (%, String) -> List(String)
+ jlType : % -> Symbol    jlWSApply : (String, List(%)) -> WSExpression
+ jlWSApply : (String, %, %, %, %, %) -> WSExpression    jlWSApply : (String, %, %, %, %) -> WSExpression
+ jlWSApply : (String, %, %, %) -> WSExpression    jlWSApply : (String, %, %) -> WSExpression
+ jlWSApply : (String, %) -> WSExpression    jlWSEval : (String, List(%)) -> WSExpression
+ jlWSEval : (String, %, %, %, %, %) -> WSExpression    jlWSEval : (String, %, %, %, %) -> WSExpression
+ jlWSEval : (String, %, %, %) -> WSExpression    jlWSEval : (String, %, %) -> WSExpression
+ jlWSEval : (String, %) -> WSExpression    jlimref : String -> %
+ jlref : String -> %    join : (%, %) -> %
+ last : % -> E    latex : % -> String
+ leftTrim : (%, E) -> % if % has ATFINAG and E has BASTYPE    length : % -> E if E has RADCAT and E has RING
+ length : % -> WSInteger    less? : (%, NonNegativeInteger) -> Boolean
+ map : ((E -> E), %) -> %    map : (((E, E) -> E), %, %) -> %
+ map! : ((E -> E), %) -> % if % has ATSHMUT    max : (((E, E) -> Boolean), %) -> E if % has ATFINAG
+ max : % -> E if % has ATFINAG and E has ORDSET    max : (%, %) -> % if % has ATFINAG and E has ORDSET
+ maxIndex : % -> Integer if Integer has ORDSET    member? : (E, %) -> Boolean if % has ATFINAG and E has BASTYPE
+ members : % -> List(E) if % has ATFINAG    merge : (((E, E) -> Boolean), %, %) -> % if % has ATFINAG
+ merge : (%, %) -> % if % has ATFINAG and E has ORDSET    merge_unique : (((E, E) -> Boolean), %, %) -> % if % has ATFINAG and E has BASTYPE
+ min : % -> E if % has ATFINAG and E has ORDSET    min : (%, %) -> % if % has ATFINAG and E has ORDSET
+ minIndex : % -> Integer if Integer has ORDSET    missing? : % -> Boolean
+ more? : (%, NonNegativeInteger) -> Boolean    mutable? : % -> Boolean
+ negative? : % -> Boolean if % has SETCATZ and % has ATFINAG and E has ORDSET    new : (NonNegativeInteger, E) -> %
+ norm : % -> E    nothing? : % -> Boolean
+ numeric : (%, PositiveInteger) -> WSExpression    numeric : % -> WSExpression
+ numeric? : % -> Boolean    outerProduct : (%, %) -> Matrix(E) if E has RING
+ part : (%, WSInteger) -> E    parts : % -> List(E) if % has ATFINAG
+ position : ((E -> Boolean), %) -> Integer if % has ATFINAG    position : (E, %) -> Integer if % has ATFINAG and E has BASTYPE
+ position : (E, %, Integer) -> Integer if % has ATFINAG and E has BASTYPE    positive? : % -> Boolean if % has SETCATZ and % has ATFINAG and E has ORDSET
+ prepend : (%, E) -> %    qelt : (%, Integer) -> E
+ qsetelt : (%, Integer, E) -> %    qsetelt! : (%, Integer, E) -> E if % has ATSHMUT
+ qsetelt! : (%, Integer, E) -> %    reduce : (((E, E) -> E), %, E, E) -> E if % has ATFINAG and E has BASTYPE
+ reduce : (((E, E) -> E), %, E) -> E if % has ATFINAG    reduce : (((E, E) -> E), %) -> E if % has ATFINAG
+ remove : (E, %) -> % if % has ATFINAG and E has BASTYPE    remove : ((E -> Boolean), %) -> % if % has ATFINAG
+ removeDuplicates : % -> %    replacePart : (%, %) -> %
+ rest : % -> %    reverse : (%, WSList(WSInteger)) -> %
+ reverse : (%, WSInteger) -> %    reverse : % -> %
+ reverse! : % -> % if % has ATFINAG and % has ATSHMUT    riffle : (%, %, %) -> %
+ riffle : (%, %) -> %    rightTrim : (%, E) -> % if % has ATFINAG and E has BASTYPE
+ sample : () -> %    select : ((E -> Boolean), %) -> % if % has ATFINAG
+ setIntersection : (%, %) -> %    setelt : (%, Integer, E) -> %
+ setelt! : (%, Integer, E) -> E if % has ATSHMUT    setelt! : (%, UniversalSegment(Integer), E) -> E if % has ATSHMUT
+ setelt! : (%, Integer, E) -> %    sign : % -> Integer if % has SETCATZ and % has ATFINAG and E has ORDSET
+ size? : (%, NonNegativeInteger) -> Boolean    smaller? : (%, %) -> Boolean if % has ATFINAG and E has COMPAR or % has ATFINAG and E has ORDSET
+ sort : (((E, E) -> Boolean), %) -> % if % has ATFINAG    sort : % -> %
+ sort! : (((E, E) -> Boolean), %) -> % if % has ATFINAG and % has ATSHMUT    sort! : % -> % if % has ATFINAG and % has ATSHMUT and E has ORDSET
+ sorted? : (((E, E) -> Boolean), %) -> Boolean if % has ATFINAG    sorted? : % -> Boolean
+ string : % -> String    swap! : (%, Integer, Integer) -> Void if % has ATSHMUT
+ take : (%, WSList(WSInteger)) -> %    take : (%, Integer) -> %
+ toString : % -> String    total : % -> E if E has WSNUM
+ transpose : % -> %    trim : (%, E) -> % if % has ATFINAG and E has BASTYPE
+ union : (%, %) -> %    vector : WSList(E) -> %
+ zero : NonNegativeInteger -> % if E has ABELMON    zero? : % -> Boolean if E has ABELMON
+ ?~=? : (%, %) -> Boolean
 ```
 
 ## Operations
@@ -174,6 +175,7 @@ Julia WS vectors using the MathLink Julia package.
 | [`jlId`](#jlid) | jlId(obj) returns the Julia indexed dictionary index referencing the object obj. |
 | [`jlNames`](#jlnames) | jlNames(obj) returns the names of obj depending of the type of obj. |
 | [`jlObject`](#jlobject) | jlObject() returns the internal Julia name of the Julia module used. For example: |
+| [`jlPrint`](#jlprint) | jlPrint(v) prints v (à la Julia). |
 | [`jlPropertyNames`](#jlpropertynames) | jlPropertyNames(obj) returns the property/element names of obj. |
 | [`jlRef`](#jlref) | jlRef(obj) returns the internal Lisp representation of the Julia object obj. |
 | [`jlSymbolic`](#jlsymbolic) | jlSymbolic(expr) returns the symbolic 'FullForm'. |
@@ -986,6 +988,13 @@ jlObject()$NMUnivariatePolynomial(NINT,'x)
 ```
 
 - **Signature**: `() -> String`
+- **From**: [`JLObjectType`](JLObjectType.md)
+
+#### `jlPrint` <a id="jlprint"></a>
+
+jlPrint(v) prints v (à la Julia).
+
+- **Signature**: `% -> Void`
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 #### `jlPropertyNames` <a id="jlpropertynames"></a>

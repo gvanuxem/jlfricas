@@ -32,34 +32,34 @@ Julia WS lists using the MathLink Julia package.
  jlGetField : (%, JLSymbol) -> JLObject    jlGetJuliaIndex : % -> String
  jlGetProperty : (%, JLSymbol) -> JLObject    jlHead : % -> WSSymbol
  jlId : % -> Integer    jlNames : % -> JLObject
- jlObject : () -> String    jlPropertyNames : % -> JLObject
- jlRef : % -> SExpression    jlSymbolic : % -> String
- jlText : (%, String) -> List(String)    jlType : % -> Symbol
- jlWSApply : (String, List(%)) -> WSExpression    jlWSApply : (String, %, %, %, %, %) -> WSExpression
- jlWSApply : (String, %, %, %, %) -> WSExpression    jlWSApply : (String, %, %, %) -> WSExpression
- jlWSApply : (String, %, %) -> WSExpression    jlWSApply : (String, %) -> WSExpression
- jlWSEval : (String, List(%)) -> WSExpression    jlWSEval : (String, %, %, %, %, %) -> WSExpression
- jlWSEval : (String, %, %, %, %) -> WSExpression    jlWSEval : (String, %, %, %) -> WSExpression
- jlWSEval : (String, %, %) -> WSExpression    jlWSEval : (String, %) -> WSExpression
- jlimref : String -> %    jlref : String -> %
- join : (%, %) -> %    last : % -> E
- latex : % -> String    length : % -> WSInteger
- missing? : % -> Boolean    mutable? : % -> Boolean
- nothing? : % -> Boolean    numeric : (%, PositiveInteger) -> WSExpression
- numeric : % -> WSExpression    numeric? : % -> Boolean
- part : (%, WSInteger) -> E    prepend : (%, E) -> %
- qelt : (%, Integer) -> E    qsetelt : (%, Integer, E) -> %
- qsetelt! : (%, Integer, E) -> %    removeDuplicates : % -> %
- replacePart : (%, %) -> %    rest : % -> %
- reverse : (%, WSList(WSInteger)) -> %    reverse : (%, WSInteger) -> %
- reverse : % -> %    riffle : (%, %, %) -> %
- riffle : (%, %) -> %    setIntersection : (%, %) -> %
- setelt : (%, Integer, E) -> %    setelt! : (%, Integer, E) -> %
- sort : % -> %    sorted? : % -> Boolean
- string : % -> String    take : (%, WSList(WSInteger)) -> %
- take : (%, Integer) -> %    toString : % -> String
- total : % -> E if E has WSNUM    union : (%, %) -> %
- ?~=? : (%, %) -> Boolean
+ jlObject : () -> String    jlPrint : % -> Void
+ jlPropertyNames : % -> JLObject    jlRef : % -> SExpression
+ jlSymbolic : % -> String    jlText : (%, String) -> List(String)
+ jlType : % -> Symbol    jlWSApply : (String, List(%)) -> WSExpression
+ jlWSApply : (String, %, %, %, %, %) -> WSExpression    jlWSApply : (String, %, %, %, %) -> WSExpression
+ jlWSApply : (String, %, %, %) -> WSExpression    jlWSApply : (String, %, %) -> WSExpression
+ jlWSApply : (String, %) -> WSExpression    jlWSEval : (String, List(%)) -> WSExpression
+ jlWSEval : (String, %, %, %, %, %) -> WSExpression    jlWSEval : (String, %, %, %, %) -> WSExpression
+ jlWSEval : (String, %, %, %) -> WSExpression    jlWSEval : (String, %, %) -> WSExpression
+ jlWSEval : (String, %) -> WSExpression    jlimref : String -> %
+ jlref : String -> %    join : (%, %) -> %
+ last : % -> E    latex : % -> String
+ length : % -> WSInteger    missing? : % -> Boolean
+ mutable? : % -> Boolean    nothing? : % -> Boolean
+ numeric : (%, PositiveInteger) -> WSExpression    numeric : % -> WSExpression
+ numeric? : % -> Boolean    part : (%, WSInteger) -> E
+ prepend : (%, E) -> %    qelt : (%, Integer) -> E
+ qsetelt : (%, Integer, E) -> %    qsetelt! : (%, Integer, E) -> %
+ removeDuplicates : % -> %    replacePart : (%, %) -> %
+ rest : % -> %    reverse : (%, WSList(WSInteger)) -> %
+ reverse : (%, WSInteger) -> %    reverse : % -> %
+ riffle : (%, %, %) -> %    riffle : (%, %) -> %
+ setIntersection : (%, %) -> %    setelt : (%, Integer, E) -> %
+ setelt! : (%, Integer, E) -> %    sort : % -> %
+ sorted? : % -> Boolean    string : % -> String
+ take : (%, WSList(WSInteger)) -> %    take : (%, Integer) -> %
+ toString : % -> String    total : % -> E if E has WSNUM
+ union : (%, %) -> %    ?~=? : (%, %) -> Boolean
 ```
 
 ## Operations
@@ -97,6 +97,7 @@ Julia WS lists using the MathLink Julia package.
 | [`jlId`](#jlid) | jlId(obj) returns the Julia indexed dictionary index referencing the object obj. |
 | [`jlNames`](#jlnames) | jlNames(obj) returns the names of obj depending of the type of obj. |
 | [`jlObject`](#jlobject) | jlObject() returns the internal Julia name of the Julia module used. For example: |
+| [`jlPrint`](#jlprint) | jlPrint(v) prints v (à la Julia). |
 | [`jlPropertyNames`](#jlpropertynames) | jlPropertyNames(obj) returns the property/element names of obj. |
 | [`jlRef`](#jlref) | jlRef(obj) returns the internal Lisp representation of the Julia object obj. |
 | [`jlSymbolic`](#jlsymbolic) | jlSymbolic(expr) returns the symbolic 'FullForm'. |
@@ -451,6 +452,13 @@ jlObject()$NMUnivariatePolynomial(NINT,'x)
 ```
 
 - **Signature**: `() -> String`
+- **From**: [`JLObjectType`](JLObjectType.md)
+
+#### `jlPrint` <a id="jlprint"></a>
+
+jlPrint(v) prints v (à la Julia).
+
+- **Signature**: `% -> Void`
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 #### `jlPropertyNames` <a id="jlpropertynames"></a>

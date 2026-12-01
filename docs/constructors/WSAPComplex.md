@@ -98,65 +98,66 @@ Julia WS arbitrary precision complex numbers using WS Transport Protocol.
  jlGetJuliaIndex : % -> String    jlGetProperty : (%, JLSymbol) -> JLObject
  jlHead : % -> WSSymbol    jlId : % -> Integer
  jlNames : % -> JLObject    jlObject : () -> String
- jlPropertyNames : % -> JLObject    jlRef : % -> SExpression
- jlSymbolic : % -> String    jlText : (%, String) -> List(String)
- jlType : % -> Symbol    jlWSApply : (String, List(%)) -> WSExpression
- jlWSApply : (String, %, %, %, %, %) -> WSExpression    jlWSApply : (String, %, %, %, %) -> WSExpression
- jlWSApply : (String, %, %, %) -> WSExpression    jlWSApply : (String, %, %) -> WSExpression
- jlWSApply : (String, %) -> WSExpression    jlWSEval : (String, List(%)) -> WSExpression
- jlWSEval : (String, %, %, %, %, %) -> WSExpression    jlWSEval : (String, %, %, %, %) -> WSExpression
- jlWSEval : (String, %, %, %) -> WSExpression    jlWSEval : (String, %, %) -> WSExpression
- jlWSEval : (String, %) -> WSExpression    jlimref : String -> %
- jlref : String -> %    latex : % -> String
- lcm : List(%) -> % if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FIELD or WSAPReal(prec) has INS    lcm : (%, %) -> % if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FIELD or WSAPReal(prec) has INS
- lcmCoef : (%, %) -> Record(llcm_res: %,coeff1: %,coeff2: %) if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FIELD or WSAPReal(prec) has INS    leftPower : (%, PositiveInteger) -> %
- leftPower : (%, NonNegativeInteger) -> %    leftRecip : % -> Union(%,"failed")
- li : % -> %    lift : % -> SparseUnivariatePolynomial(WSAPReal(prec))
- log : % -> %    log10 : % -> %
- log2 : % -> %    lookup : % -> PositiveInteger if WSAPReal(prec) has FINITE
- map : ((WSAPReal(prec) -> WSAPReal(prec)), %) -> %    minimalPolynomial : % -> SparseUnivariatePolynomial(WSAPReal(prec)) if WSAPReal(prec) has FIELD
- missing? : % -> Boolean    multiEuclidean : (List(%), %) -> Union(List(%),"failed") if WSAPReal(prec) has FIELD or WSAPReal(prec) has INS
- mutable? : % -> Boolean    nextItem : % -> Union(%,"failed") if WSAPReal(prec) has FFIELDC
- norm : % -> WSAPReal(prec)    nothing? : % -> Boolean
- nthRoot : (%, Integer) -> % if WSAPReal(prec) has RADCAT and WSAPReal(prec) has TRANFUN    numeric : (%, PositiveInteger) -> WSExpression
- numeric : % -> WSExpression    numeric? : % -> Boolean
- one? : % -> Boolean    opposite? : (%, %) -> Boolean
- order : % -> PositiveInteger if WSAPReal(prec) has FFIELDC    order : % -> OnePointCompletion(PositiveInteger) if WSAPReal(prec) has FFIELDC
- patternMatch : (%, Pattern(Integer), PatternMatchResult(Integer,%)) -> PatternMatchResult(Integer,%) if WSAPReal(prec) has PATMAB(INT)    patternMatch : (%, Pattern(Float), PatternMatchResult(Float,%)) -> PatternMatchResult(Float,%) if WSAPReal(prec) has PATMAB(FLOAT)
- pi : () -> %    plenaryPower : (%, PositiveInteger) -> %
- polarCoordinates : % -> Record(r: WSAPReal(prec),phi: WSAPReal(prec)) if WSAPReal(prec) has RNS and WSAPReal(prec) has TRANFUN    prime? : % -> Boolean if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FIELD or WSAPReal(prec) has INS
- primeFrobenius : (%, NonNegativeInteger) -> % if WSAPReal(prec) has FFIELDC    primeFrobenius : % -> % if WSAPReal(prec) has FFIELDC
- primitive? : % -> Boolean if WSAPReal(prec) has FFIELDC    primitiveElement : () -> % if WSAPReal(prec) has FFIELDC
- principalIdeal : List(%) -> Record(coef: List(%),generator: %) if WSAPReal(prec) has FIELD or WSAPReal(prec) has INS    ?quo? : (%, %) -> % if WSAPReal(prec) has FIELD or WSAPReal(prec) has INS
- random : () -> % if WSAPReal(prec) has FINITE    rank : () -> PositiveInteger
- rational : % -> Fraction(Integer) if WSAPReal(prec) has INS    rational? : % -> Boolean if WSAPReal(prec) has INS
- rationalIfCan : % -> Union(Fraction(Integer),"failed") if WSAPReal(prec) has INS    real : % -> WSAPReal(prec)
- recip : % -> Union(%,"failed")    reduce : SparseUnivariatePolynomial(WSAPReal(prec)) -> %
- reduce : Fraction(SparseUnivariatePolynomial(WSAPReal(prec))) -> Union(%,"failed") if WSAPReal(prec) has FIELD    reducedSystem : Matrix(%) -> Matrix(Integer) if WSAPReal(prec) has LINEXP(INT)
- reducedSystem : (Matrix(%), Vector(%)) -> Record(mat: Matrix(Integer),vec: Vector(Integer)) if WSAPReal(prec) has LINEXP(INT)    reducedSystem : (Matrix(%), Vector(%)) -> Record(mat: Matrix(WSAPReal(prec)),vec: Vector(WSAPReal(prec)))
- reducedSystem : Matrix(%) -> Matrix(WSAPReal(prec))    regularRepresentation : (%, Vector(%)) -> Matrix(WSAPReal(prec))
- regularRepresentation : % -> Matrix(WSAPReal(prec))    ?rem? : (%, %) -> % if WSAPReal(prec) has FIELD or WSAPReal(prec) has INS
- representationType : () -> Union("prime",polynomial,normal,cyclic) if WSAPReal(prec) has FFIELDC    represents : (Vector(WSAPReal(prec)), Vector(%)) -> %
- represents : Vector(WSAPReal(prec)) -> %    retract : % -> Integer if WSAPReal(prec) has RETRACT(INT)
- retract : % -> Fraction(Integer) if WSAPReal(prec) has RETRACT(FRAC(INT))    retract : % -> WSAPReal(prec)
- retractIfCan : % -> Union(Integer,"failed") if WSAPReal(prec) has RETRACT(INT)    retractIfCan : % -> Union(Fraction(Integer),"failed") if WSAPReal(prec) has RETRACT(FRAC(INT))
- retractIfCan : % -> Union(WSAPReal(prec),"failed")    rightPower : (%, PositiveInteger) -> %
- rightPower : (%, NonNegativeInteger) -> %    rightRecip : % -> Union(%,"failed")
- sample : () -> %    sec : % -> %
- sech : % -> %    sin : % -> %
- sinc : % -> %    sinh : % -> %
- size : () -> NonNegativeInteger if WSAPReal(prec) has FINITE    sizeLess? : (%, %) -> Boolean if WSAPReal(prec) has FIELD or WSAPReal(prec) has INS
- smaller? : (%, %) -> Boolean if WSAPReal(prec) has COMPARR    solveLinearPolynomialEquation : (List(SparseUnivariatePolynomial(%)), SparseUnivariatePolynomial(%)) -> Union(List(SparseUnivariatePolynomial(%)),"failed") if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FFIELDC
- sqrt : % -> % if WSAPReal(prec) has FIELD and WSAPReal(prec) has ORDRING and WSAPReal(prec) has RADCAT or WSAPReal(prec) has RADCAT and WSAPReal(prec) has TRANFUN    squareFree : % -> Factored(%) if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FIELD or WSAPReal(prec) has INS
- squareFreePart : % -> % if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FIELD or WSAPReal(prec) has INS    squareFreePolynomial : SparseUnivariatePolynomial(%) -> Factored(SparseUnivariatePolynomial(%)) if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FFIELDC
- string : % -> String    subtractIfCan : (%, %) -> Union(%,"failed")
- tableForDiscreteLogarithm : Integer -> Table(PositiveInteger,NonNegativeInteger) if WSAPReal(prec) has FFIELDC    tan : % -> %
- tanh : % -> %    toString : (%, WSExpression) -> String
- toString : % -> String    trace : % -> WSAPReal(prec)
- traceMatrix : Vector(%) -> Matrix(WSAPReal(prec))    traceMatrix : () -> Matrix(WSAPReal(prec))
- unit? : % -> Boolean if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has INTDOM    unitCanonical : % -> % if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has INTDOM
- unitNormal : % -> Record(unit: %,canonical: %,associate: %) if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has INTDOM    urand01 : () -> %
- zero? : % -> Boolean    ?~=? : (%, %) -> Boolean
+ jlPrint : % -> Void    jlPropertyNames : % -> JLObject
+ jlRef : % -> SExpression    jlSymbolic : % -> String
+ jlText : (%, String) -> List(String)    jlType : % -> Symbol
+ jlWSApply : (String, List(%)) -> WSExpression    jlWSApply : (String, %, %, %, %, %) -> WSExpression
+ jlWSApply : (String, %, %, %, %) -> WSExpression    jlWSApply : (String, %, %, %) -> WSExpression
+ jlWSApply : (String, %, %) -> WSExpression    jlWSApply : (String, %) -> WSExpression
+ jlWSEval : (String, List(%)) -> WSExpression    jlWSEval : (String, %, %, %, %, %) -> WSExpression
+ jlWSEval : (String, %, %, %, %) -> WSExpression    jlWSEval : (String, %, %, %) -> WSExpression
+ jlWSEval : (String, %, %) -> WSExpression    jlWSEval : (String, %) -> WSExpression
+ jlimref : String -> %    jlref : String -> %
+ latex : % -> String    lcm : List(%) -> % if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FIELD or WSAPReal(prec) has INS
+ lcm : (%, %) -> % if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FIELD or WSAPReal(prec) has INS    lcmCoef : (%, %) -> Record(llcm_res: %,coeff1: %,coeff2: %) if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FIELD or WSAPReal(prec) has INS
+ leftPower : (%, PositiveInteger) -> %    leftPower : (%, NonNegativeInteger) -> %
+ leftRecip : % -> Union(%,"failed")    li : % -> %
+ lift : % -> SparseUnivariatePolynomial(WSAPReal(prec))    log : % -> %
+ log10 : % -> %    log2 : % -> %
+ lookup : % -> PositiveInteger if WSAPReal(prec) has FINITE    map : ((WSAPReal(prec) -> WSAPReal(prec)), %) -> %
+ minimalPolynomial : % -> SparseUnivariatePolynomial(WSAPReal(prec)) if WSAPReal(prec) has FIELD    missing? : % -> Boolean
+ multiEuclidean : (List(%), %) -> Union(List(%),"failed") if WSAPReal(prec) has FIELD or WSAPReal(prec) has INS    mutable? : % -> Boolean
+ nextItem : % -> Union(%,"failed") if WSAPReal(prec) has FFIELDC    norm : % -> WSAPReal(prec)
+ nothing? : % -> Boolean    nthRoot : (%, Integer) -> % if WSAPReal(prec) has RADCAT and WSAPReal(prec) has TRANFUN
+ numeric : (%, PositiveInteger) -> WSExpression    numeric : % -> WSExpression
+ numeric? : % -> Boolean    one? : % -> Boolean
+ opposite? : (%, %) -> Boolean    order : % -> PositiveInteger if WSAPReal(prec) has FFIELDC
+ order : % -> OnePointCompletion(PositiveInteger) if WSAPReal(prec) has FFIELDC    patternMatch : (%, Pattern(Integer), PatternMatchResult(Integer,%)) -> PatternMatchResult(Integer,%) if WSAPReal(prec) has PATMAB(INT)
+ patternMatch : (%, Pattern(Float), PatternMatchResult(Float,%)) -> PatternMatchResult(Float,%) if WSAPReal(prec) has PATMAB(FLOAT)    pi : () -> %
+ plenaryPower : (%, PositiveInteger) -> %    polarCoordinates : % -> Record(r: WSAPReal(prec),phi: WSAPReal(prec)) if WSAPReal(prec) has RNS and WSAPReal(prec) has TRANFUN
+ prime? : % -> Boolean if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FIELD or WSAPReal(prec) has INS    primeFrobenius : (%, NonNegativeInteger) -> % if WSAPReal(prec) has FFIELDC
+ primeFrobenius : % -> % if WSAPReal(prec) has FFIELDC    primitive? : % -> Boolean if WSAPReal(prec) has FFIELDC
+ primitiveElement : () -> % if WSAPReal(prec) has FFIELDC    principalIdeal : List(%) -> Record(coef: List(%),generator: %) if WSAPReal(prec) has FIELD or WSAPReal(prec) has INS
+ ?quo? : (%, %) -> % if WSAPReal(prec) has FIELD or WSAPReal(prec) has INS    random : () -> % if WSAPReal(prec) has FINITE
+ rank : () -> PositiveInteger    rational : % -> Fraction(Integer) if WSAPReal(prec) has INS
+ rational? : % -> Boolean if WSAPReal(prec) has INS    rationalIfCan : % -> Union(Fraction(Integer),"failed") if WSAPReal(prec) has INS
+ real : % -> WSAPReal(prec)    recip : % -> Union(%,"failed")
+ reduce : SparseUnivariatePolynomial(WSAPReal(prec)) -> %    reduce : Fraction(SparseUnivariatePolynomial(WSAPReal(prec))) -> Union(%,"failed") if WSAPReal(prec) has FIELD
+ reducedSystem : Matrix(%) -> Matrix(Integer) if WSAPReal(prec) has LINEXP(INT)    reducedSystem : (Matrix(%), Vector(%)) -> Record(mat: Matrix(Integer),vec: Vector(Integer)) if WSAPReal(prec) has LINEXP(INT)
+ reducedSystem : (Matrix(%), Vector(%)) -> Record(mat: Matrix(WSAPReal(prec)),vec: Vector(WSAPReal(prec)))    reducedSystem : Matrix(%) -> Matrix(WSAPReal(prec))
+ regularRepresentation : (%, Vector(%)) -> Matrix(WSAPReal(prec))    regularRepresentation : % -> Matrix(WSAPReal(prec))
+ ?rem? : (%, %) -> % if WSAPReal(prec) has FIELD or WSAPReal(prec) has INS    representationType : () -> Union("prime",polynomial,normal,cyclic) if WSAPReal(prec) has FFIELDC
+ represents : (Vector(WSAPReal(prec)), Vector(%)) -> %    represents : Vector(WSAPReal(prec)) -> %
+ retract : % -> Integer if WSAPReal(prec) has RETRACT(INT)    retract : % -> Fraction(Integer) if WSAPReal(prec) has RETRACT(FRAC(INT))
+ retract : % -> WSAPReal(prec)    retractIfCan : % -> Union(Integer,"failed") if WSAPReal(prec) has RETRACT(INT)
+ retractIfCan : % -> Union(Fraction(Integer),"failed") if WSAPReal(prec) has RETRACT(FRAC(INT))    retractIfCan : % -> Union(WSAPReal(prec),"failed")
+ rightPower : (%, PositiveInteger) -> %    rightPower : (%, NonNegativeInteger) -> %
+ rightRecip : % -> Union(%,"failed")    sample : () -> %
+ sec : % -> %    sech : % -> %
+ sin : % -> %    sinc : % -> %
+ sinh : % -> %    size : () -> NonNegativeInteger if WSAPReal(prec) has FINITE
+ sizeLess? : (%, %) -> Boolean if WSAPReal(prec) has FIELD or WSAPReal(prec) has INS    smaller? : (%, %) -> Boolean if WSAPReal(prec) has COMPARR
+ solveLinearPolynomialEquation : (List(SparseUnivariatePolynomial(%)), SparseUnivariatePolynomial(%)) -> Union(List(SparseUnivariatePolynomial(%)),"failed") if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FFIELDC    sqrt : % -> % if WSAPReal(prec) has FIELD and WSAPReal(prec) has ORDRING and WSAPReal(prec) has RADCAT or WSAPReal(prec) has RADCAT and WSAPReal(prec) has TRANFUN
+ squareFree : % -> Factored(%) if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FIELD or WSAPReal(prec) has INS    squareFreePart : % -> % if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FIELD or WSAPReal(prec) has INS
+ squareFreePolynomial : SparseUnivariatePolynomial(%) -> Factored(SparseUnivariatePolynomial(%)) if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has FFIELDC    string : % -> String
+ subtractIfCan : (%, %) -> Union(%,"failed")    tableForDiscreteLogarithm : Integer -> Table(PositiveInteger,NonNegativeInteger) if WSAPReal(prec) has FFIELDC
+ tan : % -> %    tanh : % -> %
+ toString : (%, WSExpression) -> String    toString : % -> String
+ trace : % -> WSAPReal(prec)    traceMatrix : Vector(%) -> Matrix(WSAPReal(prec))
+ traceMatrix : () -> Matrix(WSAPReal(prec))    unit? : % -> Boolean if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has INTDOM
+ unitCanonical : % -> % if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has INTDOM    unitNormal : % -> Record(unit: %,canonical: %,associate: %) if WSAPReal(prec) has EUCDOM and WSAPReal(prec) has PFECAT or WSAPReal(prec) has INTDOM
+ urand01 : () -> %    zero? : % -> Boolean
+ ?~=? : (%, %) -> Boolean
 ```
 
 ## Operations
@@ -264,6 +265,7 @@ Julia WS arbitrary precision complex numbers using WS Transport Protocol.
 | [`jlId`](#jlid) | jlId(obj) returns the Julia indexed dictionary index referencing the object obj. |
 | [`jlNames`](#jlnames) | jlNames(obj) returns the names of obj depending of the type of obj. |
 | [`jlObject`](#jlobject) | jlObject() returns the internal Julia name of the Julia module used. For example: |
+| [`jlPrint`](#jlprint) | jlPrint(v) prints v (à la Julia). |
 | [`jlPropertyNames`](#jlpropertynames) | jlPropertyNames(obj) returns the property/element names of obj. |
 | [`jlRef`](#jlref) | jlRef(obj) returns the internal Lisp representation of the Julia object obj. |
 | [`jlSymbolic`](#jlsymbolic) | jlSymbolic(expr) returns the symbolic 'FullForm'. |
@@ -1609,6 +1611,13 @@ jlObject()$NMUnivariatePolynomial(NINT,'x)
 ```
 
 - **Signature**: `() -> String`
+- **From**: [`JLObjectType`](JLObjectType.md)
+
+#### `jlPrint` <a id="jlprint"></a>
+
+jlPrint(v) prints v (à la Julia).
+
+- **Signature**: `% -> Void`
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 #### `jlPropertyNames` <a id="jlpropertynames"></a>
