@@ -236,7 +236,26 @@ SpadDoc : Exports == Implementation where
     filter_syms_case_sensitive(pat : String, syms : List Symbol) : List Symbol ==
       [s for s in syms | match_case_sensitive?(pat, string(s))]
 
-    getOperationDocumentation(op : Symbol) : List OPDOC ==
+    format_where_lines(origin : SExpression) : List String ==
+      atom?(origin) => []
+      ol := destruct(origin)
+      empty?(ol) or not symbol?(first(ol)) => []
+      con_sym : Symbol := symbol(first(ol))
+      cf := constructor_form(con_sym)
+      atom?(cf) => []
+      cfl := destruct(cf)
+      #cfl <= 1 => []
+      args := rest(cfl)
+      cs := constructor_signature(con_sym, args)
+      atom?(cs) => []
+      csl := destruct(cs)
+      #csl <= 1 => []
+      types := rest(csl)
+      #args ~= #types => []
+      [concat(["  ", formString(a)$Lisp, " : ", formString(t)$Lisp])
+        for a in args for t in types]
+
+    get_op_docs(op : Symbol) : List Record(origin: String, where_lines: List String, signature: String, doc: String) ==
       pat := string op
       ops := search_operations(pat)
       ops case ErrorIndicator => []
@@ -244,34 +263,47 @@ SpadDoc : Exports == Implementation where
         sdl: List(Record(signature: SExpression,
           condition: SExpression, origin: SExpression,
             documentation: String)))))
-      res_list : List OPDOC := []
+      res_list : List Record(origin: String, where_lines: List String, signature: String, doc: String) := []
       for ops_rec in docs repeat
         if match_case_sensitive?(pat, string(elt(ops_rec, name))) then
           for item in elt(ops_rec, sdl) repeat
-            orig_str : String := formString(elt(item, origin))$Lisp
+            orig_sexp := elt(item, origin)
+            orig_str : String := formString(orig_sexp)$Lisp
+            wlines : List String := format_where_lines(orig_sexp)
             sig_str : String := format_signature(elt(item, signature))
             doc_str : String := clean_tex(elt(item, documentation))
-            res_list := concat(res_list, [orig_str, sig_str, doc_str]$OPDOC)
+            res_list := concat(res_list, [orig_str, wlines, sig_str, doc_str])
       res_list
 
+    getOperationDocumentation(op : Symbol) : List OPDOC ==
+      [[r.origin, r.signature, r.doc]$OPDOC for r in get_op_docs(op)]
+
     listOperationDocumentation(op : Symbol) : List(OutputForm) ==
-      docs := getOperationDocumentation(op)
+      docs := get_op_docs(op)
       res_list : List OutputForm := []
       for item in docs repeat
-        res_list := concat(res_list, message(elt(item, doc)))
-        res_list := concat(res_list, message(concat ["Signature: ", elt(item, signature)]))
-        res_list := concat(res_list, message(concat ["From: ", elt(item, origin)]))
+        res_list := concat(res_list, message(item.doc))
+        res_list := concat(res_list, message(concat ["Signature: ", item.signature]))
+        res_list := concat(res_list, message(concat ["From: ", item.origin]))
+        if not empty?(item.where_lines) then
+          res_list := concat(res_list, message("Where:"))
+          for wl in item.where_lines repeat
+            res_list := concat(res_list, message(wl))
         res_list := concat(res_list, coerce newline())
       res_list
 
     operationDocumentation(op) ==
-      docs := getOperationDocumentation(op)
+      docs := get_op_docs(op)
       empty?(docs) => void()
       for item in docs repeat
         sayBrightly$Lisp ""
-        sayBrightly$Lisp (elt(item, doc))
-        sayBrightly$Lisp concat ["Signature: ", elt(item, signature)]
-        sayBrightly$Lisp concat ["From: ", elt(item, origin)]
+        sayBrightly$Lisp (item.doc)
+        sayBrightly$Lisp concat ["Signature: ", item.signature]
+        sayBrightly$Lisp concat ["From: ", item.origin]
+        if not empty?(item.where_lines) then
+          sayBrightly$Lisp "Where:"
+          for wl in item.where_lines repeat
+            sayBrightly$Lisp wl
       void()
      
     listConstructors(const) ==
