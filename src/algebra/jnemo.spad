@@ -2362,12 +2362,12 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
     junfunc(func, a) ==> make_jlref_wcall1(func, a)$Lisp
     jbinfunc(func, a, b) ==> make_jlref_wcall2(func, a, b)$Lisp
 
-    strToPoly(s : String) : Union(Polynomial(Fraction Integer), "failed") ==
+    strToFPoly(s : String) : Union(Fraction(Polynomial(Fraction Integer)), "failed") ==
       jlRegexMatch?(s, jlRegex("[\[|{|O]")) => "failed"
-      str := concat("0$Polynomial(Fraction Integer)+", s)
+      str := concat("0$Fraction(Polynomial(Fraction Integer))+", s)
       af := parse(str)$InputForm
       av := interpret_in_new_env(af)$InputForm
-      retractIfCan(av)$AnyFunctions1(Polynomial(Fraction Integer))
+      retractIfCan(av)$AnyFunctions1(Fraction(Polynomial(Fraction Integer)))
 
     nprint := false
     jlNMOutput(flag) ==
@@ -2402,7 +2402,7 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
     coerce(x : %) : OutputForm ==
       str := jlRegexReplace(string(x), jlRegex("//"), jlSubstitute("/"))
       nprint => message(str)
-      (ret := strToPoly(str)) case "failed" => message(str)
+      (ret := strToFPoly(str)) case "failed" => message(str)
       coerce(ret)
 
 )abbrev domain NNFIELD NMNumberField
@@ -2515,12 +2515,12 @@ NMRationalFunctionField(R : NMField, x : Symbol) : Exports == Implementation whe
     import from String
     jlInitialize(true)
 
-    strToExpr(s : String) : Union(Expression(Fraction Integer), "failed") ==
+    strToFPoly(s : String) : Union(Fraction(Polynomial(Fraction Integer)), "failed") ==
       jlRegexMatch?(s, jlRegex("[\[|{|O]")) => "failed"
-      str := concat("0$Expression(Fraction Integer)+", s)
+      str := concat("0$Fraction(Polynomial(Fraction Integer))+", s)
       af := parse(str)$InputForm
       av := interpret_in_new_env(af)$InputForm
-      retractIfCan(av)$AnyFunctions1(Expression(Fraction Integer))
+      retractIfCan(av)$AnyFunctions1(Fraction(Polynomial(Fraction Integer)))
 
     nprint := false
     jlNMOutput(flag) ==
@@ -2561,7 +2561,7 @@ NMRationalFunctionField(R : NMField, x : Symbol) : Exports == Implementation whe
     coerce(f : %) : OutputForm ==
       str := jlRegexReplace(string(f), jlRegex("//"), jlSubstitute("/"))
       nprint => message(str)
-      (ret := strToExpr(str)) case "failed" => message(str)
+      (ret := strToFPoly(str)) case "failed" => message(str)
       coerce(ret)
 
 )abbrev domain NMRFF NMMultivariateRationalFunctionField
@@ -2609,12 +2609,12 @@ NMMultivariateRationalFunctionField(R : NMField, VarSet : List Symbol) :
     #VarSet ~= #removeDuplicates(VarSet) =>
       error "Duplicate symbols in NMMultivariateRationalFunctionField constructor"
 
-    strToExpr(s : String) : Union(Expression(Fraction Integer), "failed") ==
+    strToFPoly(s : String) : Union(Fraction(Polynomial(Fraction Integer)), "failed") ==
       jlRegexMatch?(s, jlRegex("[\[|{|O]")) => "failed"
-      str := concat("0$Expression(Fraction Integer)+", s)
+      str := concat("0$Fraction(Polynomial(Fraction Integer))+", s)
       af := parse(str)$InputForm
       av := interpret_in_new_env(af)$InputForm
-      retractIfCan(av)$AnyFunctions1(Expression(Fraction Integer))
+      retractIfCan(av)$AnyFunctions1(Fraction(Polynomial(Fraction Integer)))
 
     nprint := false
     jlNMOutput(flag) ==
@@ -2660,7 +2660,113 @@ NMMultivariateRationalFunctionField(R : NMField, VarSet : List Symbol) :
     coerce(f : %) : OutputForm ==
       str := jlRegexReplace(string(f), jlRegex("//"), jlSubstitute("/"))
       nprint => message(str)
-      (ret := strToExpr(str)) case "failed" => message(str)
+      (ret := strToFPoly(str)) case "failed" => message(str)
+      coerce(ret)
+
+)abbrev domain NFUNFLD NMFunctionField
+++ Domain for Nemo/AbstractAlgebra algebraic function fields
+++ Author: G. Vanuxem
+++ Date Created: Dec, 2026
+++ Description:
+++  Domain for Nemo/AbstractAlgebra algebraic function fields.
+++  It wraps AbstractAlgebra/Nemo's function_field(poly, s) constructor,
+++  representing a simple algebraic extension of a rational function field R.
+NMFunctionField(R : NMField, P : NMUnivariatePolynomialCategory(R),
+    poly : P, s : Symbol) : Exports == Implementation where
+  INT ==> Integer
+  PI  ==> PositiveInteger
+  getind(a) ==> concat(["getindex(refs,", string(jlId(a)), ")"])
+  junfunc(func, a) ==> make_jlref_wcall1(func, a)$Lisp
+  jbinfunc(func, a, b) ==> make_jlref_wcall2(func, a, b)$Lisp
+  Exports ==> NMField with
+    generator : () -> %
+    ++ generator() returns the generator of the function field.
+    degree : () -> PositiveInteger
+    ++ degree() returns the degree of the function field over its base field.
+    definingPolynomial : () -> P
+    ++ definingPolynomial() returns the defining polynomial of the function field.
+    norm : % -> R
+    ++ norm(x) returns the norm of x over the base field R.
+    trace : % -> R
+    ++ trace(x) returns the trace of x over the base field R.
+    "*" : (%, Integer) -> %
+    ++ x * i is multiplication by an integer.
+    "*" : (Integer, %) -> %
+    ++ i * x is multiplication by an integer.
+    "*" : (%, NMInteger) -> %
+    ++ x * i is multiplication by a Nemo integer.
+    "*" : (NMInteger, %) -> %
+    ++ i * x is multiplication by a Nemo integer.
+    "*" : (%, R) -> %
+    ++ x * r is multiplication by a base field element.
+    "*" : (R, %) -> %
+    ++ r * x is multiplication by a base field element.
+    coerce : Integer -> %
+    ++ coerce(i) coerces an integer into the function field.
+    coerce : NMInteger -> %
+    ++ coerce(i) coerces a Nemo integer into the function field.
+    coerce : R -> %
+    ++ coerce(r) coerces a base field element into the function field.
+    coerce : P -> %
+    ++ coerce(p) coerces a polynomial in P into the function field.
+    jlNMOutput : Boolean -> Boolean
+    ++ Controls the output.
+    ++ false means FriCAS "output" when possible,
+    ++ true means default Nemo output (default is false).
+  Implementation ==> add
+    import from JLUtilityFunctions
+    import from JLStringUtilities
+    import from String
+    jlInitialize(true)
+
+    strToFPoly(s2 : String) : Union(Fraction(Polynomial(Fraction Integer)), "failed") ==
+      jlRegexMatch?(s2, jlRegex("[\[|{|O]")) => "failed"
+      str := concat("0$Fraction(Polynomial(Fraction Integer))+", s2)
+      af := parse(str)$InputForm
+      av := interpret_in_new_env(af)$InputForm
+      retractIfCan(av)$AnyFunctions1(Fraction(Polynomial(Fraction Integer)))
+
+    nprint := false
+    jlNMOutput(flag) ==
+      oldnp := nprint
+      nprint := flag
+      oldnp
+
+    PRingName := jlRegexReplace(jlNMRing()$P, jlRegex("[\[|\]|\s]"), jlSubstitute(""))
+    FFD := jlRegexReplace(concat(["NFUNFLD", PRingName, string(jlApply("hash", poly)), string(s)]),
+      jlRegex("[(|)|\s]"), jlSubstitute(""))
+    jlEvalString(concat([FFD, "=function_field(", getind(poly), ",_"", string(s), "_")"]))@Void
+    FFRING := concat(FFD, "[1]")
+    jlNMRing() == FFRING
+    jlObject() == jlEvalString(concat(["string(", FFRING, ")"]))@String
+
+    0 == jlref(concat(["zero(", FFRING, ")"]))
+    1 == jlref(concat(["one(", FFRING, ")"]))
+    characteristic() == characteristic()$R
+    generator() == jlref(concat([FFD, "[2]"]))
+    degree() == jlEvalString(concat(["degree(", FFRING, ")"]))@PositiveInteger
+    definingPolynomial() == poly
+    norm(x) == junfunc("norm", x)
+    trace(x) == junfunc("tr", x)
+    x : % * y : Integer == jlref(concat([getind(x), "*", string(y)]))
+    y : Integer * x : % == jlref(concat([string(y), "*", getind(x)]))
+    x : % * y : NMInteger == jbinfunc("*", x, y)
+    y : NMInteger * x : % == jbinfunc("*", y, x)
+    x : % * y : R == jbinfunc("*", x, y)
+    y : R * x : % == jbinfunc("*", y, x)
+    x : % / y : % == jbinfunc("/", x, y)
+    inv(x) == junfunc("inv", x)
+    recip(x) ==
+      zero?(x) => "failed"
+      inv(x)
+    coerce(i : Integer) == jlref(concat([FFRING, "(", string(i), ")"]))
+    coerce(i : NMInteger) == jlref(concat([FFRING, "(", getind(i), ")"]))
+    coerce(r : R) == jlref(concat([FFRING, "(", getind(r), ")"]))
+    coerce(p : P) == jlref(concat([FFRING, "(", getind(p), ")"]))
+    coerce(x : %) : OutputForm ==
+      str := jlRegexReplace(string(x), jlRegex("//"), jlSubstitute("/"))
+      nprint => message(str)
+      (ret := strToFPoly(str)) case "failed" => message(str)
       coerce(ret)
 
 )abbrev domain NFFRAC NMFactoredFractionField
@@ -2793,12 +2899,12 @@ NMTotalRingOfFractions(R : NMCommutativeRing) : Exports == Implementation where
     import from String
     jlInitialize(true)
 
-    strToExpr(s : String) : Union(Expression(Fraction Integer), "failed") ==
+    strToFPoly(s : String) : Union(Fraction(Polynomial(Fraction Integer)), "failed") ==
       jlRegexMatch?(s, jlRegex("[\[|{|O]")) => "failed"
-      str := concat("0$Expression(Fraction Integer)+", s)
+      str := concat("0$Fraction(Polynomial(Fraction Integer))+", s)
       af := parse(str)$InputForm
       av := interpret_in_new_env(af)$InputForm
-      retractIfCan(av)$AnyFunctions1(Expression(Fraction Integer))
+      retractIfCan(av)$AnyFunctions1(Fraction(Polynomial(Fraction Integer)))
 
     nprint := false
     jlNMOutput(flag) ==
@@ -2837,5 +2943,5 @@ NMTotalRingOfFractions(R : NMCommutativeRing) : Exports == Implementation where
     coerce(x : %) : OutputForm ==
       str := jlRegexReplace(string(x), jlRegex("//"), jlSubstitute("/"))
       nprint => message(str)
-      (ret := strToExpr(str)) case "failed" => message(str)
+      (ret := strToFPoly(str)) case "failed" => message(str)
       coerce(ret)

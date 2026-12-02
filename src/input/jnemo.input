@@ -250,4 +250,17 @@ testEquals("bx * inv(bx)", "1$RFLD")
 testEquals("modulus()$RFLD", "xq^2 + 1")
 testEquals("lift(bx)", "xq")
 
+testcase "NMFunctionField"
+RFB := NRFF(NFRAC(NINT), 'x)
+rx := generator()$RFB
+PY := NUP(RFB, 'y)
+py := 'y::PY
+FFLD := NFUNFLD(RFB, PY, py^2 - rx, 'a)
+fa := generator()$FFLD
+testEquals("degree()$FFLD", "2")
+testEquals("fa^2", "rx::FFLD")
+testEquals("fa * inv(fa)", "1$FFLD")
+testEquals("trace(fa + 1)", "2::RFB")
+testEquals("norm(fa + 1)", "1 - rx")
+
 statistics()
