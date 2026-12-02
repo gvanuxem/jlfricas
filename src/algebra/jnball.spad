@@ -6,7 +6,7 @@
 ++ Description:
 ++  \spadtype{NMArbField} implements fixed precision ball
 ++  arithmetic using the Nemo Julia package - based on the Arb library.
-++ Reference: https://nemocas.github.io/Nemo.jl/stable/
+++ Reference: \url{https://nemocas.github.io/Nemo.jl/stable/}
 NMArbField(p: PositiveInteger) : Exports == Implementation where
   PI        ==> PositiveInteger
   NNI       ==> NonNegativeInteger
@@ -380,7 +380,7 @@ NMArbField(p: PositiveInteger) : Exports == Implementation where
     hurwitzZeta(s, x) == jlref(concat ["Nemo.zeta(",getind(s),",",getind(x),")"])
 
     polylog(n,x) == jlref(concat ["polylog(", string(n), ",", getind(x), ")"])
-    
+
     chebyshevT(n, x) ==
       jlref(concat ["chebyshev_t(", string(n), ",", getind(x), ")"])
     chebyshevU(n, x) ==
@@ -464,7 +464,7 @@ NMRealBall() == NMArbField(256)
 ++  \spadtype{NMAcbField} implements fixed precision
 ++  complex ball arithmetic using
 ++  the Nemo Julia package - based on the Arb library.
-++ Reference: https://nemocas.github.io/Nemo.jl/stable/
+++ Reference: \url{https://nemocas.github.io/Nemo.jl/stable/}
 NMAcbField(p: PositiveInteger) : Exports == Implementation where
   PI        ==> PositiveInteger
   NNI       ==> NonNegativeInteger
@@ -740,7 +740,7 @@ NMAcbField(p: PositiveInteger) : Exports == Implementation where
     0 == jlref(concat(["zero(", NACB, ")"]))
     1 == jlref(concat(["one(", NACB, ")"]))
     x = y == jbinbfunc("==", x, y)
-    x ~= y == jbinbfunc("!=", x, y) 
+    x ~= y == jbinbfunc("!=", x, y)
     imaginary() == jlref(concat(["onei(", NACB, ")"]))
     conjugate(x) == junfunc("conj", x)
     argument(x) == junfunc("angle", x)
@@ -936,7 +936,7 @@ NMComplexBall() == NMAcbField(256)
 ++ Description:
 ++  \spadtype{NMRealField} implements arbitrary precision ball
 ++  arithmetic using the Nemo Julia package.
-++ Reference: https://nemocas.github.io/Nemo.jl/stable/
+++ Reference: \url{https://nemocas.github.io/Nemo.jl/stable/}
 NMRealField() : Exports == Implementation where
   PI        ==> PositiveInteger
   NNI       ==> NonNegativeInteger
@@ -1376,7 +1376,7 @@ NMRealField() : Exports == Implementation where
 ++ Description:
 ++ \spadtype{NMComplexField} implements arbitrary precision ball
 ++ arithmetic using the Nemo Julia package.
-++ Reference: https://nemocas.github.io/Nemo.jl/stable/
+++ Reference: \url{https://nemocas.github.io/Nemo.jl/stable/}
 NMComplexField() : Exports == Implementation where
   JI64      ==> JLInt64
   PI        ==> PositiveInteger
@@ -1648,7 +1648,7 @@ NMComplexField() : Exports == Implementation where
     0    == jlref("zero(NCF)")
     1    == jlref("one(NCF)")
     x = y == jbinbfunc("==", x, y)
-    x ~= y == jbinbfunc("!=", x, y) 
+    x ~= y == jbinbfunc("!=", x, y)
     imaginary() == jlref("onei(NCF)")
     real(x) == junfunc("real", x)
     imag(x) == junfunc("imag", x)

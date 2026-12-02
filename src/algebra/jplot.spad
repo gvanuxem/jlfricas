@@ -824,7 +824,7 @@ JLPlotFunctions() : Exports == Implementation where
     ++ jlSavePlot(file) saves the current plot in file.
     ++ Supported formats:
     ++ png (default), PDF, svg and more.
-    ++ See https://docs.juliaplots.org/latest/output/#savefig-/-format
+    ++ See \url{https://docs.juliaplots.org/latest/output/#savefig-/-format}
     ++ Example:
     ++ \example{jlSavePlot("exhaustive_test_result.png")}
   Implementation ==> add

@@ -357,8 +357,7 @@ JLObject() : Exports == Implementation where
 ++ It is not meant to be used directly, but rather for returned value
 ++ or function argument for example. It is also not meant to replace
 ++ NMInteger, which uses GMP, but basic arithmetic operations
-++ are supported. Use the GMP library:
-++ https://gmplib.org/
+++ are supported. Use the GMP library: \url{https://gmplib.org/}
 JLObjBigInt() : Exports == Implementation where
   parsei    ==> PARSE_-INTEGER$Lisp
   getind(a) ==> concat(["getindex(refs,", string(jlId(a)), ")"])
@@ -702,7 +701,7 @@ JLObjR() : Exports == Implementation where
 ++ Description:
 ++  \spadtype{JLFloat} implements arbitrary precision floating
 ++  point arithmetic using Julia BigFloats. Use the MPFR library:
-++ https://www.mpfr.org/
+++  \url{https://www.mpfr.org/}
 JLFloat() : Exports == Implementation where
   INT       ==> Integer
   JI64      ==> JLInt64
@@ -1024,8 +1023,8 @@ JLFloat() : Exports == Implementation where
 ++ Keywords: float, floating point, complex number
 ++ Description:
 ++  \spadtype{JLComplexFloat} implements arbitrary precision floating
-++  point arithmetic for complex numbers using Julia BigFloats (MPFR based).
-++ https://www.mpfr.org/
+++  point arithmetic for complex numbers using Julia BigFloats
+++ (\url{https://www.mpfr.org/}).
 JLComplexFloat() : Exports == Implementation where
   INT       ==> Integer
   JI64      ==> JLInt64
@@ -1532,9 +1531,9 @@ JLVectorFunctions2(A, B) : Exports == Implementation where
 ++ stored in Julia with no bound checking on elt`s. Minimum index is 1.
 ++ Beware, for matrix with Nemo elements, contrary to Julia matrix,
 ++ Nemo follows the \spadignore{C} language convention, it wraps and uses
-++ row major representation.
-++ See:
-++ https://nemocas.github.io/Nemo.jl/stable/developer/interfaces/#Column-major-vs-row-major-matrices
+++ row major representation.\\
+++ See:\\
+++ \url{https://nemocas.github.io/Nemo.jl/stable/developer/interfaces/#Column-major-vs-row-major-matrices}
 ++ for more information.
 -- TODO: to be improved for partially implemented JLObjectType
 JLMatrix(R : JLObjectRing) : Exports == Implementation where
@@ -1592,7 +1591,7 @@ JLMatrix(R : JLObjectRing) : Exports == Implementation where
     determinantDivisor : JLMatrix(NINT) -> NINT
     ++ determinantDivisor(mat) returns some divisor of the determinant of mat.
     ++ 0 if the determinant is 0.
-    determinantGivenDivisor : (JLMatrix(NINT), NINT) -> NINT 
+    determinantGivenDivisor : (JLMatrix(NINT), NINT) -> NINT
     ++ determinantGivenDivisor(mat, d) returns the determinant of mat from
     ++ the divisor d.
     nullspaceRightRational : JLMatrix(NINT) -> Record(r: JLObjInt64, U: JLMatrix(NINT))
@@ -1771,7 +1770,7 @@ JLMatrix(R : JLObjectRing) : Exports == Implementation where
         jlref(concat(["eigenvalues_with_multiplicities(", jlring, ",",
           getind(mat), ")"]))
       gram(mat) == junfunc("gram", mat)
-      nullspace(mat) == 
+      nullspace(mat) ==
         tuple : JLObjTuple := junfunc("nullspace", mat)
         [elt(tuple,1) pretend JLObjInt64, elt(tuple,2) pretend %]
       if R has Finite then
