@@ -1102,16 +1102,27 @@
 
 (defun capture-fricas-output (expr)
   (let ((out-str (make-string-output-stream))
-        (boot-pkg (find-package "BOOT")))
+        (boot-pkg (find-package "BOOT"))
+        (trimmed (string-trim '(#\Space #\Tab #\Newline #\Return) expr)))
     (flet ((do-eval ()
              (ensure-fricas-databases-shared)
              (handler-case
-                 (let* ((symbols '("|$sayBrightlyStream|" "|$errorStream|" "|$InteractiveMode|" "$QuietCommand"))
+                 (let* ((is-syscmd (and (> (length trimmed) 0)
+                                        (char= (char trimmed 0) #\))))
+                        (symbols '("$sayBrightlyStream" "$errorStream" "$algebraOutputStream" "$InteractiveMode" "$QuietCommand" "$collectOutput" "CUROUTSTREAM"))
                         (found-syms (mapcar (lambda (s) (find-symbol s boot-pkg)) symbols))
                         (int-frame-sym (find-symbol "$InteractiveFrame" boot-pkg))
                         (int-frame (if (and int-frame-sym (boundp int-frame-sym))
                                        (symbol-value int-frame-sym)
-                                       nil)))
+                                       nil))
+                        (alg-rec-sym (find-symbol "$algebra_out_rec" boot-pkg))
+                        (stream-off-sym (find-symbol "$stream_off" boot-pkg))
+                        (alg-rec (when (and alg-rec-sym (boundp alg-rec-sym))
+                                   (symbol-value alg-rec-sym)))
+                        (stream-off (when (and stream-off-sym (boundp stream-off-sym))
+                                      (symbol-value stream-off-sym)))
+                        (has-alg-rec (and (vectorp alg-rec) (integerp stream-off) (< stream-off (length alg-rec))))
+                        (old-alg-slot (when has-alg-rec (aref alg-rec stream-off))))
 
                    ;; Ensure we have an InteractiveFrame if we're evaluating
                    (when (and (not int-frame) int-frame-sym)
@@ -1122,7 +1133,7 @@
 
                    (let ((sym-list nil) (val-list nil))
                      (loop for sym in found-syms
-                           for val in (list out-str out-str t t)
+                           for val in (list out-str out-str out-str t (if is-syscmd nil t) nil out-str)
                            do (when sym
                                 (push sym sym-list)
                                 (push val val-list)))
@@ -1130,17 +1141,27 @@
                      (progv sym-list val-list
                        (let ((*standard-output* out-str)
                              (*package* boot-pkg))
-                         (let ((res (catch 'boot::|top_level|
-                                      (catch 'boot::SPAD_READER
-                                        (boot::|parseAndEvalToString| expr)))))
-                           (let ((extra (get-output-stream-string out-str))
-                                 (res-str (cond
-                                            ((null res) "")
-                                            ((consp res) (format nil "~{~A~^~%~}" res))
-                                            (t (format nil "~A" res)))))
-                             (if (string= extra "")
-                                 res-str
-                                 (format nil "~A~%~A" extra res-str))))))))
+                         (unwind-protect
+                              (progn
+                                (when (and is-syscmd has-alg-rec)
+                                  (setf (aref alg-rec stream-off) (cons nil out-str)))
+                                (let ((res (catch 'boot::|top_level|
+                                             (catch 'boot::SPAD_READER
+                                               (if is-syscmd
+                                                   (boot::|parseAndEvalStr| trimmed)
+                                                   (boot::|parseAndEvalToString| expr))))))
+                                  (let ((extra (get-output-stream-string out-str))
+                                        (res-str (cond
+                                                   ((null res) "")
+                                                   (is-syscmd "")
+                                                   ((consp res) (format nil "~{~A~^~%~}" res))
+                                                   (t (format nil "~A" res)))))
+                                    (cond
+                                      ((string= extra "") res-str)
+                                      ((string= res-str "") extra)
+                                      (t (format nil "~A~%~A" extra res-str))))))
+                           (when (and is-syscmd has-alg-rec)
+                             (setf (aref alg-rec stream-off) old-alg-slot)))))))
                (error (c)
                  (format nil "Evaluation Error: ~A" c)))))
       #+openmcl
@@ -1285,6 +1306,7 @@
       ((string= method "repl/toggleProgress") nil)
       ((string= method "repl/toggleDiagnostics") nil)
       ((string= method "notifications/initialized") nil)
+      ((string= method "shutdown") (send-result id nil))
       ((string= method "exit") (setf *mcp-running* nil))
       (t (if id (send-error id -32601 (format nil "Method not found: ~A" method)))))))
 
@@ -1312,8 +1334,16 @@
             (when msgs-sym (set msgs-sym nil))
             (when quiet-sym (set quiet-sym t))
 
-            ;; Ensure CUROUTSTREAM is redirected to STDERR
+            ;; Ensure CUROUTSTREAM and $algebra_out_rec are redirected to STDERR
             (when curout-sym (set curout-sym *error-output*))
+            (let ((alg-rec-sym (find-symbol "$algebra_out_rec" boot-pkg))
+                  (stream-off-sym (find-symbol "$stream_off" boot-pkg)))
+              (when (and alg-rec-sym (boundp alg-rec-sym)
+                         stream-off-sym (boundp stream-off-sym))
+                (let ((alg-rec (symbol-value alg-rec-sym))
+                      (stream-off (symbol-value stream-off-sym)))
+                  (when (and (vectorp alg-rec) (integerp stream-off) (< stream-off (length alg-rec)))
+                    (setf (aref alg-rec stream-off) (cons nil *error-output*))))))
 
             ;; Always ensure initroot is called so $spadroot is derived from FRICAS env var or binary path
             (when (and initroot-sym (fboundp initroot-sym))
@@ -1585,17 +1615,19 @@
                                                   :element-type '(unsigned-byte 8))
                          (error ()
                            (setf using-fd3 nil)
-                           (sb-sys:make-fd-stream 1
-                                                  :output t
-                                                  :buffering :full
-                                                  :element-type '(unsigned-byte 8)))))
+                           (let ((saved-fd (sb-posix:dup 1)))
+                             (sb-posix:dup2 2 1)
+                             (sb-sys:make-fd-stream saved-fd
+                                                    :output t
+                                                    :buffering :full
+                                                    :element-type '(unsigned-byte 8))))))
               (bin-in (sb-sys:make-fd-stream 0
                                               :input t
                                               :element-type '(unsigned-byte 8))))
          (setf *mcp-json-stream* bin-out)
-         ;; Redirect fd 1 to stderr (fd 2) at the C level when using fd 3,
+         ;; Redirect fd 1 to stderr (fd 2) at the C level when using fd 3 too,
          ;; so any C-level output (e.g. "Checking for foreign routines")
-         ;; goes to stderr instead of leaking to the MCP client via fd 3.
+         ;; goes to stderr instead of leaking to the MCP client.
          (when using-fd3
            (sb-posix:dup2 2 1))
          (unwind-protect
@@ -1609,19 +1641,19 @@
               (bin-out (handler-case
                            (ccl::make-fd-stream 3
                                                 :direction :output
-                                                :character-p t)
+                                                :element-type '(unsigned-byte 8))
                          (error ()
                            (setf using-fd3 nil)
-                           ;; fd 3 doesn't exist (e.g., -nosman mode)
-                           ;; Fall back to stdout (fd 1)
-                           (ccl::make-fd-stream 1
-                                                :direction :output
-                                                :character-p t))))
+                           (let ((saved-fd (ccl:external-call "dup" :int 1 :int)))
+                             (ccl:external-call "dup2" :int 2 :int 1 :int)
+                             (ccl::make-fd-stream saved-fd
+                                                  :direction :output
+                                                  :element-type '(unsigned-byte 8))))))
               (bin-in (ccl::make-fd-stream 0
                                             :direction :input
-                                            :character-p t)))
+                                            :element-type '(unsigned-byte 8))))
          (setf *mcp-json-stream* bin-out)
-         ;; Redirect fd 1 to stderr (fd 2) at the C level when using fd 3.
+         ;; Redirect fd 1 to stderr (fd 2) at the C level when using fd 3 too.
          (when using-fd3
            (ccl:external-call "dup2" :int 2 :int 1 :int))
          (unwind-protect
