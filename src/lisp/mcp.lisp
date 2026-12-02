@@ -1276,7 +1276,7 @@
       ((string= method "repl/getDocFromWord") (handle-repl-get-doc-from-word id params))
       ((string= method "repl/getDocAt") (handle-repl-get-doc-at id params))
       ((string= method "repl/searchDocumentation") (handle-repl-search-documentation id params))
-      ((string= method "repl/getcompletions") (handle-repl-get-completions id params))
+      ((string= method "repl/getCompletions") (handle-repl-get-completions id params))
       ((string= method "repl/getDefinitions") (handle-repl-get-definitions id params))
       ((string= method "repl/interrupt") nil)
       ((string= method "repl/cd") nil)
