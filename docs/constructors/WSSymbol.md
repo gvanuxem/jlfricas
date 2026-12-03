@@ -77,7 +77,7 @@ Julia WS symbols using the MathLink Julia package.
 | [`WSymbol`](#wsymbol) | WSymbol() returns the WS Symbol symbol. |
 | [`WTrue`](#wtrue) | WTrue() returns the WS True symbol. |
 | [`coerce`](#coerce) | coerce(bool) coerces bool to a Julia WS boolean. |
-| [`convert`](#convert) | convert(a) transforms a into an element of S. |
+| [`convert`](#convert) | Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S. |
 | [`elt`](#elt) | elt(sym, list) applies the symbol sym to a list of arguments, evaluating it. |
 | [`jWSInterpret`](#jwsinterpret) | jWSInterpret(form) interprets form. |
 | [`jWSSym`](#jwssym) | jWSSym(str) constructs str as a WSSymbol. |
@@ -101,16 +101,16 @@ Julia WS symbols using the MathLink Julia package.
 | [`jlText`](#jltext) | jlText(obj, mimest) returns the text representation of obj as a list of String lines with ... |
 | [`jlType`](#jltype) | jlType(obj) returns the Julia type of obj. |
 | [`jlWSApply`](#jlwsapply) | jlWSApply(sym, x) creates an unevaluated Wolfram expression sym[x]. |
-| [`jlWSEval`](#jlwseval) | jlWSEval(func, x) evaluates the Wolfram function func on x. |
+| [`jlWSEval`](#jlwseval) | Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x. |
 | [`jlimref`](#jlimref) | jlimref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia im... |
 | [`jlref`](#jlref) | jlref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia muta... |
 | [`latex`](#latex) | latex(s) returns a LaTeX-printable output representation of s. |
 | [`missing?`](#missing) | missing?(obj) checks whether or not obj is missing. |
-| [`mutable?`](#mutable) | mutable?(obj) checks whether or not obj is mutable. |
+| [`mutable?`](#mutable) | Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable. |
 | [`nothing?`](#nothing) | nothing?(obj) checks whether or not obj is nothing. |
-| [`numeric`](#numeric) | numeric(expr) returns numerical expr if possible. |
+| [`numeric`](#numeric) | Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible. |
 | [`numeric?`](#numeric) | numeric?(x) checks whether or not x is or would yield a number. |
-| [`string`](#string) | string(jt) returns the string representation of jt. |
+| [`string`](#string) | Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) ... |
 | [`toString`](#tostring) | toString(obj) returns the string representation of obj. |
 | [`~=`](#op-neq) | Operation defined in WSSymbol |
 
@@ -216,7 +216,7 @@ coerce(sym) is a convenience function to coerce a Symbol.
 
 ##### `coerce` : `% -> S`
 
-coerce(a) transforms a into an element of S.
+Where: Kernels : SetCategory R : PartialDifferentialRing(Kernels) var : Kernels coerce(a) transforms a into an element of S.
 
 - **From**: `CoercibleTo(S)`
 
@@ -226,17 +226,17 @@ coerce(sym) coerces sym to a FriCAS Boolean. Sym must be a Julia WS boolean
 
 ##### `coerce` : `% -> JLObject`
 
-coerce(obj) coerces obj to JLObject. Convenience function.
+Where: R : JLObjectRing coerce(obj) coerces obj to JLObject. Convenience function.
 
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 ##### `coerce` : `% -> Symbol`
 
-coerce(sym) is a convenience function to coerce sym to a FriCAS Symbol.
+Where: sym : Symbol coerce(sym) is a convenience function to coerce sym to a FriCAS Symbol.
 
 ##### `coerce` : `% -> WSExpression`
 
-coerce(expr) returns the WSExpression representation of expr.
+Where: S : Type coerce(expr) returns the WSExpression representation of expr.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -248,7 +248,7 @@ Operation defined in WSSymbol.
 
 ##### `convert` : `% -> S`
 
-convert(a) transforms a into an element of S.
+Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S.
 
 - **From**: `ConvertibleTo(S)`
 
@@ -542,7 +542,7 @@ jlWSApply(sym, list) creates an unevaluated Wolfram expression sym[list...].
 
 ##### `jlWSEval` : `(String, %) -> WSExpression`
 
-jlWSEval(func, x) evaluates the Wolfram function func on x.
+Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -606,7 +606,7 @@ missing?(obj) checks whether or not obj is missing.
 
 #### `mutable?` <a id="mutable"></a>
 
-mutable?(obj) checks whether or not obj is mutable.
+Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`JLObjectType`](JLObjectType.md)
@@ -622,7 +622,7 @@ nothing?(obj) checks whether or not obj is nothing.
 
 ##### `numeric` : `% -> WSExpression`
 
-numeric(expr) returns numerical expr if possible.
+Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -641,7 +641,7 @@ numeric?(x) checks whether or not x is or would yield a number.
 
 #### `string` <a id="string"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L507)\]
 
-string(jt) returns the string representation of jt.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) returns the string representation of jt.
 
 - **Signature**: `% -> String`
 - **From**: [`JLType`](JLType.md)

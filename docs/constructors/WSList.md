@@ -68,18 +68,18 @@ Julia WS lists using the MathLink Julia package.
 
 | Operation | Summary |
 | :--- | :--- |
-| [`#`](#op-hash) | #(agg) returns the length of agg. 0 if it is a scalar. |
+| [`#`](#op-hash) | Where: R : Ring E : Join(Monoid,OrderedMagma) #(agg) returns the length of agg. 0 if it is... |
 | [`accumulate`](#accumulate) | accumulate(agg) returns the partial sums of elements in agg. |
-| [`append`](#append) | append(l, elt) appends elt to the list l. |
-| [`coerce`](#coerce) | coerce(list) tries to coerce list to a WSAggregate. |
-| [`convert`](#convert) | convert(a) transforms a into an element of S. |
-| [`delete`](#delete) | delete(l, inds) deletes element(s) of the list l at index(es) inds. |
+| [`append`](#append) | Where: S : Type append(l, elt) appends elt to the list l. |
+| [`coerce`](#coerce) | Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCat... |
+| [`convert`](#convert) | Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S. |
+| [`delete`](#delete) | Where: S : Type delete(l, inds) deletes element(s) of the list l at index(es) inds. |
 | [`differences`](#differences) | differences(agg) returns the differences between adjacent elements in agg. |
 | [`dimensions`](#dimensions) | dimensions(agg) returns dimensions of agg. |
-| [`elt`](#elt) | elt(agg,i) returns the i-th element. |
+| [`elt`](#elt) | Where: C : OrderedSet D : Ring elt(agg,i) returns the i-th element. |
 | [`extract`](#extract) | extract(agg, parts) extracts parts of agg. |
-| [`first`](#first) | first(agg) returns the first element of agg. |
-| [`insert`](#insert) | insert(l, elt, ind) inserts elt to the list l at index ind. |
+| [`first`](#first) | Where: A : SetCategory B : SetCategory first(agg) returns the first element of agg. |
+| [`insert`](#insert) | Where: S : Type insert(l, elt, ind) inserts elt to the list l at index ind. |
 | [`intersection`](#intersection) | intersection(agg1, agg2) is the intersection operator. |
 | [`jWSAggregate`](#jwsaggregate) | jWSAggregate(list) constructs agg to a WSAggregate. |
 | [`jWSInterpret`](#jwsinterpret) | jWSInterpret(form) interprets form. |
@@ -104,45 +104,45 @@ Julia WS lists using the MathLink Julia package.
 | [`jlText`](#jltext) | jlText(obj, mimest) returns the text representation of obj as a list of String lines with ... |
 | [`jlType`](#jltype) | jlType(obj) returns the Julia type of obj. |
 | [`jlWSApply`](#jlwsapply) | jlWSApply(sym, x) creates an unevaluated Wolfram expression sym[x]. |
-| [`jlWSEval`](#jlwseval) | jlWSEval(func, x) evaluates the Wolfram function func on x. |
+| [`jlWSEval`](#jlwseval) | Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x. |
 | [`jlimref`](#jlimref) | jlimref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia im... |
 | [`jlref`](#jlref) | jlref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia muta... |
-| [`join`](#join) | join(agg1, agg2) joins the two aggregates agg1 and agg2. |
-| [`last`](#last) | last(agg) returns the last element of agg. |
+| [`join`](#join) | Where: C : OrderedSet D : Ring join(agg1, agg2) joins the two aggregates agg1 and agg2. |
+| [`last`](#last) | Where: S : Type last(agg) returns the last element of agg. |
 | [`latex`](#latex) | latex(s) returns a LaTeX-printable output representation of s. |
-| [`length`](#length) | length(agg) returns the length of agg. 0 if it is a scalar. |
+| [`length`](#length) | Where: VarSet : OrderedSet length(agg) returns the length of agg. 0 if it is a scalar. |
 | [`missing?`](#missing) | missing?(obj) checks whether or not obj is missing. |
-| [`mutable?`](#mutable) | mutable?(obj) checks whether or not obj is mutable. |
+| [`mutable?`](#mutable) | Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable. |
 | [`nothing?`](#nothing) | nothing?(obj) checks whether or not obj is nothing. |
-| [`numeric`](#numeric) | numeric(expr) returns numerical expr if possible. |
+| [`numeric`](#numeric) | Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible. |
 | [`numeric?`](#numeric) | numeric?(x) checks whether or not x is or would yield a number. |
 | [`part`](#part) | part(agg,i) returns the i-th element. |
 | [`prepend`](#prepend) | prepend(l, elt) prepends elt to the list l. |
 | [`qelt`](#qelt) | qelt(agg,i) returns the i-th element. No checks are done at the FriCAS level. |
 | [`qsetelt`](#qsetelt) | qsetelt(l,i,elem) returns a copy of l with i-th element replaced by the element elem. No c... |
 | [`qsetelt!`](#qsetelt) | qsetelt!(l,i,elem) returns l with i-th element replaced by elem. No checks are done at the... |
-| [`removeDuplicates`](#removeduplicates) | removeDuplicates(agg) removes duplicate elements. |
+| [`removeDuplicates`](#removeduplicates) | Where: S : Type removeDuplicates(agg) removes duplicate elements. |
 | [`replacePart`](#replacepart) | replacePart(expr, part) replaces expr using rule(s) expressing position(s). |
-| [`rest`](#rest) | rest(agg) returns agg without the first element. |
-| [`reverse`](#reverse) | reverse(agg) reverses the elements of agg. |
+| [`rest`](#rest) | Where: S : Type rest(agg) returns agg without the first element. |
+| [`reverse`](#reverse) | Where: S : Type reverse(agg) reverses the elements of agg. |
 | [`riffle`](#riffle) | riffle(agg, elts) riffles (interleaves) element(s) elts inserts them. |
-| [`setIntersection`](#setintersection) | setIntersection(agg1, agg2) is the intersection set operator. |
+| [`setIntersection`](#setintersection) | Where: S : Type setIntersection(agg1, agg2) is the intersection set operator. |
 | [`setelt`](#setelt) | setelt(l,i,elem) returns a copy of l with i-th element replaced by the element elem. |
 | [`setelt!`](#setelt) | setelt!(l,i,elem) returns l with i-th element replaced by elem. |
-| [`sort`](#sort) | sort(agg) returns agg in sorted order. For complex numbers, sorts them by their real part ... |
-| [`sorted?`](#sorted) | sorted?(agg) checks whether agg is sorted or not. |
-| [`string`](#string) | string(jt) returns the string representation of jt. |
+| [`sort`](#sort) | Where: S : Type sort(agg) returns agg in sorted order. For complex numbers, sorts them by ... |
+| [`sorted?`](#sorted) | Where: S : Type sorted?(agg) checks whether agg is sorted or not. |
+| [`string`](#string) | Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) ... |
 | [`take`](#take) | take(l,i) returns the first i elements. |
 | [`toString`](#tostring) | toString(obj) returns the string representation of obj. |
 | [`total`](#total) | total(agg) returns the sum of the elements in agg. |
-| [`union`](#union) | union(agg1, agg2) is the union set operator. Elements are sorted on output. |
+| [`union`](#union) | Where: S : SetCategory union(agg1, agg2) is the union set operator. Elements are sorted on... |
 | [`~=`](#op-neq) | Operation defined in WSList |
 
 ### Detailed Documentation
 
 #### `#` <a id="op-hash"></a>
 
-#(agg) returns the length of agg. 0 if it is a scalar.
+Where: R : Ring E : Join(Monoid,OrderedMagma) #(agg) returns the length of agg. 0 if it is a scalar.
 
 - **Signature**: `% -> WSInteger`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -161,7 +161,7 @@ Operation defined in WSList.
 
 #### `append` <a id="append"></a>
 
-append(l, elt) appends elt to the list l.
+Where: S : Type append(l, elt) appends elt to the list l.
 
 - **Signature**: `(%, E) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -170,31 +170,31 @@ append(l, elt) appends elt to the list l.
 
 ##### `coerce` : `List(E) -> %`
 
-coerce(list) tries to coerce list to a WSAggregate.
+Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCategory(F,Expon,VarSet) coerce(list) tries to coerce list to a WSAggregate.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `coerce` : `% -> S`
 
-coerce(a) transforms a into an element of S.
+Where: Kernels : SetCategory R : PartialDifferentialRing(Kernels) var : Kernels coerce(a) transforms a into an element of S.
 
 - **From**: `CoercibleTo(S)`
 
 ##### `coerce` : `% -> JLObject`
 
-coerce(obj) coerces obj to JLObject. Convenience function.
+Where: R : JLObjectRing coerce(obj) coerces obj to JLObject. Convenience function.
 
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 ##### `coerce` : `% -> List(E)`
 
-coerce(l) coerces l to a FriCAS List.
+Where: JB : JetBundleCategory D : JetBundleBaseFunctionCategory(JB) coerce(l) coerces l to a FriCAS List.
 
 - **From**: [`WSList(E)`](WSList.md)
 
 ##### `coerce` : `% -> WSExpression`
 
-coerce(expr) returns the WSExpression representation of expr.
+Where: S : Type coerce(expr) returns the WSExpression representation of expr.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -206,7 +206,7 @@ Operation defined in WSList.
 
 ##### `convert` : `% -> S`
 
-convert(a) transforms a into an element of S.
+Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S.
 
 - **From**: `ConvertibleTo(S)`
 
@@ -216,7 +216,7 @@ Operation defined in WSList.
 
 #### `delete` <a id="delete"></a>
 
-delete(l, inds) deletes element(s) of the list l at index(es) inds.
+Where: S : Type delete(l, inds) deletes element(s) of the list l at index(es) inds.
 
 - **Signature**: `(%, WSList(WSInteger)) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -242,7 +242,7 @@ dimensions(agg) returns dimensions of agg.
 
 #### `elt` <a id="elt"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L393)\]
 
-elt(agg,i) returns the i-th element.
+Where: C : OrderedSet D : Ring elt(agg,i) returns the i-th element.
 
 - **Signature**: `(%, Integer) -> E`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -256,14 +256,14 @@ extract(agg, parts) extracts parts of agg.
 
 #### `first` <a id="first"></a>
 
-first(agg) returns the first element of agg.
+Where: A : SetCategory B : SetCategory first(agg) returns the first element of agg.
 
 - **Signature**: `% -> E`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `insert` <a id="insert"></a>
 
-insert(l, elt, ind) inserts elt to the list l at index ind.
+Where: S : Type insert(l, elt, ind) inserts elt to the list l at index ind.
 
 - **Signature**: `(%, E, WSInteger) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -319,7 +319,7 @@ jWSList(list) constructs list as a WSList.
 
 ##### `jWSList` : `String -> %`
 
-jWSList(str) constructs str as a WSList. str must be in the WS language.
+Where: E : WSObject jWSList(str) constructs str as a WSList. str must be in the WS language.
 
 - **From**: [`WSList(E)`](WSList.md)
 
@@ -546,7 +546,7 @@ jlWSApply(sym, list) creates an unevaluated Wolfram expression sym[list...].
 
 ##### `jlWSEval` : `(String, %) -> WSExpression`
 
-jlWSEval(func, x) evaluates the Wolfram function func on x.
+Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -596,14 +596,14 @@ jlref(str) evaluates the Julia command str and returns the corresponding FriCAS 
 
 #### `join` <a id="join"></a>
 
-join(agg1, agg2) joins the two aggregates agg1 and agg2.
+Where: C : OrderedSet D : Ring join(agg1, agg2) joins the two aggregates agg1 and agg2.
 
 - **Signature**: `(%, %) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `last` <a id="last"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L539)\]
 
-last(agg) returns the last element of agg.
+Where: S : Type last(agg) returns the last element of agg.
 
 - **Signature**: `% -> E`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -617,7 +617,7 @@ latex(s) returns a LaTeX-printable output representation of s.
 
 #### `length` <a id="length"></a>
 
-length(agg) returns the length of agg. 0 if it is a scalar.
+Where: VarSet : OrderedSet length(agg) returns the length of agg. 0 if it is a scalar.
 
 - **Signature**: `% -> WSInteger`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -631,7 +631,7 @@ missing?(obj) checks whether or not obj is missing.
 
 #### `mutable?` <a id="mutable"></a>
 
-mutable?(obj) checks whether or not obj is mutable.
+Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`JLObjectType`](JLObjectType.md)
@@ -647,7 +647,7 @@ nothing?(obj) checks whether or not obj is nothing.
 
 ##### `numeric` : `% -> WSExpression`
 
-numeric(expr) returns numerical expr if possible.
+Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -701,7 +701,7 @@ qsetelt!(l,i,elem) returns l with i-th element replaced by elem. No checks are d
 
 #### `removeDuplicates` <a id="removeduplicates"></a>
 
-removeDuplicates(agg) removes duplicate elements.
+Where: S : Type removeDuplicates(agg) removes duplicate elements.
 
 - **Signature**: `% -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -715,7 +715,7 @@ replacePart(expr, part) replaces expr using rule(s) expressing position(s).
 
 #### `rest` <a id="rest"></a>
 
-rest(agg) returns agg without the first element.
+Where: S : Type rest(agg) returns agg without the first element.
 
 - **Signature**: `% -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -724,19 +724,19 @@ rest(agg) returns agg without the first element.
 
 ##### `reverse` : `% -> %`
 
-reverse(agg) reverses the elements of agg.
+Where: S : Type reverse(agg) reverses the elements of agg.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `reverse` : `(%, WSInteger) -> %`
 
-reverse(agg, lev) reverses the elements of agg at level lev.
+Where: R : NMRing x : Symbol reverse(agg, lev) reverses the elements of agg at level lev.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `reverse` : `(%, WSList(WSInteger)) -> %`
 
-reverse(agg, levels) reverses the elements of agg using levels.
+Where: E : WSObject reverse(agg, levels) reverses the elements of agg using levels.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -750,13 +750,13 @@ riffle(agg, elts) riffles (interleaves) element(s) elts inserts them.
 
 ##### `riffle` : `(%, %, %) -> %`
 
-riffle(agg, elts, inds) riffles (interleaves) element(s) elts inserts them. If inds is min, max, n inserts at position min, min+n, min+2n..max.
+Where: E : WSObject riffle(agg, elts, inds) riffles (interleaves) element(s) elts inserts them. If inds is min, max, n inserts at position min, min+n, min+2n..max.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `setIntersection` <a id="setintersection"></a>
 
-setIntersection(agg1, agg2) is the intersection set operator.
+Where: S : Type setIntersection(agg1, agg2) is the intersection set operator.
 
 - **Signature**: `(%, %) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -777,21 +777,21 @@ setelt!(l,i,elem) returns l with i-th element replaced by elem.
 
 #### `sort` <a id="sort"></a>
 
-sort(agg) returns agg in sorted order. For complex numbers, sorts them by their real part first.
+Where: S : Type sort(agg) returns agg in sorted order. For complex numbers, sorts them by their real part first.
 
 - **Signature**: `% -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `sorted?` <a id="sorted"></a>
 
-sorted?(agg) checks whether agg is sorted or not.
+Where: S : Type sorted?(agg) checks whether agg is sorted or not.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `string` <a id="string"></a>
 
-string(jt) returns the string representation of jt.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) returns the string representation of jt.
 
 - **Signature**: `% -> String`
 - **From**: [`JLType`](JLType.md)
@@ -806,7 +806,9 @@ take(l,i) returns the first i elements.
 
 ##### `take` : `(%, WSList(WSInteger)) -> %`
 
-Operation defined in WSList.
+Where: E : WSObject take(l,i) returns the first i elements.
+
+- **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `toString` <a id="tostring"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L499)\]
 
@@ -829,7 +831,7 @@ Operation defined in WSList.
 
 #### `union` <a id="union"></a>
 
-union(agg1, agg2) is the union set operator. Elements are sorted on output.
+Where: S : SetCategory union(agg1, agg2) is the union set operator. Elements are sorted on output.
 
 - **Signature**: `(%, %) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)

@@ -49,7 +49,7 @@ Julia WS Object category using the Wolfram Symbol Transport Protocol.
 | Operation | Summary |
 | :--- | :--- |
 | [`coerce`](#coerce) | coerce(expr) returns the WSExpression representation of expr. |
-| [`convert`](#convert) | convert(a) transforms a into an element of S. |
+| [`convert`](#convert) | Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S. |
 | [`jWSInterpret`](#jwsinterpret) | jWSInterpret(form) interprets form. |
 | [`jlAbout`](#jlabout) | jlAbout(obj) displays Julia information about obj if you have About.jl installed in Julia. |
 | [`jlApply`](#jlapply) | jlApply(func, obj) applies the function func with obj as parameter and returns the result ... |
@@ -76,7 +76,7 @@ Julia WS Object category using the Wolfram Symbol Transport Protocol.
 | [`jlref`](#jlref) | jlref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia muta... |
 | [`latex`](#latex) | latex(s) returns a LaTeX-printable output representation of s. |
 | [`missing?`](#missing) | missing?(obj) checks whether or not obj is missing. |
-| [`mutable?`](#mutable) | mutable?(obj) checks whether or not obj is mutable. |
+| [`mutable?`](#mutable) | Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable. |
 | [`nothing?`](#nothing) | nothing?(obj) checks whether or not obj is nothing. |
 | [`numeric`](#numeric) | numeric(expr) returns numerical expr if possible. |
 | [`numeric?`](#numeric) | numeric?(x) checks whether or not x is or would yield a number. |
@@ -94,13 +94,13 @@ coerce(expr) returns the WSExpression representation of expr.
 
 ##### `coerce` : `% -> S`
 
-coerce(a) transforms a into an element of S.
+Where: Kernels : SetCategory R : PartialDifferentialRing(Kernels) var : Kernels coerce(a) transforms a into an element of S.
 
 - **From**: `CoercibleTo(S)`
 
 ##### `coerce` : `% -> JLObject`
 
-coerce(obj) coerces obj to JLObject. Convenience function.
+Where: R : JLObjectRing coerce(obj) coerces obj to JLObject. Convenience function.
 
 - **From**: [`JLObjectType`](JLObjectType.md)
 
@@ -112,7 +112,7 @@ Operation defined in WSObject.
 
 ##### `convert` : `% -> S`
 
-convert(a) transforms a into an element of S.
+Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S.
 
 - **From**: `ConvertibleTo(S)`
 
@@ -402,7 +402,7 @@ missing?(obj) checks whether or not obj is missing.
 
 #### `mutable?` <a id="mutable"></a>
 
-mutable?(obj) checks whether or not obj is mutable.
+Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`JLObjectType`](JLObjectType.md)

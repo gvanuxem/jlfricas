@@ -239,7 +239,7 @@ Beta(z, a, b) is the incomplete Beta function.
 
 ##### `Beta` : `(R, R) -> R`
 
-Beta(x, y) is Gamma(x) * Gamma(y)/Gamma(x+y).
+Where: R : Join(ComparableRepresentation,IntegralDomain) F : FunctionSpace(R) Beta(x, y) is Gamma(x) * Gamma(y)/Gamma(x+y).
 
 - **From**: [`WSNumericalSpecialFunctions(R)`](WSNumericalSpecialFunctions.md)
 
@@ -443,7 +443,9 @@ diracDelta(x) returns the Dirac delta function of x.
 
 ##### `diracDelta` : `R -> WSExpression`
 
-Operation defined in WSNumericalSpecialFunctions.
+Where: R : Join(ComparableRepresentation,IntegralDomain) F : FunctionSpace(R) diracDelta(x) returns the Dirac delta function of x.
+
+- **From**: [`WSNumericalSpecialFunctions(R)`](WSNumericalSpecialFunctions.md)
 
 #### `dirichletEta` <a id="dirichleteta"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsnsf.spad#L403)\]
 

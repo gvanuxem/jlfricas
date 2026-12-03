@@ -169,16 +169,16 @@ Julia WS arbitrary precision complex numbers using WS Transport Protocol.
 | [`*`](#op-mul) | n * z multiplies n by z. |
 | [`+`](#op-add) | Operation defined in WSAPComplex |
 | [`/`](#op-div) | Operation defined in WSAPComplex |
-| [`0`](#0) | 0 is a distinguished element, in AbelianMonoid it is the additive identity element, in Mag... |
+| [`0`](#0) | Where: R : SetCategory 0 is a distinguished element, in AbelianMonoid it is the additive i... |
 | [`1`](#1) | 1 returns the unit element, denoted by 1. |
 | [`Chi`](#chi) | Chi(x) returns the hyperbolic cosine integral of x, the integral of cosh(x) / x dx. |
 | [`Ci`](#ci) | Ci(x) returns the cosine integral of x, the integral of cos(x) / x dx. |
-| [`D`](#d) | D(x) returns the derivative of x. This function is a simple differential operator where no... |
+| [`D`](#d) | Where: A : Ring D(x) returns the derivative of x. This function is a simple differential o... |
 | [`Ei`](#ei) | Ei(x) returns the exponential integral of x, the integral of exp(x)/x dx. |
 | [`Shi`](#shi) | Shi(x) returns the hyperbolic sine integral of x, the integral of sinh(x) / x dx. |
 | [`Si`](#si) | Si(x) returns the sine integral of x, the integral of sin(x) / x dx. |
 | [`^`](#op-pow) | Operation defined in WSAPComplex |
-| [`abs`](#abs) | abs(x) returns the absolute value of x = sqrt(norm(x)). |
+| [`abs`](#abs) | Where: R : Join(ComparableRepresentation,IntegralDomain) F : FunctionSpace(R) abs(x) retur... |
 | [`acos`](#acos) | acos(x) returns the arc-cosine of x. When evaluated into some subset of the complex number... |
 | [`acosh`](#acosh) | acosh(x) returns the hyperbolic arc-cosine of x. |
 | [`acot`](#acot) | acot(x) returns the arc-cotangent of x. |
@@ -187,7 +187,7 @@ Julia WS arbitrary precision complex numbers using WS Transport Protocol.
 | [`acsch`](#acsch) | acsch(x) returns the hyperbolic arc-cosecant of x. |
 | [`annihilate?`](#annihilate) | annihilate?(x,y) holds when the product of x and y is 0. |
 | [`antiCommutator`](#anticommutator) | antiCommutator(a, b) returns a*b+b*a. |
-| [`argument`](#argument) | argument(x) returns the angle made by (1, 0) and x. |
+| [`argument`](#argument) | Where: E : OrderedSet argument(x) returns the angle made by (1, 0) and x. |
 | [`asec`](#asec) | asec(x) returns the arc-secant of x. |
 | [`asech`](#asech) | asech(x) returns the hyperbolic arc-secant of x. |
 | [`asin`](#asin) | asin(x) returns the arc-sine of x. When evaluated into some subset of the complex numbers,... |
@@ -198,41 +198,41 @@ Julia WS arbitrary precision complex numbers using WS Transport Protocol.
 | [`atanh`](#atanh) | atanh(x) returns the hyperbolic arc-tangent of x. |
 | [`basis`](#basis) | basis() returns the fixed R-module basis. |
 | [`characteristic`](#characteristic) | characteristic() returns the characteristic of the ring. |
-| [`characteristicPolynomial`](#characteristicpolynomial) | characteristicPolynomial(a) returns the characteristic polynomial of the regular represent... |
+| [`characteristicPolynomial`](#characteristicpolynomial) | Where: R : CommutativeRing characteristicPolynomial(a) returns the characteristic polynomi... |
 | [`charthRoot`](#charthroot) | Operation defined in WSAPComplex |
 | [`coerce`](#coerce) | coerce(i): convenience function. |
-| [`commutator`](#commutator) | commutator(a, b) returns a*b-b*a. |
+| [`commutator`](#commutator) | Where: JB : JetBundleCategory D : JetBundleFunctionCategory(JB) commutator(a, b) returns a... |
 | [`complex`](#complex) | complex(re, im) returns the complex number from real part re and imaginary part im. |
 | [`conditionP`](#conditionp) | Operation defined in WSAPComplex |
 | [`conjugate`](#conjugate) | conjugate(x + %i y) returns x - %i y. |
-| [`convert`](#convert) | convert(up) converts the univariate polynomial up to an algebra element, reducing by the d... |
+| [`convert`](#convert) | Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory convert(up)... |
 | [`coordinates`](#coordinates) | coordinates([v1, ..., vm]) returns the coordinates of the vi's with respect to the fixed b... |
-| [`cos`](#cos) | cos(x) returns the cosine of x. |
-| [`cosh`](#cosh) | cosh(x) returns the hyperbolic cosine of x. |
+| [`cos`](#cos) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
+| [`cosh`](#cosh) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
 | [`cot`](#cot) | cot(x) returns the cotangent of x. |
 | [`coth`](#coth) | coth(x) returns the hyperbolic cotangent of x. |
 | [`createPrimitiveElement`](#createprimitiveelement) | Operation defined in WSAPComplex |
 | [`csc`](#csc) | csc(x) returns the cosecant of x. |
 | [`csch`](#csch) | csch(x) returns the hyperbolic cosecant of x. |
-| [`definingPolynomial`](#definingpolynomial) | definingPolynomial() returns the minimal polynomial which generator() satisfies. |
+| [`definingPolynomial`](#definingpolynomial) | Where: TheField : Join(OrderedRing,Field) ThePols : UnivariatePolynomialCategory(TheField)... |
 | [`derivationCoordinates`](#derivationcoordinates) | derivationCoordinates(b, ') returns M such that b' = M b. |
 | [`differentiate`](#differentiate) | differentiate(x) returns the derivative of x. This function is a simple differential opera... |
 | [`dilog`](#dilog) | dilog(x) returns the dilogarithm of x, the integral of log(x) / (1 - x) dx. |
 | [`discreteLog`](#discretelog) | Operation defined in WSAPComplex |
-| [`discriminant`](#discriminant) | discriminant() = determinant(traceMatrix()). |
+| [`discriminant`](#discriminant) | Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet dis... |
 | [`divide`](#divide) | divide(x, y) divides x by y producing a record containing a quotient and remainder, where ... |
-| [`elt`](#elt) | elt(u, i) (also written: u.i) returns the element of u indexed by i. Error: if i is not an... |
+| [`elt`](#elt) | Where: VAR : OrderedSet F : Field elt(u, i) (also written: u.i) returns the element of u i... |
 | [`enumerate`](#enumerate) | Operation defined in WSAPComplex |
 | [`erf`](#erf) | erf(z) computes the error function of z. |
 | [`erfc`](#erfc) | erfc(z) returns the complementary error function of z. |
-| [`erfi`](#erfi) | erfi(x) denotes -%i*erf(%i*x) |
+| [`erfi`](#erfi) | Where: Options : JLObjDict erfi(x) denotes -%i*erf(%i*x) |
 | [`euclideanSize`](#euclideansize) | euclideanSize(x) returns the euclidean size of the element x. Error: if x is zero. |
-| [`eval`](#eval) | eval(f, x, v) replaces x by v in f. |
+| [`eval`](#eval) | Where: R : NMRing x : Symbol eval(f, x, v) replaces x by v in f. |
 | [`exp`](#exp) | exp() returns the WSAPReal ℯ (%e or exp(1)). |
 | [`expressIdealMember`](#expressidealmember) | expressIdealMember([f1, ..., fn], h) returns a representation of h as a linear combination... |
 | [`exquo`](#exquo) | exquo(a, b) either returns an element c such that c*b=a or "failed" if no such element can... |
 | [`extendedEuclidean`](#extendedeuclidean) | extendedEuclidean(x, y) returns a record rec where rec.coef1*x+rec.coef2*y = rec.generator... |
-| [`factor`](#factor) | factor(x) returns the factorization of x into irreducibles. |
+| [`factor`](#factor) | Where: R : Join(NMRing,IntegralDomain) factor(x) returns the factorization of x into irred... |
 | [`factorPolynomial`](#factorpolynomial) | Operation defined in WSAPComplex |
 | [`factorSquareFreePolynomial`](#factorsquarefreepolynomial) | Operation defined in WSAPComplex |
 | [`factorsOfCyclicGroupSize`](#factorsofcyclicgroupsize) | Operation defined in WSAPComplex |
@@ -240,15 +240,15 @@ Julia WS arbitrary precision complex numbers using WS Transport Protocol.
 | [`fresnelS`](#fresnels) | fresnelS(x) is the Fresnel integral S, defined by S(x) = integrate(sin(%pi*t^2/2), t=0..x) |
 | [`gcd`](#gcd) | gcd(x, y) returns the greatest common divisor of x and y. |
 | [`gcdPolynomial`](#gcdpolynomial) | gcdPolynomial(p, q) returns the greatest common divisor (gcd) of univariate polynomials ov... |
-| [`generator`](#generator) | generator() returns the generator for this domain. |
+| [`generator`](#generator) | Where: g : Symbol generator() returns the generator for this domain. |
 | [`hash`](#hash) | Operation defined in WSAPComplex |
 | [`hashUpdate!`](#hashupdate) | Operation defined in WSAPComplex |
-| [`imag`](#imag) | imag(x) returns imaginary part of x. |
+| [`imag`](#imag) | Where: R : Join(GcdDomain,ComparableRepresentation,RetractableTo(Integer),LinearlyExplicit... |
 | [`imaginary`](#imaginary) | imaginary() = sqrt(-1) = %i. |
 | [`index`](#index) | Operation defined in WSAPComplex |
 | [`init`](#init) | Operation defined in WSAPComplex |
 | [`integral`](#integral) | integral(f, x = a..b) returns the formal definite integral of f dx for x between a and b. |
-| [`inv`](#inv) | inv x returns the multiplicative inverse of x. Error: if x is 0. |
+| [`inv`](#inv) | Where: R : OrderedAbelianSemiGroup inv x returns the multiplicative inverse of x. Error: i... |
 | [`jWSComplex`](#jwscomplex) | jWSComplex(re) constructs a WSComplex with real part re. |
 | [`jWSInterpret`](#jwsinterpret) | jWSInterpret(form) interprets form. |
 | [`jlAbout`](#jlabout) | jlAbout(obj) displays Julia information about obj if you have About.jl installed in Julia. |
@@ -272,35 +272,35 @@ Julia WS arbitrary precision complex numbers using WS Transport Protocol.
 | [`jlText`](#jltext) | jlText(obj, mimest) returns the text representation of obj as a list of String lines with ... |
 | [`jlType`](#jltype) | jlType(obj) returns the Julia type of obj. |
 | [`jlWSApply`](#jlwsapply) | jlWSApply(sym, x) creates an unevaluated Wolfram expression sym[x]. |
-| [`jlWSEval`](#jlwseval) | jlWSEval(func, x) evaluates the Wolfram function func on x. |
+| [`jlWSEval`](#jlwseval) | Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x. |
 | [`jlimref`](#jlimref) | jlimref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia im... |
 | [`jlref`](#jlref) | jlref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia muta... |
 | [`latex`](#latex) | latex(s) returns a LaTeX-printable output representation of s. |
 | [`lcm`](#lcm) | lcm(x, y) returns the least common multiple of x and y. |
 | [`lcmCoef`](#lcmcoef) | lcmCoef(c1, c2) computes (llcm_res, coeff1, coeff2) such that llcm_res is least left commo... |
 | [`leftPower`](#leftpower) | leftPower(a, n) returns the n-th left power of a, leftPower(a, n) := a * leftPower(a, n-1)... |
-| [`leftRecip`](#leftrecip) | leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an elem... |
+| [`leftRecip`](#leftrecip) | Where: R : CommutativeRing leftRecip(a) returns an element, which is a left inverse of a, ... |
 | [`li`](#li) | li(x) returns the logarithmic integral of x, the integral of dx / log(x). |
-| [`lift`](#lift) | lift(z) returns a minimal degree univariate polynomial up such that z=reduce up. |
+| [`lift`](#lift) | Where: R : Ring Rep : UnivariatePolynomialCategory(R) lift(z) returns a minimal degree uni... |
 | [`log`](#log) | log(x) returns the natural logarithm of x. When evaluated into some subset of the complex ... |
 | [`log10`](#log10) | log10(z) computes the logarithm of z in base 10. |
 | [`log2`](#log2) | log2(z) computes the logarithm of z in base 2. |
 | [`lookup`](#lookup) | Operation defined in WSAPComplex |
-| [`map`](#map) | map(f, ex) evaluates ex, applying f to values of type R in ex. |
-| [`minimalPolynomial`](#minimalpolynomial) | minimalPolynomial(a) returns the minimal polynomial of a. |
+| [`map`](#map) | Where: R : IntegralDomain map(f, ex) evaluates ex, applying f to values of type R in ex. |
+| [`minimalPolynomial`](#minimalpolynomial) | Where: R : NMRing x : Symbol minimalPolynomial(a) returns the minimal polynomial of a. |
 | [`missing?`](#missing) | missing?(obj) checks whether or not obj is missing. |
 | [`multiEuclidean`](#multieuclidean) | multiEuclidean([f1, ..., fn], z) returns a list of coefficients [a1, ..., an] such that z ... |
-| [`mutable?`](#mutable) | mutable?(obj) checks whether or not obj is mutable. |
+| [`mutable?`](#mutable) | Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable. |
 | [`nextItem`](#nextitem) | Operation defined in WSAPComplex |
-| [`norm`](#norm) | norm(x) returns x * conjugate(x) |
+| [`norm`](#norm) | Where: R : GcdDomain PolR : UnivariatePolynomialCategory(R) E : MonogenicAlgebra(R,PolR) P... |
 | [`nothing?`](#nothing) | nothing?(obj) checks whether or not obj is nothing. |
 | [`nthRoot`](#nthroot) | nthRoot(x, n) returns the nth root of x. |
-| [`numeric`](#numeric) | numeric(expr) returns numerical expr if possible. |
+| [`numeric`](#numeric) | Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible. |
 | [`numeric?`](#numeric) | numeric?(x) checks whether or not x is or would yield a number. |
 | [`one?`](#one) | one?(a) tests whether a is the unit 1. |
 | [`opposite?`](#opposite) | opposite?(x,y) holds if the sum of x and y is 0. |
 | [`order`](#order) | Operation defined in WSAPComplex |
-| [`patternMatch`](#patternmatch) | patternMatch(expr, pat, res) matches the pattern pat to the expression expr. res contains ... |
+| [`patternMatch`](#patternmatch) | Where: R : SetCategory S : Join(PatternMatchable(R),CommutativeRing) CS : ComplexCategory(... |
 | [`pi`](#pi) | pi() returns the constant pi. |
 | [`plenaryPower`](#plenarypower) | plenaryPower(a, n) is recursively defined to be plenaryPower(a, n-1)*plenaryPower(a, n-1) ... |
 | [`polarCoordinates`](#polarcoordinates) | polarCoordinates(x) returns (r, phi) such that x = r * exp(%i * phi). |
@@ -311,14 +311,14 @@ Julia WS arbitrary precision complex numbers using WS Transport Protocol.
 | [`principalIdeal`](#principalideal) | principalIdeal([f1, ..., fn]) returns a record whose generator component is a generator of... |
 | [`quo`](#quo) | x quo y is the same as divide(x, y).quotient. See divide from EuclideanDomain. |
 | [`random`](#random) | Operation defined in WSAPComplex |
-| [`rank`](#rank) | rank() returns the rank of the algebra. |
+| [`rank`](#rank) | Where: F : Field rank() returns the rank of the algebra. |
 | [`rational`](#rational) | rational(x) returns x as a rational number. Error: if x is not a rational number. |
 | [`rational?`](#rational) | rational?(x) tests if x is a rational number. |
 | [`rationalIfCan`](#rationalifcan) | rationalIfCan(x) returns x as a rational number, or "failed" if x is not a rational number... |
-| [`real`](#real) | real(x) returns real part of x. |
-| [`recip`](#recip) | recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if... |
-| [`reduce`](#reduce) | reduce(up) converts the univariate polynomial up to an algebra element, reducing by the de... |
-| [`reducedSystem`](#reducedsystem) | reducedSystem(A) returns a matrix B such that A x = 0 and B x = 0 have the same solutions ... |
+| [`real`](#real) | Where: R : Join(GcdDomain,ComparableRepresentation,RetractableTo(Integer),LinearlyExplicit... |
+| [`recip`](#recip) | Where: R : CommutativeRing recip(a) returns an element, which is both a left and a right i... |
+| [`reduce`](#reduce) | Where: R : Ring Rep : UnivariatePolynomialCategory(R) reduce(up) converts the univariate p... |
+| [`reducedSystem`](#reducedsystem) | Where: R : Join(IntegralDomain,ComparableRepresentation) F : FunctionSpace(R) reducedSyste... |
 | [`regularRepresentation`](#regularrepresentation) | regularRepresentation(a) returns the matrix m of the linear map defined by left multiplica... |
 | [`rem`](#rem) | x rem y is the same as divide(x, y).remainder. See divide from EuclideanDomain. |
 | [`representationType`](#representationtype) | Operation defined in WSAPComplex |
@@ -326,34 +326,34 @@ Julia WS arbitrary precision complex numbers using WS Transport Protocol.
 | [`retract`](#retract) | retract(a) transforms a into an element of S if possible. Error: if a cannot be made into ... |
 | [`retractIfCan`](#retractifcan) | retractIfCan(a) transforms a into an element of S if possible. Returns "failed" if a canno... |
 | [`rightPower`](#rightpower) | rightPower(a, n) returns the n-th right power of a, rightPower(a, n) := rightPower(a, n-1)... |
-| [`rightRecip`](#rightrecip) | rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an el... |
-| [`sample`](#sample) | sample yields a value of type % |
+| [`rightRecip`](#rightrecip) | Where: R : CommutativeRing rightRecip(a) returns an element, which is a right inverse of a... |
+| [`sample`](#sample) | Where: minix : Integer dim : NonNegativeInteger R : CommutativeRing sample yields a value ... |
 | [`sec`](#sec) | sec(x) returns the secant of x. |
 | [`sech`](#sech) | sech(x) returns the hyperbolic secant of x. |
-| [`sin`](#sin) | sin(x) returns the sine of x. |
+| [`sin`](#sin) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
 | [`sinc`](#sinc) | sinc(z) computes the unnormalized sinc of z, sin(z)/z and 0 if z = 0. |
-| [`sinh`](#sinh) | sinh(x) returns the hyperbolic sine of x. |
+| [`sinh`](#sinh) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
 | [`size`](#size) | Operation defined in WSAPComplex |
 | [`sizeLess?`](#sizeless) | sizeLess?(x, y) tests whether x is strictly smaller than y with respect to the euclideanSi... |
 | [`smaller?`](#smaller) | smaller?(x, y) is a strict ordering on depending on representatives of elements of the set... |
 | [`solveLinearPolynomialEquation`](#solvelinearpolynomialequation) | Operation defined in WSAPComplex |
 | [`sqrt`](#sqrt) | sqrt(x) returns the square root of x. The branch cut lies along the negative real axis, co... |
-| [`squareFree`](#squarefree) | squareFree(x) returns the square-free factorization of x such that the factors are pairwis... |
-| [`squareFreePart`](#squarefreepart) | squareFreePart(x) returns a product of prime factors of x each taken with multiplicity one... |
+| [`squareFree`](#squarefree) | Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squ... |
+| [`squareFreePart`](#squarefreepart) | Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squ... |
 | [`squareFreePolynomial`](#squarefreepolynomial) | Operation defined in WSAPComplex |
-| [`string`](#string) | string(jt) returns the string representation of jt. |
+| [`string`](#string) | Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) ... |
 | [`subtractIfCan`](#subtractifcan) | subtractIfCan(x, y) returns an element z such that z+y=x or "failed" if no such element ex... |
 | [`tableForDiscreteLogarithm`](#tablefordiscretelogarithm) | Operation defined in WSAPComplex |
-| [`tan`](#tan) | tan(x) returns the tangent of x. |
-| [`tanh`](#tanh) | tanh(x) returns the hyperbolic tangent of x. |
+| [`tan`](#tan) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
+| [`tanh`](#tanh) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
 | [`toString`](#tostring) | toString(expr, form) returns the string representation of expr with WS language format for... |
-| [`trace`](#trace) | trace(a) returns the trace of the regular representation of a with respect to any basis. |
+| [`trace`](#trace) | Where: E : WSRing trace(a) returns the trace of the regular representation of a with respe... |
 | [`traceMatrix`](#tracematrix) | traceMatrix() is the n-by-n matrix ( Tr(vi * vj) ), where v1, ..., vn are the elements of ... |
-| [`unit?`](#unit) | unit?(x) tests whether x is a unit, is invertible. |
+| [`unit?`](#unit) | Where: R : OrderedAbelianSemiGroup unit?(x) tests whether x is a unit, is invertible. |
 | [`unitCanonical`](#unitcanonical) | unitCanonical(x) returns unitNormal(x).canonical. |
 | [`unitNormal`](#unitnormal) | unitNormal(x) tries to choose a canonical element from the associate class of x. The attri... |
 | [`urand01`](#urand01) | urand01() returns a unit square random complex number. |
-| [`zero?`](#zero) | zero?(x) tests if x is equal to 0. |
+| [`zero?`](#zero) | Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCat... |
 | [`~=`](#op-neq) | Operation defined in WSAPComplex |
 
 ### Detailed Documentation
@@ -418,7 +418,7 @@ Operation defined in WSAPComplex.
 
 #### `0` <a id="0"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L1508)\]
 
-0 is a distinguished element, in AbelianMonoid it is the additive identity element, in MagmaWithZero it is multiplicative zero.
+Where: R : SetCategory 0 is a distinguished element, in AbelianMonoid it is the additive identity element, in MagmaWithZero it is multiplicative zero.
 
 - **Signature**: `() -> %`
 - **From**: `SetWithZero`
@@ -448,25 +448,25 @@ Ci(x) returns the cosine integral of x, the integral of cos(x) / x dx.
 
 ##### `D` : `% -> %`
 
-D(x) returns the derivative of x. This function is a simple differential operator where no variable needs to be specified.
+Where: A : Ring D(x) returns the derivative of x. This function is a simple differential operator where no variable needs to be specified.
 
 - **From**: `DifferentialRing`
 
 ##### `D` : `(%, (R -> R)) -> %`
 
-D(x, deriv) differentiates x extending the derivation deriv on R.
+Where: S : SetCategory D(x, deriv) differentiates x extending the derivation deriv on R.
 
 - **From**: `DifferentialExtension(R)`
 
 ##### `D` : `(%, (R -> R), NonNegativeInteger) -> %`
 
-D(x, deriv, n) differentiate x n times using a derivation which extends deriv on R.
+Where: R : Ring D(x, deriv, n) differentiate x n times using a derivation which extends deriv on R.
 
 - **From**: `DifferentialExtension(R)`
 
 ##### `D` : `(%, NonNegativeInteger) -> %`
 
-D(x, n) returns the n-th derivative of x.
+Where: R : Ring D(x, n) returns the n-th derivative of x.
 
 - **From**: `DifferentialRing`
 
@@ -549,7 +549,7 @@ Operation defined in WSAPComplex.
 
 ##### `abs` : `% -> R`
 
-abs(x) returns the absolute value of x = sqrt(norm(x)).
+Where: R : Join(ComparableRepresentation,IntegralDomain) F : FunctionSpace(R) abs(x) returns the absolute value of x = sqrt(norm(x)).
 
 - **From**: `ComplexCategory(R)`
 
@@ -617,7 +617,7 @@ antiCommutator(a, b) returns a*b+b*a.
 
 ##### `argument` : `% -> R`
 
-argument(x) returns the angle made by (1, 0) and x.
+Where: E : OrderedSet argument(x) returns the angle made by (1, 0) and x.
 
 - **From**: `ComplexCategory(R)`
 
@@ -709,7 +709,7 @@ characteristic() returns the characteristic of the ring.
 
 ##### `characteristicPolynomial` : `% -> UP`
 
-characteristicPolynomial(a) returns the characteristic polynomial of the regular representation of a with respect to any basis.
+Where: R : CommutativeRing characteristicPolynomial(a) returns the characteristic polynomial of the regular representation of a with respect to any basis.
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -743,31 +743,31 @@ coerce(int): coerces int. Convenience function.
 
 ##### `coerce` : `R -> %`
 
-coerce(r) maps the ring element r to a member of the algebra.
+Where: R : Ring VarSet : OrderedSet E : OrderedAbelianMonoidSup P : PolynomialCategory(R,E,VarSet) vl : List(VarSet) wl : List(NonNegativeInteger) wtlevel : NonNegativeInteger coerce(r) maps the ring element r to a member of the algebra.
 
 - **From**: `Algebra(R)`
 
 ##### `coerce` : `S -> %`
 
-coerce(a) transforms a into an element of %.
+Where: R : Ring coerce(a) transforms a into an element of %.
 
 - **From**: `CoercibleFrom(S)`
 
 ##### `coerce` : `% -> S`
 
-coerce(a) transforms a into an element of S.
+Where: Kernels : SetCategory R : PartialDifferentialRing(Kernels) var : Kernels coerce(a) transforms a into an element of S.
 
 - **From**: `CoercibleTo(S)`
 
 ##### `coerce` : `% -> JLObject`
 
-coerce(obj) coerces obj to JLObject. Convenience function.
+Where: R : JLObjectRing coerce(obj) coerces obj to JLObject. Convenience function.
 
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 ##### `coerce` : `% -> WSExpression`
 
-coerce(expr) returns the WSExpression representation of expr.
+Where: S : Type coerce(expr) returns the WSExpression representation of expr.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -793,7 +793,7 @@ Operation defined in WSAPComplex.
 
 #### `commutator` <a id="commutator"></a>
 
-commutator(a, b) returns a*b-b*a.
+Where: JB : JetBundleCategory D : JetBundleFunctionCategory(JB) commutator(a, b) returns a*b-b*a.
 
 - **Signature**: `(%, %) -> %`
 - **From**: `NonAssociativeRng`
@@ -827,7 +827,7 @@ conjugate(x + %i y) returns x - %i y.
 
 ##### `convert` : `UP -> %`
 
-convert(up) converts the univariate polynomial up to an algebra element, reducing by the definingPolynomial() if necessary.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory convert(up) converts the univariate polynomial up to an algebra element, reducing by the definingPolynomial() if necessary.
 
 - **From**: `MonogenicAlgebra(R,UP)`
 
@@ -839,7 +839,7 @@ convert([a1, .., an]) returns a1*v1 + ... + an*vn, where v1, ..., vn are the ele
 
 ##### `convert` : `% -> S`
 
-convert(a) transforms a into an element of S.
+Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S.
 
 - **From**: `ConvertibleTo(S)`
 
@@ -899,19 +899,19 @@ coordinates([v1, ..., vm]) returns the coordinates of the vi's with respect to t
 
 ##### `coordinates` : `(Vector(%), Vector(%)) -> Matrix(R)`
 
-coordinates([v1, ..., vm], basis) returns the coordinates of the vi's with respect to the basis basis. The coordinates of vi are contained in the ith row of the matrix returned by this function.
+Where: R : Join(SemiRng,AbelianMonoid) coordinates([v1, ..., vm], basis) returns the coordinates of the vi's with respect to the basis basis. The coordinates of vi are contained in the ith row of the matrix returned by this function.
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
 ##### `coordinates` : `% -> Vector(R)`
 
-coordinates(a) returns the coordinates of a with respect to the fixed R-module basis.
+Where: R : CommutativeRing coordinates(a) returns the coordinates of a with respect to the fixed R-module basis.
 
 - **From**: `FramedModule(R)`
 
 ##### `coordinates` : `(%, Vector(%)) -> Vector(R)`
 
-coordinates(a, basis) returns the coordinates of a with respect to the basis basis.
+Where: R : Join(SemiRng,AbelianMonoid) coordinates(a, basis) returns the coordinates of a with respect to the basis basis.
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -933,14 +933,14 @@ Operation defined in WSAPComplex.
 
 #### `cos` <a id="cos"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L1568)\]
 
-cos(x) returns the cosine of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory cos(x) returns the cosine of x.
 
 - **Signature**: `% -> %`
 - **From**: `TrigonometricFunctionCategory`
 
 #### `cosh` <a id="cosh"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L1589)\]
 
-cosh(x) returns the hyperbolic cosine of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory cosh(x) returns the hyperbolic cosine of x.
 
 - **Signature**: `% -> %`
 - **From**: `HyperbolicFunctionCategory`
@@ -983,7 +983,7 @@ csch(x) returns the hyperbolic cosecant of x.
 
 ##### `definingPolynomial` : `() -> UP`
 
-definingPolynomial() returns the minimal polynomial which generator() satisfies.
+Where: TheField : Join(OrderedRing,Field) ThePols : UnivariatePolynomialCategory(TheField) definingPolynomial() returns the minimal polynomial which generator() satisfies.
 
 - **From**: `MonogenicAlgebra(R,UP)`
 
@@ -1013,19 +1013,19 @@ differentiate(x) returns the derivative of x. This function is a simple differen
 
 ##### `differentiate` : `(%, (R -> R)) -> %`
 
-differentiate(x, deriv) differentiates x extending the derivation deriv on R.
+Where: S : SetCategory differentiate(x, deriv) differentiates x extending the derivation deriv on R.
 
 - **From**: `DifferentialExtension(R)`
 
 ##### `differentiate` : `(%, (R -> R), NonNegativeInteger) -> %`
 
-differentiate(x, deriv, n) differentiate x n times using a derivation which extends deriv on R.
+Where: R : Join(SemiRng,AbelianMonoid) differentiate(x, deriv, n) differentiate x n times using a derivation which extends deriv on R.
 
 - **From**: `DifferentialExtension(R)`
 
 ##### `differentiate` : `(%, NonNegativeInteger) -> %`
 
-differentiate(x, n) returns the n-th derivative of x.
+Where: R : Join(NMCommutativeRing,IntegralDomain) differentiate(x, n) returns the n-th derivative of x.
 
 - **From**: `DifferentialRing`
 
@@ -1082,13 +1082,13 @@ Operation defined in WSAPComplex.
 
 ##### `discriminant` : `() -> R`
 
-discriminant() = determinant(traceMatrix()).
+Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet discriminant() = determinant(traceMatrix()).
 
 - **From**: `FramedAlgebra(R,UP)`
 
 ##### `discriminant` : `Vector(%) -> R`
 
-discriminant([v1, .., vn]) returns determinant(traceMatrix([v1, .., vn])).
+Where: R : IntegralDomain polR : UnivariatePolynomialCategory(R) discriminant([v1, .., vn]) returns determinant(traceMatrix([v1, .., vn])).
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -1116,7 +1116,7 @@ Operation defined in WSAPComplex.
 
 ##### `elt` : `(%, D) -> I`
 
-elt(u, i) (also written: u.i) returns the element of u indexed by i. Error: if i is not an index of u.
+Where: VAR : OrderedSet F : Field elt(u, i) (also written: u.i) returns the element of u indexed by i. Error: if i is not an index of u.
 
 - **From**: `Eltable(D,I)`
 
@@ -1138,7 +1138,7 @@ erf(z) computes the error function of z.
 
 ##### `erf` : `% -> %`
 
-erf(x) returns the error function of x, 2 / sqrt(%pi) times the integral of exp(-x^2) dx.
+Where: Options : JLObjDict erf(x) returns the error function of x, 2 / sqrt(%pi) times the integral of exp(-x^2) dx.
 
 - **From**: `LiouvillianFunctionCategory`
 
@@ -1150,7 +1150,7 @@ erfc(z) returns the complementary error function of z.
 
 #### `erfi` <a id="erfi"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L1615)\]
 
-erfi(x) denotes -%i*erf(%i*x)
+Where: Options : JLObjDict erfi(x) denotes -%i*erf(%i*x)
 
 - **Signature**: `% -> %`
 - **From**: `LiouvillianFunctionCategory`
@@ -1171,25 +1171,25 @@ Operation defined in WSAPComplex.
 
 ##### `eval` : `(%, A, B) -> %`
 
-eval(f, x, v) replaces x by v in f.
+Where: R : NMRing x : Symbol eval(f, x, v) replaces x by v in f.
 
 - **From**: `InnerEvalable(A,B)`
 
 ##### `eval` : `(%, Equation(R)) -> %`
 
-eval(f, x = v) replaces x by v in f.
+Where: K : KernelCategory(%) eval(f, x = v) replaces x by v in f.
 
 - **From**: `Evalable(R)`
 
 ##### `eval` : `(%, List(A), List(B)) -> %`
 
-eval(f, [x1, ..., xn], [v1, ..., vn]) replaces xi by vi in f.
+Where: S : Type eval(f, [x1, ..., xn], [v1, ..., vn]) replaces xi by vi in f.
 
 - **From**: `InnerEvalable(A,B)`
 
 ##### `eval` : `(%, List(Equation(R))) -> %`
 
-eval(f, [x1 = v1, ..., xn = vn]) replaces xi by vi in f.
+Where: K : KernelCategory(%) eval(f, [x1 = v1, ..., xn = vn]) replaces xi by vi in f.
 
 - **From**: `Evalable(R)`
 
@@ -1289,7 +1289,7 @@ Operation defined in WSAPComplex.
 
 ##### `factor` : `% -> Factored(%)`
 
-factor(x) returns the factorization of x into irreducibles.
+Where: R : Join(NMRing,IntegralDomain) factor(x) returns the factorization of x into irreducibles.
 
 - **From**: `UniqueFactorizationDomain`
 
@@ -1365,7 +1365,7 @@ Operation defined in WSAPComplex.
 
 #### `generator` <a id="generator"></a>
 
-generator() returns the generator for this domain.
+Where: g : Symbol generator() returns the generator for this domain.
 
 - **Signature**: `() -> %`
 - **From**: `MonogenicAlgebra(R,UP)`
@@ -1386,7 +1386,7 @@ Operation defined in WSAPComplex.
 
 ##### `imag` : `% -> R`
 
-imag(x) returns imaginary part of x.
+Where: R : Join(GcdDomain,ComparableRepresentation,RetractableTo(Integer),LinearlyExplicitOver(Integer)) F : Join(AlgebraicallyClosedField,TranscendentalFunctionCategory,FunctionSpace(R)) imag(x) returns imaginary part of x.
 
 - **From**: `ComplexCategory(R)`
 
@@ -1431,7 +1431,7 @@ integral(f, x) returns the formal integral of f dx.
 
 ##### `inv` : `% -> %`
 
-inv x returns the multiplicative inverse of x. Error: if x is 0.
+Where: R : OrderedAbelianSemiGroup inv x returns the multiplicative inverse of x. Error: if x is 0.
 
 - **From**: `DivisionRing`
 
@@ -1705,7 +1705,7 @@ jlWSApply(sym, list) creates an unevaluated Wolfram expression sym[list...].
 
 ##### `jlWSEval` : `(String, %) -> WSExpression`
 
-jlWSEval(func, x) evaluates the Wolfram function func on x.
+Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -1810,7 +1810,7 @@ leftPower(a, n) returns the n-th left power of a, leftPower(a, n) := a * leftPow
 
 #### `leftRecip` <a id="leftrecip"></a>
 
-leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
@@ -1826,7 +1826,7 @@ li(x) returns the logarithmic integral of x, the integral of dx / log(x).
 
 ##### `lift` : `% -> UP`
 
-lift(z) returns a minimal degree univariate polynomial up such that z=reduce up.
+Where: R : Ring Rep : UnivariatePolynomialCategory(R) lift(z) returns a minimal degree univariate polynomial up such that z=reduce up.
 
 - **From**: `MonogenicAlgebra(R,UP)`
 
@@ -1863,7 +1863,7 @@ Operation defined in WSAPComplex.
 
 ##### `map` : `((R -> R), %) -> %`
 
-map(f, ex) evaluates ex, applying f to values of type R in ex.
+Where: R : IntegralDomain map(f, ex) evaluates ex, applying f to values of type R in ex.
 
 - **From**: `FullyEvalableOver(R)`
 
@@ -1875,7 +1875,7 @@ Operation defined in WSAPComplex.
 
 ##### `minimalPolynomial` : `% -> UP`
 
-minimalPolynomial(a) returns the minimal polynomial of a.
+Where: R : NMRing x : Symbol minimalPolynomial(a) returns the minimal polynomial of a.
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -1904,7 +1904,7 @@ Operation defined in WSAPComplex.
 
 #### `mutable?` <a id="mutable"></a>
 
-mutable?(obj) checks whether or not obj is mutable.
+Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`JLObjectType`](JLObjectType.md)
@@ -1919,7 +1919,7 @@ Operation defined in WSAPComplex.
 
 ##### `norm` : `% -> R`
 
-norm(x) returns x * conjugate(x)
+Where: R : GcdDomain PolR : UnivariatePolynomialCategory(R) E : MonogenicAlgebra(R,PolR) PolE : UnivariatePolynomialCategory(E) norm(x) returns x * conjugate(x)
 
 - **From**: `ComplexCategory(R)`
 
@@ -1950,7 +1950,7 @@ Operation defined in WSAPComplex.
 
 ##### `numeric` : `% -> WSExpression`
 
-numeric(expr) returns numerical expr if possible.
+Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -1995,7 +1995,7 @@ Operation defined in WSAPComplex.
 
 ##### `patternMatch` : `(%, Pattern(S), PatternMatchResult(S,%)) -> PatternMatchResult(S,%)`
 
-patternMatch(expr, pat, res) matches the pattern pat to the expression expr. res contains the variables of pat which are already matched and their matches (necessary for recursion). Initially, res is just the result of new which is an empty list of matches.
+Where: R : SetCategory S : Join(PatternMatchable(R),CommutativeRing) CS : ComplexCategory(S) patternMatch(expr, pat, res) matches the pattern pat to the expression expr. res contains the variables of pat which are already matched and their matches (necessary for recursion). Initially, res is just the result of new which is an empty list of matches.
 
 - **From**: `PatternMatchable(S)`
 
@@ -2099,7 +2099,7 @@ Operation defined in WSAPComplex.
 
 #### `rank` <a id="rank"></a>
 
-rank() returns the rank of the algebra.
+Where: F : Field rank() returns the rank of the algebra.
 
 - **Signature**: `() -> PositiveInteger`
 - **From**: `FiniteRankAlgebra(R,UP)`
@@ -2144,7 +2144,7 @@ Operation defined in WSAPComplex.
 
 ##### `real` : `% -> R`
 
-real(x) returns real part of x.
+Where: R : Join(GcdDomain,ComparableRepresentation,RetractableTo(Integer),LinearlyExplicitOver(Integer)) F : Join(AlgebraicallyClosedField,TranscendentalFunctionCategory,FunctionSpace(R)) real(x) returns real part of x.
 
 - **From**: `ComplexCategory(R)`
 
@@ -2154,7 +2154,7 @@ Operation defined in WSAPComplex.
 
 #### `recip` <a id="recip"></a>
 
-recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
@@ -2163,13 +2163,13 @@ recip(a) returns an element, which is both a left and a right inverse of a, or "
 
 ##### `reduce` : `UP -> %`
 
-reduce(up) converts the univariate polynomial up to an algebra element, reducing by the definingPolynomial() if necessary.
+Where: R : Ring Rep : UnivariatePolynomialCategory(R) reduce(up) converts the univariate polynomial up to an algebra element, reducing by the definingPolynomial() if necessary.
 
 - **From**: `MonogenicAlgebra(R,UP)`
 
 ##### `reduce` : `Fraction(UP) -> Union(%,"failed")`
 
-reduce(frac) converts the fraction frac to an algebra element.
+Where: C : GcdDomain E : OrderedAbelianMonoidSup R : Join(FiniteAbelianMonoidRing(C,E),VariablesCommuteWithCoefficients) reduce(frac) converts the fraction frac to an algebra element.
 
 - **From**: `MonogenicAlgebra(R,UP)`
 
@@ -2185,13 +2185,13 @@ Operation defined in WSAPComplex.
 
 ##### `reducedSystem` : `Matrix(%) -> Matrix(R)`
 
-reducedSystem(A) returns a matrix B such that A x = 0 and B x = 0 have the same solutions in R.
+Where: R : Join(IntegralDomain,ComparableRepresentation) F : FunctionSpace(R) reducedSystem(A) returns a matrix B such that A x = 0 and B x = 0 have the same solutions in R.
 
 - **From**: `LinearlyExplicitOver(R)`
 
 ##### `reducedSystem` : `(Matrix(%), Vector(%)) -> Record(mat: Matrix(R),vec: Vector(R))`
 
-reducedSystem(A, v) returns a matrix B and a vector w such that A x = v and B x = w have the same solutions in R.
+Where: R : Join(IntegralDomain,ComparableRepresentation) F : FunctionSpace(R) reducedSystem(A, v) returns a matrix B and a vector w such that A x = v and B x = w have the same solutions in R.
 
 - **From**: `LinearlyExplicitOver(R)`
 
@@ -2221,7 +2221,7 @@ regularRepresentation(a) returns the matrix m of the linear map defined by left 
 
 ##### `regularRepresentation` : `(%, Vector(%)) -> Matrix(R)`
 
-regularRepresentation(a, basis) returns the matrix m of the linear map defined by left multiplication by a with respect to the basis basis. That is for all x we have coordinates(a*x, basis) = m*coordinates(x, basis).
+Where: R : CommutativeRing UP : UnivariatePolynomialCategory(R) regularRepresentation(a, basis) returns the matrix m of the linear map defined by left multiplication by a with respect to the basis basis. That is for all x we have coordinates(a*x, basis) = m*coordinates(x, basis).
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -2261,7 +2261,7 @@ represents([a1, .., an]) returns a1*v1 + ... + an*vn, where v1, ..., vn are the 
 
 ##### `represents` : `(Vector(R), Vector(%)) -> %`
 
-represents([a1, .., an], [v1, .., vn]) returns a1*v1 + ... + an*vn.
+Where: R : Join(SemiRng,AbelianMonoid) represents([a1, .., an], [v1, .., vn]) returns a1*v1 + ... + an*vn.
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -2329,14 +2329,14 @@ rightPower(a, n) returns the n-th right power of a, rightPower(a, n) := rightPow
 
 #### `rightRecip` <a id="rightrecip"></a>
 
-rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
 
 #### `sample` <a id="sample"></a>
 
-sample yields a value of type %
+Where: minix : Integer dim : NonNegativeInteger R : CommutativeRing sample yields a value of type %
 
 - **Signature**: `() -> %`
 - **From**: `MagmaWithUnit`
@@ -2357,7 +2357,7 @@ sech(x) returns the hyperbolic secant of x.
 
 #### `sin` <a id="sin"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L1567)\]
 
-sin(x) returns the sine of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory sin(x) returns the sine of x.
 
 - **Signature**: `% -> %`
 - **From**: `TrigonometricFunctionCategory`
@@ -2370,7 +2370,7 @@ sinc(z) computes the unnormalized sinc of z, sin(z)/z and 0 if z = 0.
 
 #### `sinh` <a id="sinh"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L1588)\]
 
-sinh(x) returns the hyperbolic sine of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory sinh(x) returns the hyperbolic sine of x.
 
 - **Signature**: `% -> %`
 - **From**: `HyperbolicFunctionCategory`
@@ -2427,7 +2427,7 @@ Operation defined in WSAPComplex.
 
 ##### `squareFree` : `% -> Factored(%)`
 
-squareFree(x) returns the square-free factorization of x such that the factors are pairwise relatively prime and each has multiple prime factors.
+Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squareFree(x) returns the square-free factorization of x such that the factors are pairwise relatively prime and each has multiple prime factors.
 
 - **From**: `UniqueFactorizationDomain`
 
@@ -2439,7 +2439,7 @@ Operation defined in WSAPComplex.
 
 ##### `squareFreePart` : `% -> %`
 
-squareFreePart(x) returns a product of prime factors of x each taken with multiplicity one.
+Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squareFreePart(x) returns a product of prime factors of x each taken with multiplicity one.
 
 - **From**: `UniqueFactorizationDomain`
 
@@ -2455,7 +2455,7 @@ Operation defined in WSAPComplex.
 
 #### `string` <a id="string"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L1631)\]
 
-string(jt) returns the string representation of jt.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) returns the string representation of jt.
 
 - **Signature**: `% -> String`
 - **From**: [`JLType`](JLType.md)
@@ -2475,14 +2475,14 @@ Operation defined in WSAPComplex.
 
 #### `tan` <a id="tan"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L1569)\]
 
-tan(x) returns the tangent of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory tan(x) returns the tangent of x.
 
 - **Signature**: `% -> %`
 - **From**: `TrigonometricFunctionCategory`
 
 #### `tanh` <a id="tanh"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L1590)\]
 
-tanh(x) returns the hyperbolic tangent of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory tanh(x) returns the hyperbolic tangent of x.
 
 - **Signature**: `% -> %`
 - **From**: `HyperbolicFunctionCategory`
@@ -2503,7 +2503,7 @@ toString(obj) returns the string representation of obj.
 
 ##### `trace` : `% -> R`
 
-trace(a) returns the trace of the regular representation of a with respect to any basis.
+Where: E : WSRing trace(a) returns the trace of the regular representation of a with respect to any basis.
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -2521,7 +2521,7 @@ traceMatrix() is the n-by-n matrix ( Tr(vi * vj) ), where v1, ..., vn are the el
 
 ##### `traceMatrix` : `Vector(%) -> Matrix(R)`
 
-traceMatrix([v1, .., vn]) is the n-by-n matrix ( Tr(vi * vj) )
+Where: R : CommutativeRing UP : UnivariatePolynomialCategory(R) traceMatrix([v1, .., vn]) is the n-by-n matrix ( Tr(vi * vj) )
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -2537,7 +2537,7 @@ Operation defined in WSAPComplex.
 
 ##### `unit?` : `% -> Boolean`
 
-unit?(x) tests whether x is a unit, is invertible.
+Where: R : OrderedAbelianSemiGroup unit?(x) tests whether x is a unit, is invertible.
 
 - **From**: `EntireRing`
 
@@ -2577,7 +2577,7 @@ urand01() returns a unit square random complex number.
 
 #### `zero?` <a id="zero"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L1581)\]
 
-zero?(x) tests if x is equal to 0.
+Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCategory(F,Expon,VarSet) zero?(x) tests if x is equal to 0.
 
 - **Signature**: `% -> Boolean`
 - **From**: `SetWithZero`

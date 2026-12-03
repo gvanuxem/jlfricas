@@ -119,7 +119,7 @@ Julia WS vectors using the MathLink Julia package.
 
 | Operation | Summary |
 | :--- | :--- |
-| [`#`](#op-hash) | #(u) returns the number of elements in u. |
+| [`#`](#op-hash) | Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory #(u) return... |
 | [`*`](#op-mul) | Operation defined in WSVector |
 | [`+`](#op-add) | Operation defined in WSVector |
 | [`<`](#op-lt) | Operation defined in WSVector |
@@ -128,11 +128,11 @@ Julia WS vectors using the MathLink Julia package.
 | [`>=`](#op-ge) | Operation defined in WSVector |
 | [`accumulate`](#accumulate) | accumulate(agg) returns the partial sums of elements in agg. |
 | [`any?`](#any) | any?(p, u) tests if p(x) is true for any element x of u. Note: for collections, any?(p, u)... |
-| [`append`](#append) | append(l, elt) appends elt to the list l. |
-| [`coerce`](#coerce) | coerce(list) tries to coerce list to a WSAggregate. |
+| [`append`](#append) | Where: S : Type append(l, elt) appends elt to the list l. |
+| [`coerce`](#coerce) | Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCat... |
 | [`concat`](#concat) | concat(u, v) returns an aggregate consisting of the elements of u followed by the elements... |
-| [`construct`](#construct) | construct([x, y, ..., z]) returns the collection of elements x, y, ..., z ordered as given... |
-| [`convert`](#convert) | convert(a) transforms a into an element of S. |
+| [`construct`](#construct) | Where: V : Join(SetCategory,Aggregate) C : Join(SetCategory,Aggregate) construct([x, y, ..... |
+| [`convert`](#convert) | Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S. |
 | [`copy`](#copy) | copy(u) returns a top-level (non-recursive) copy of u. Note: for collections, copy(u) = [x... |
 | [`copyInto!`](#copyinto) | copyInto!(u, v, i) returns aggregate u containing a copy of v inserted at element i. |
 | [`count`](#count) | count(x, u) returns the number of occurrences of x in u. For collections, count(x, u) = re... |
@@ -141,13 +141,13 @@ Julia WS vectors using the MathLink Julia package.
 | [`differences`](#differences) | differences(agg) returns the differences between adjacent elements in agg. |
 | [`dimensions`](#dimensions) | dimensions(agg) returns dimensions of agg. |
 | [`dot`](#dot) | dot(v1, v2) is the dot product of v1 and v2. |
-| [`elt`](#elt) | elt(agg,i) returns the i-th element. |
+| [`elt`](#elt) | Where: C : OrderedSet D : Ring elt(agg,i) returns the i-th element. |
 | [`empty`](#empty) | empty()\$D creates an aggregate of type D with 0 elements. Note: The \$D can be dropped if... |
 | [`empty?`](#empty) | empty?(u) tests if u has 0 elements. |
 | [`entries`](#entries) | entries(u) returns a list of all the entries of aggregate u in no assumed order. |
 | [`entry?`](#entry) | entry?(x, u) tests if x equals u . i for some index i. |
 | [`eq?`](#eq) | eq?(u, v) tests if u and v are same objects. |
-| [`eval`](#eval) | eval(f, x, v) replaces x by v in f. |
+| [`eval`](#eval) | Where: R : NMRing x : Symbol eval(f, x, v) replaces x by v in f. |
 | [`every?`](#every) | every?(p, u) tests if p(x) is true for all elements x of u. Note: for collections, every?(... |
 | [`extract`](#extract) | extract(agg, parts) extracts parts of agg. |
 | [`fill!`](#fill) | fill!(u, x) replaces each entry in aggregate u by x. The modified u is returned as value. |
@@ -182,71 +182,71 @@ Julia WS vectors using the MathLink Julia package.
 | [`jlText`](#jltext) | jlText(obj, mimest) returns the text representation of obj as a list of String lines with ... |
 | [`jlType`](#jltype) | jlType(obj) returns the Julia type of obj. |
 | [`jlWSApply`](#jlwsapply) | jlWSApply(sym, x) creates an unevaluated Wolfram expression sym[x]. |
-| [`jlWSEval`](#jlwseval) | jlWSEval(func, x) evaluates the Wolfram function func on x. |
+| [`jlWSEval`](#jlwseval) | Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x. |
 | [`jlimref`](#jlimref) | jlimref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia im... |
 | [`jlref`](#jlref) | jlref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia muta... |
-| [`join`](#join) | join(agg1, agg2) joins the two aggregates agg1 and agg2. |
-| [`last`](#last) | last(agg) returns the last element of agg. |
+| [`join`](#join) | Where: C : OrderedSet D : Ring join(agg1, agg2) joins the two aggregates agg1 and agg2. |
+| [`last`](#last) | Where: S : Type last(agg) returns the last element of agg. |
 | [`latex`](#latex) | latex(s) returns a LaTeX-printable output representation of s. |
 | [`leftTrim`](#lefttrim) | leftTrim(u, x) returns a copy of u with all leading x deleted. For example, leftTrim(" abc... |
-| [`length`](#length) | length(v) computes the sqrt(dot(v, v)), the euclidean length |
+| [`length`](#length) | Where: R : Ring UP : UnivariatePolynomialCategory(R) F : Join(FloatingPointSystem,Retracta... |
 | [`less?`](#less) | less?(u, n) tests if u has less than n elements. |
-| [`map`](#map) | map(f, u) returns a copy of u with each element x replaced by f(x). For collections, map(f... |
-| [`map!`](#map) | map!(f, u) destructively replaces each element x of u by f(x). |
+| [`map`](#map) | Where: S : Type map(f, u) returns a copy of u with each element x replaced by f(x). For co... |
+| [`map!`](#map) | Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) map!(f... |
 | [`max`](#max) | max(x,y) returns the maximum of x and y relative to "<". |
 | [`maxIndex`](#maxindex) | maxIndex(u) returns the maximum index i of aggregate u. Note: in general, maxIndex(u) = re... |
 | [`member?`](#member) | member?(x, u) tests if x is a member of u. For collections, member?(x, u) = reduce(or, [x=... |
-| [`members`](#members) | members(u) returns a list of the consecutive elements of u. For multisets members gives re... |
-| [`merge`](#merge) | merge(u, v) merges u and v in ascending order. Note: merge(u, v) = merge(<=, u, v). |
+| [`members`](#members) | Where: P : Join(PartialOrder,SetCategory) R : Field members(u) returns a list of the conse... |
+| [`merge`](#merge) | Where: VS : AbelianGroup merge(u, v) merges u and v in ascending order. Note: merge(u, v) ... |
 | [`merge_unique`](#merge_unique) | merge_unique(p, a, b) returns an aggregate c which merges a and b uniquely. p is a binary ... |
 | [`min`](#min) | min(x,y) returns the minimum of x and y relative to "<". |
 | [`minIndex`](#minindex) | minIndex(u) returns the minimum index i of aggregate u. Note: in general, minIndex(a) = re... |
 | [`missing?`](#missing) | missing?(obj) checks whether or not obj is missing. |
 | [`more?`](#more) | more?(u, n) tests if u has more than n elements. |
-| [`mutable?`](#mutable) | mutable?(obj) checks whether or not obj is mutable. |
-| [`negative?`](#negative) | negative?(x) tests whether x is strictly less than 0. |
-| [`new`](#new) | new(n, x) returns a new aggregate of size n all of whose entries are x. |
-| [`norm`](#norm) | norm(v) computes the norm of the vector v. |
+| [`mutable?`](#mutable) | Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable. |
+| [`negative?`](#negative) | Where: R : OrderedAbelianSemiGroup negative?(x) tests whether x is strictly less than 0. |
+| [`new`](#new) | Where: C : OrderedSet D : Ring new(n, x) returns a new aggregate of size n all of whose en... |
+| [`norm`](#norm) | Where: E : WSRing norm(v) computes the norm of the vector v. |
 | [`nothing?`](#nothing) | nothing?(obj) checks whether or not obj is nothing. |
-| [`numeric`](#numeric) | numeric(expr) returns numerical expr if possible. |
+| [`numeric`](#numeric) | Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible. |
 | [`numeric?`](#numeric) | numeric?(x) checks whether or not x is or would yield a number. |
 | [`outerProduct`](#outerproduct) | outerProduct(u, v) constructs the matrix whose (i, j)'th element is u(i)*v(j). |
 | [`part`](#part) | part(agg,i) returns the i-th element. |
-| [`parts`](#parts) | parts(u) returns a list of the consecutive elements of u. For finite collections, construc... |
+| [`parts`](#parts) | Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) parts(... |
 | [`position`](#position) | position(x, a) returns the index i of the first occurrence of x in a, and minIndex(a) - 1 ... |
-| [`positive?`](#positive) | positive?(x) tests whether x is strictly greater than 0. |
+| [`positive?`](#positive) | Where: R : OrderedAbelianSemiGroup positive?(x) tests whether x is strictly greater than 0... |
 | [`prepend`](#prepend) | prepend(l, elt) prepends elt to the list l. |
 | [`qelt`](#qelt) | qelt(agg,i) returns the i-th element. No checks are done at the FriCAS level. |
 | [`qsetelt`](#qsetelt) | qsetelt(l,i,elem) returns a copy of l with i-th element replaced by the element elem. No c... |
 | [`qsetelt!`](#qsetelt) | qsetelt!(l,i,elem) returns l with i-th element replaced by elem. No checks are done at the... |
-| [`reduce`](#reduce) | reduce(f, u) reduces the binary operation f across u. For example, if u is [x, y, ..., z] ... |
+| [`reduce`](#reduce) | Where: m : NonNegativeInteger n : NonNegativeInteger R1 : Join(SemiRng,AbelianMonoid) Row1... |
 | [`remove`](#remove) | remove(x, u) returns a copy of u with all elements equal to x removed. Note: remove(x, u) ... |
 | [`removeDuplicates`](#removeduplicates) | removeDuplicates(u) returns a copy of u with all duplicates removed. |
 | [`replacePart`](#replacepart) | replacePart(expr, part) replaces expr using rule(s) expressing position(s). |
-| [`rest`](#rest) | rest(agg) returns agg without the first element. |
-| [`reverse`](#reverse) | reverse(a) returns a copy of a with elements in reverse order. |
-| [`reverse!`](#reverse) | reverse!(u) returns u with its elements in reverse order. |
+| [`rest`](#rest) | Where: S : Type rest(agg) returns agg without the first element. |
+| [`reverse`](#reverse) | Where: n : PositiveInteger K : Field bLin : SquareMatrix(n,K) reverse(a) returns a copy of... |
+| [`reverse!`](#reverse) | Where: S : Type reverse!(u) returns u with its elements in reverse order. |
 | [`riffle`](#riffle) | riffle(agg, elts) riffles (interleaves) element(s) elts inserts them. |
 | [`rightTrim`](#righttrim) | rightTrim(u, x) returns a copy of u with all trailing occurrences of x deleted. For exampl... |
 | [`sample`](#sample) | sample yields a value of type % |
 | [`select`](#select) | select(p, u) returns a copy of u containing only those elements such p(x) is true. Note: s... |
-| [`setIntersection`](#setintersection) | setIntersection(agg1, agg2) is the intersection set operator. |
+| [`setIntersection`](#setintersection) | Where: S : Type setIntersection(agg1, agg2) is the intersection set operator. |
 | [`setelt`](#setelt) | setelt(l,i,elem) returns a copy of l with i-th element replaced by the element elem. |
 | [`setelt!`](#setelt) | setelt!(l,i,elem) returns l with i-th element replaced by elem. |
-| [`sign`](#sign) | sign(x) is 1 if x is positive, -1 if x is negative, 0 if x equals 0. |
+| [`sign`](#sign) | Where: R : WSNumber sign(x) is 1 if x is positive, -1 if x is negative, 0 if x equals 0. |
 | [`size?`](#size) | size?(u, n) tests if u has exactly n elements. |
 | [`smaller?`](#smaller) | smaller?(x, y) is a strict ordering on depending on representatives of elements of the set... |
-| [`sort`](#sort) | sort(u) returns a copy of u with elements in ascending order. Note: sort(u) = sort(<, u). |
+| [`sort`](#sort) | Where: VS : AbelianGroup sort(u) returns a copy of u with elements in ascending order. Not... |
 | [`sort!`](#sort) | sort!(u) returns u with its elements in ascending order. |
 | [`sorted?`](#sorted) | sorted?(u) tests if the elements of u are in ascending order. |
-| [`string`](#string) | string(jt) returns the string representation of jt. |
+| [`string`](#string) | Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) ... |
 | [`swap!`](#swap) | swap!(u, i, j) interchanges elements i and j of aggregate u. No meaningful value is return... |
 | [`take`](#take) | take(l,i) returns the first i elements. |
 | [`toString`](#tostring) | toString(obj) returns the string representation of obj. |
 | [`total`](#total) | total(agg) returns the sum of the elements in agg. |
-| [`transpose`](#transpose) | transpose(v) transposes v. For esoteric purpose, and if you know what you are doing. There... |
+| [`transpose`](#transpose) | Where: E : WSRing transpose(v) transposes v. For esoteric purpose, and if you know what yo... |
 | [`trim`](#trim) | trim(u, x) returns a copy of u with all occurrences of x deleted from right and left ends.... |
-| [`union`](#union) | union(agg1, agg2) is the union set operator. Elements are sorted on output. |
+| [`union`](#union) | Where: S : SetCategory union(agg1, agg2) is the union set operator. Elements are sorted on... |
 | [`vector`](#vector) | vector(list) returns list as a vector. Inplace coercion. |
 | [`zero`](#zero) | zero(n) creates a zero vector of length n. |
 | [`zero?`](#zero) | zero?(x) returns true if x is a zero vector, false otherwise. |
@@ -258,13 +258,13 @@ Julia WS vectors using the MathLink Julia package.
 
 ##### `#` : `% -> NonNegativeInteger`
 
-#(u) returns the number of elements in u.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory #(u) returns the number of elements in u.
 
 - **From**: `Aggregate`
 
 ##### `#` : `% -> WSInteger`
 
-#(agg) returns the length of agg. 0 if it is a scalar.
+Where: R : Ring E : Join(Monoid,OrderedMagma) #(agg) returns the length of agg. 0 if it is a scalar.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -346,7 +346,7 @@ Operation defined in WSVector.
 
 #### `append` <a id="append"></a>
 
-append(l, elt) appends elt to the list l.
+Where: S : Type append(l, elt) appends elt to the list l.
 
 - **Signature**: `(%, E) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -355,25 +355,25 @@ append(l, elt) appends elt to the list l.
 
 ##### `coerce` : `List(E) -> %`
 
-coerce(list) tries to coerce list to a WSAggregate.
+Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCategory(F,Expon,VarSet) coerce(list) tries to coerce list to a WSAggregate.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `coerce` : `% -> S`
 
-coerce(a) transforms a into an element of S.
+Where: Kernels : SetCategory R : PartialDifferentialRing(Kernels) var : Kernels coerce(a) transforms a into an element of S.
 
 - **From**: `CoercibleTo(S)`
 
 ##### `coerce` : `% -> JLObject`
 
-coerce(obj) coerces obj to JLObject. Convenience function.
+Where: R : JLObjectRing coerce(obj) coerces obj to JLObject. Convenience function.
 
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 ##### `coerce` : `% -> WSExpression`
 
-coerce(expr) returns the WSExpression representation of expr.
+Where: S : Type coerce(expr) returns the WSExpression representation of expr.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -401,19 +401,19 @@ concat(u, v) returns an aggregate consisting of the elements of u followed by th
 
 ##### `concat` : `(%, S) -> %`
 
-concat(u, x) returns aggregate u with additional element x at the end. Note: for lists, concat(u, x) = concat(u, [x]).
+Where: S : Type concat(u, x) returns aggregate u with additional element x at the end. Note: for lists, concat(u, x) = concat(u, [x]).
 
 - **From**: `LinearAggregate(S)`
 
 ##### `concat` : `(S, %) -> %`
 
-concat(x, u) returns aggregate u with additional element x at the front. Note: for lists: concat(x, u) = concat([x], u).
+Where: S : Type concat(x, u) returns aggregate u with additional element x at the front. Note: for lists: concat(x, u) = concat([x], u).
 
 - **From**: `LinearAggregate(S)`
 
 ##### `concat` : `List(%) -> %`
 
-concat(u), where u is a list of aggregates [a, b, ..., c], returns a single aggregate consisting of the elements of a followed by those of b followed ... by the elements of c. Note: concat([a, b, ..., c]) = concat(a, concat([b, ..., c])).
+Where: S : Type concat(u), where u is a list of aggregates [a, b, ..., c], returns a single aggregate consisting of the elements of a followed by those of b followed ... by the elements of c. Note: concat([a, b, ..., c]) = concat(a, concat([b, ..., c])).
 
 - **From**: `LinearAggregate(S)`
 
@@ -429,7 +429,7 @@ Operation defined in WSVector.
 
 ##### `construct` : `List(S) -> %`
 
-construct([x, y, ..., z]) returns the collection of elements x, y, ..., z ordered as given. Equivalently written as [x, y, ..., z]\$D, where D is the domain. D may be omitted for those of type List.
+Where: V : Join(SetCategory,Aggregate) C : Join(SetCategory,Aggregate) construct([x, y, ..., z]) returns the collection of elements x, y, ..., z ordered as given. Equivalently written as [x, y, ..., z]\$D, where D is the domain. D may be omitted for those of type List.
 
 - **From**: `Collection(S)`
 
@@ -441,7 +441,7 @@ Operation defined in WSVector.
 
 ##### `convert` : `% -> S`
 
-convert(a) transforms a into an element of S.
+Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S.
 
 - **From**: `ConvertibleTo(S)`
 
@@ -482,7 +482,7 @@ count(x, u) returns the number of occurrences of x in u. For collections, count(
 
 ##### `count` : `((S -> Boolean), %) -> NonNegativeInteger`
 
-count(p, u) returns the number of elements x in u such that p(x) is true. For collections, count(p, u) = reduce(+, [1 for x in u | p(x)], 0).
+Where: S : Type count(p, u) returns the number of elements x in u such that p(x) is true. For collections, count(p, u) = reduce(+, [1 for x in u | p(x)], 0).
 
 - **From**: `HomogeneousAggregate(S)`
 
@@ -511,13 +511,13 @@ delete(u, i) returns a copy of u with the ith element deleted. Note: delete(u, i
 
 ##### `delete` : `(%, UniversalSegment(Integer)) -> %`
 
-delete(u, i..j) returns a copy of u with the ith through jth element deleted. Note: delete(u, i..j) = concat(u(minIndex(u)..i-1), u(j+1..)).
+Where: S : Type delete(u, i..j) returns a copy of u with the ith through jth element deleted. Note: delete(u, i..j) = concat(u(minIndex(u)..i-1), u(j+1..)).
 
 - **From**: `LinearAggregate(S)`
 
 ##### `delete` : `(%, WSList(WSInteger)) -> %`
 
-delete(l, inds) deletes element(s) of the list l at index(es) inds.
+Where: S : Type delete(l, inds) deletes element(s) of the list l at index(es) inds.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -550,7 +550,7 @@ dot(v1, v2) is the dot product of v1 and v2.
 
 ##### `dot` : `(%, %) -> R`
 
-dot(x, y) computes the inner product of the two vectors x and y. Error: if x and y are not of the same length.
+Where: dim : NonNegativeInteger R : Type dot(x, y) computes the inner product of the two vectors x and y. Error: if x and y are not of the same length.
 
 - **From**: `VectorCategory(R)`
 
@@ -558,19 +558,19 @@ dot(x, y) computes the inner product of the two vectors x and y. Error: if x and
 
 ##### `elt` : `(%, Integer) -> E`
 
-elt(agg,i) returns the i-th element.
+Where: C : OrderedSet D : Ring elt(agg,i) returns the i-th element.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `elt` : `(%, D) -> I`
 
-elt(u, i) (also written: u.i) returns the element of u indexed by i. Error: if i is not an index of u.
+Where: VAR : OrderedSet F : Field elt(u, i) (also written: u.i) returns the element of u indexed by i. Error: if i is not an index of u.
 
 - **From**: `Eltable(D,I)`
 
 ##### `elt` : `(%, Dom, Im) -> Im`
 
-elt(u, x, y) applies u to x if x is in the domain of u, and returns y otherwise.
+Where: D : Type I : Type elt(u, x, y) applies u to x if x is in the domain of u, and returns y otherwise.
 
 - **From**: `EltableAggregate(Dom,Im)`
 
@@ -631,25 +631,25 @@ eq?(u, v) tests if u and v are same objects.
 
 ##### `eval` : `(%, A, B) -> %`
 
-eval(f, x, v) replaces x by v in f.
+Where: R : NMRing x : Symbol eval(f, x, v) replaces x by v in f.
 
 - **From**: `InnerEvalable(A,B)`
 
 ##### `eval` : `(%, Equation(R)) -> %`
 
-eval(f, x = v) replaces x by v in f.
+Where: K : KernelCategory(%) eval(f, x = v) replaces x by v in f.
 
 - **From**: `Evalable(R)`
 
 ##### `eval` : `(%, List(A), List(B)) -> %`
 
-eval(f, [x1, ..., xn], [v1, ..., vn]) replaces xi by vi in f.
+Where: S : Type eval(f, [x1, ..., xn], [v1, ..., vn]) replaces xi by vi in f.
 
 - **From**: `InnerEvalable(A,B)`
 
 ##### `eval` : `(%, List(Equation(R))) -> %`
 
-eval(f, [x1 = v1, ..., xn = vn]) replaces xi by vi in f.
+Where: K : KernelCategory(%) eval(f, [x1 = v1, ..., xn = vn]) replaces xi by vi in f.
 
 - **From**: `Evalable(R)`
 
@@ -722,13 +722,13 @@ first(u, n) returns a copy of the first n elements of u. Error: if u has less th
 
 ##### `first` : `% -> E`
 
-first(agg) returns the first element of agg.
+Where: A : SetCategory B : SetCategory first(agg) returns the first element of agg.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `first` : `% -> Entry`
 
-first(u) returns the first element x of u. Note: for collections, first([x, y, ..., z]) = x. Error: if u is empty.
+Where: E : WSObject first(u) returns the first element x of u. Note: for collections, first([x, y, ..., z]) = x. Error: if u is empty.
 
 - **From**: `IndexedAggregate(Index,Entry)`
 
@@ -790,13 +790,13 @@ insert(v, u, i) returns a copy of u having v inserted beginning at the ith eleme
 
 ##### `insert` : `(%, E, WSInteger) -> %`
 
-insert(l, elt, ind) inserts elt to the list l at index ind.
+Where: S : Type insert(l, elt, ind) inserts elt to the list l at index ind.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `insert` : `(S, %, Integer) -> %`
 
-insert(x, u, i) returns a copy of u having x as its ith element. Note: insert(x, u, i) = concat(u(minIndex(u)..i-1), concat(x, u(i..))).
+Where: E : WSObject insert(x, u, i) returns a copy of u having x as its ith element. Note: insert(x, u, i) = concat(u(minIndex(u)..i-1), concat(x, u(i..))).
 
 - **From**: `LinearAggregate(S)`
 
@@ -855,7 +855,7 @@ jWSVector(list) constructs list as a WSVector.
 
 ##### `jWSVector` : `String -> %`
 
-jWSVector(str) constructs str as a WSVector. str must be in the WS language (list).
+Where: E : WSObject jWSVector(str) constructs str as a WSVector. str must be in the WS language (list).
 
 - **From**: [`WSVector(E)`](WSVector.md)
 
@@ -1082,7 +1082,7 @@ jlWSApply(sym, list) creates an unevaluated Wolfram expression sym[list...].
 
 ##### `jlWSEval` : `(String, %) -> WSExpression`
 
-jlWSEval(func, x) evaluates the Wolfram function func on x.
+Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -1132,14 +1132,14 @@ jlref(str) evaluates the Julia command str and returns the corresponding FriCAS 
 
 #### `join` <a id="join"></a>
 
-join(agg1, agg2) joins the two aggregates agg1 and agg2.
+Where: C : OrderedSet D : Ring join(agg1, agg2) joins the two aggregates agg1 and agg2.
 
 - **Signature**: `(%, %) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `last` <a id="last"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L539)\]
 
-last(agg) returns the last element of agg.
+Where: S : Type last(agg) returns the last element of agg.
 
 - **Signature**: `% -> E`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -1167,13 +1167,13 @@ Operation defined in WSVector.
 
 ##### `length` : `% -> R`
 
-length(v) computes the sqrt(dot(v, v)), the euclidean length
+Where: R : Ring UP : UnivariatePolynomialCategory(R) F : Join(FloatingPointSystem,RetractableTo(R),Field,TranscendentalFunctionCategory,ElementaryFunctionCategory) length(v) computes the sqrt(dot(v, v)), the euclidean length
 
 - **From**: `VectorCategory(R)`
 
 ##### `length` : `% -> WSInteger`
 
-length(agg) returns the length of agg. 0 if it is a scalar.
+Where: VarSet : OrderedSet length(agg) returns the length of agg. 0 if it is a scalar.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -1192,13 +1192,13 @@ less?(u, n) tests if u has less than n elements.
 
 ##### `map` : `((S -> S), %) -> %`
 
-map(f, u) returns a copy of u with each element x replaced by f(x). For collections, map(f, u) = [f(x) for x in u].
+Where: S : Type map(f, u) returns a copy of u with each element x replaced by f(x). For collections, map(f, u) = [f(x) for x in u].
 
 - **From**: `HomogeneousAggregate(S)`
 
 ##### `map` : `(((S, S) -> S), %, %) -> %`
 
-map(f, u, v) returns a new aggregate w with elements z = f(x, y) for corresponding elements x and y from u and v. Note: w.i = f(u.i, v.i).
+Where: S : Type map(f, u, v) returns a new aggregate w with elements z = f(x, y) for corresponding elements x and y from u and v. Note: w.i = f(u.i, v.i).
 
 - **From**: `LinearAggregate(S)`
 
@@ -1214,7 +1214,7 @@ Operation defined in WSVector.
 
 ##### `map!` : `((S -> S), %) -> %`
 
-map!(f, u) destructively replaces each element x of u by f(x).
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) map!(f, u) destructively replaces each element x of u by f(x).
 
 - **From**: `HomogeneousAggregate(S)`
 
@@ -1238,7 +1238,7 @@ max(u) returns maximal element of u. Error if u is empty.
 
 ##### `max` : `(((S, S) -> Boolean), %) -> S`
 
-max(p, u) returns maximal element of u with respect to total ordering predicate p. Error if u is empty.
+Where: S : OrderedSet max(p, u) returns maximal element of u with respect to total ordering predicate p. Error if u is empty.
 
 - **From**: `HomogeneousAggregate(S)`
 
@@ -1282,7 +1282,7 @@ Operation defined in WSVector.
 
 ##### `members` : `% -> List(S)`
 
-members(u) returns a list of the consecutive elements of u. For multisets members gives result with no repetition. See also parts.
+Where: P : Join(PartialOrder,SetCategory) R : Field members(u) returns a list of the consecutive elements of u. For multisets members gives result with no repetition. See also parts.
 
 - **From**: `HomogeneousAggregate(S)`
 
@@ -1294,13 +1294,13 @@ Operation defined in WSVector.
 
 ##### `merge` : `(%, %) -> %`
 
-merge(u, v) merges u and v in ascending order. Note: merge(u, v) = merge(<=, u, v).
+Where: VS : AbelianGroup merge(u, v) merges u and v in ascending order. Note: merge(u, v) = merge(<=, u, v).
 
 - **From**: `LinearAggregate(S)`
 
 ##### `merge` : `(((S, S) -> Boolean), %, %) -> %`
 
-merge(p, a, b) returns an aggregate c which merges a and b. The result is produced by examining each element x of a and y of b successively. If p(x, y) is true, then x is inserted into the result; otherwise y is inserted. If x is chosen, the next element of a is examined, and so on. When all the elements of one aggregate are examined, the remaining elements of the other are appended. For example, merge(<, [1, 3], [2, 7, 5]) returns [1, 2, 3, 7, 5].
+Where: R : Ring merge(p, a, b) returns an aggregate c which merges a and b. The result is produced by examining each element x of a and y of b successively. If p(x, y) is true, then x is inserted into the result; otherwise y is inserted. If x is chosen, the next element of a is examined, and so on. When all the elements of one aggregate are examined, the remaining elements of the other are appended. For example, merge(<, [1, 3], [2, 7, 5]) returns [1, 2, 3, 7, 5].
 
 - **From**: `LinearAggregate(S)`
 
@@ -1374,7 +1374,7 @@ more?(u, n) tests if u has more than n elements.
 
 #### `mutable?` <a id="mutable"></a>
 
-mutable?(obj) checks whether or not obj is mutable.
+Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`JLObjectType`](JLObjectType.md)
@@ -1383,7 +1383,7 @@ mutable?(obj) checks whether or not obj is mutable.
 
 ##### `negative?` : `% -> Boolean`
 
-negative?(x) tests whether x is strictly less than 0.
+Where: R : OrderedAbelianSemiGroup negative?(x) tests whether x is strictly less than 0.
 
 - **From**: `OrderedSet`
 
@@ -1395,7 +1395,7 @@ Operation defined in WSVector.
 
 ##### `new` : `(NonNegativeInteger, S) -> %`
 
-new(n, x) returns a new aggregate of size n all of whose entries are x.
+Where: C : OrderedSet D : Ring new(n, x) returns a new aggregate of size n all of whose entries are x.
 
 - **From**: `LinearAggregate(S)`
 
@@ -1405,7 +1405,7 @@ Operation defined in WSVector.
 
 #### `norm` <a id="norm"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L268)\]
 
-norm(v) computes the norm of the vector v.
+Where: E : WSRing norm(v) computes the norm of the vector v.
 
 - **Signature**: `% -> E`
 - **From**: [`WSVector(E)`](WSVector.md)
@@ -1421,7 +1421,7 @@ nothing?(obj) checks whether or not obj is nothing.
 
 ##### `numeric` : `% -> WSExpression`
 
-numeric(expr) returns numerical expr if possible.
+Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -1461,7 +1461,7 @@ part(agg,i) returns the i-th element.
 
 ##### `parts` : `% -> List(S)`
 
-parts(u) returns a list of the consecutive elements of u. For finite collections, construct(parts(u)) = u.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) parts(u) returns a list of the consecutive elements of u. For finite collections, construct(parts(u)) = u.
 
 - **From**: `HomogeneousAggregate(S)`
 
@@ -1479,7 +1479,7 @@ position(x, a) returns the index i of the first occurrence of x in a, and minInd
 
 ##### `position` : `(S, %, Integer) -> Integer`
 
-position(x, a, n) returns the index i of the first occurrence of x in a where i >= n, and minIndex(a) - 1 if no such x is found.
+Where: S : Type position(x, a, n) returns the index i of the first occurrence of x in a where i >= n, and minIndex(a) - 1 if no such x is found.
 
 - **From**: `LinearAggregate(S)`
 
@@ -1505,7 +1505,7 @@ Operation defined in WSVector.
 
 ##### `positive?` : `% -> Boolean`
 
-positive?(x) tests whether x is strictly greater than 0.
+Where: R : OrderedAbelianSemiGroup positive?(x) tests whether x is strictly greater than 0.
 
 - **From**: `OrderedSet`
 
@@ -1530,7 +1530,7 @@ qelt(agg,i) returns the i-th element. No checks are done at the FriCAS level.
 
 ##### `qelt` : `(%, Dom) -> Im`
 
-qelt(u, x) applies u to x without checking whether x is in the domain of u. If x is not in the domain of u a memory-access violation may occur. If a check on whether x is in the domain of u is required, use the function elt.
+Where: E : WSRing qelt(u, x) applies u to x without checking whether x is in the domain of u. If x is not in the domain of u a memory-access violation may occur. If a check on whether x is in the domain of u is required, use the function elt.
 
 - **From**: `EltableAggregate(Dom,Im)`
 
@@ -1551,7 +1551,7 @@ qsetelt!(l,i,elem) returns l with i-th element replaced by elem. No checks are d
 
 ##### `qsetelt!` : `(%, Dom, Im) -> Im`
 
-qsetelt!(u, x, y) sets the image of x to be y under u, without checking that x is in the domain of u. If such a check is required use the function setelt!.
+Where: E : WSRing qsetelt!(u, x, y) sets the image of x to be y under u, without checking that x is in the domain of u. If such a check is required use the function setelt!.
 
 - **From**: `EltableAggregate(Dom,Im)`
 
@@ -1563,19 +1563,19 @@ Operation defined in WSVector.
 
 ##### `reduce` : `(((S, S) -> S), %) -> S`
 
-reduce(f, u) reduces the binary operation f across u. For example, if u is [x, y, ..., z] then reduce(f, u) returns f(..f(f(x, y), ...), z). Note: if u has one element x, reduce(f, u) returns x. Error: if u is empty.
+Where: m : NonNegativeInteger n : NonNegativeInteger R1 : Join(SemiRng,AbelianMonoid) Row1 : DirectProductCategory(n,R1) Col1 : DirectProductCategory(m,R1) M1 : RectangularMatrixCategory(m,n,R1,Row1,Col1) R2 : Join(SemiRng,AbelianMonoid) Row2 : DirectProductCategory(n,R2) Col2 : DirectProductCategory(m,R2) M2 : RectangularMatrixCategory(m,n,R2,Row2,Col2) reduce(f, u) reduces the binary operation f across u. For example, if u is [x, y, ..., z] then reduce(f, u) returns f(..f(f(x, y), ...), z). Note: if u has one element x, reduce(f, u) returns x. Error: if u is empty.
 
 - **From**: `Collection(S)`
 
 ##### `reduce` : `(((S, S) -> S), %, S) -> S`
 
-reduce(f, u, x) reduces the binary operation f across u, where x is the identity operation of f. Same as reduce(f, u) if u has 2 or more elements. Returns f(y, x) if u has one element y. Returns x if u is empty. For example, reduce(+, u, 0) returns the sum of the elements of u.
+Where: S : Type reduce(f, u, x) reduces the binary operation f across u, where x is the identity operation of f. Same as reduce(f, u) if u has 2 or more elements. Returns f(y, x) if u has one element y. Returns x if u is empty. For example, reduce(+, u, 0) returns the sum of the elements of u.
 
 - **From**: `Collection(S)`
 
 ##### `reduce` : `(((S, S) -> S), %, S, S) -> S`
 
-reduce(f, u, x, z) reduces the binary operation f across u, stopping when an "absorbing element" z is encountered. As for reduce(f, u, x), x is the identity element of f. Same as reduce(f, u, x) when u contains no element z. Thus the third argument x is returned when u is empty.
+Where: S : Type reduce(f, u, x, z) reduces the binary operation f across u, stopping when an "absorbing element" z is encountered. As for reduce(f, u, x), x is the identity element of f. Same as reduce(f, u, x) when u contains no element z. Thus the third argument x is returned when u is empty.
 
 - **From**: `Collection(S)`
 
@@ -1601,7 +1601,7 @@ remove(x, u) returns a copy of u with all elements equal to x removed. Note: rem
 
 ##### `remove` : `((S -> Boolean), %) -> %`
 
-remove(p, u) returns a copy of u removing all elements x such that p(x) is true. Note: remove(p, u) = [x for x in u | not p(x)].
+Where: S : SetCategory remove(p, u) returns a copy of u removing all elements x such that p(x) is true. Note: remove(p, u) = [x for x in u | not p(x)].
 
 - **From**: `Collection(S)`
 
@@ -1629,7 +1629,7 @@ replacePart(expr, part) replaces expr using rule(s) expressing position(s).
 
 #### `rest` <a id="rest"></a>
 
-rest(agg) returns agg without the first element.
+Where: S : Type rest(agg) returns agg without the first element.
 
 - **Signature**: `% -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -1638,19 +1638,19 @@ rest(agg) returns agg without the first element.
 
 ##### `reverse` : `% -> %`
 
-reverse(a) returns a copy of a with elements in reverse order.
+Where: n : PositiveInteger K : Field bLin : SquareMatrix(n,K) reverse(a) returns a copy of a with elements in reverse order.
 
 - **From**: `LinearAggregate(S)`
 
 ##### `reverse` : `(%, WSInteger) -> %`
 
-reverse(agg, lev) reverses the elements of agg at level lev.
+Where: R : NMRing x : Symbol reverse(agg, lev) reverses the elements of agg at level lev.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `reverse` : `(%, WSList(WSInteger)) -> %`
 
-reverse(agg, levels) reverses the elements of agg using levels.
+Where: E : WSObject reverse(agg, levels) reverses the elements of agg using levels.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -1658,7 +1658,7 @@ reverse(agg, levels) reverses the elements of agg using levels.
 
 ##### `reverse!` : `% -> %`
 
-reverse!(u) returns u with its elements in reverse order.
+Where: S : Type reverse!(u) returns u with its elements in reverse order.
 
 - **From**: `LinearAggregate(S)`
 
@@ -1676,7 +1676,7 @@ riffle(agg, elts) riffles (interleaves) element(s) elts inserts them.
 
 ##### `riffle` : `(%, %, %) -> %`
 
-riffle(agg, elts, inds) riffles (interleaves) element(s) elts inserts them. If inds is min, max, n inserts at position min, min+n, min+2n..max.
+Where: E : WSObject riffle(agg, elts, inds) riffles (interleaves) element(s) elts inserts them. If inds is min, max, n inserts at position min, min+n, min+2n..max.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -1713,7 +1713,7 @@ Operation defined in WSVector.
 
 #### `setIntersection` <a id="setintersection"></a>
 
-setIntersection(agg1, agg2) is the intersection set operator.
+Where: S : Type setIntersection(agg1, agg2) is the intersection set operator.
 
 - **Signature**: `(%, %) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -1735,13 +1735,13 @@ setelt!(l,i,elem) returns l with i-th element replaced by elem.
 
 ##### `setelt!` : `(%, Dom, Im) -> Im`
 
-setelt!(u, x, y) sets the image of x to be y under u, if x is in the domain of u. Error: if x is not in the domain of u.
+Where: VAR : OrderedSet F : Field setelt!(u, x, y) sets the image of x to be y under u, if x is in the domain of u. Error: if x is not in the domain of u.
 
 - **From**: `EltableAggregate(Dom,Im)`
 
 ##### `setelt!` : `(%, UniversalSegment(Integer), S) -> S`
 
-setelt!(u, i..j, x) (also written: u(i..j) := x) destructively replaces each element in the segment u(i..j) by x. The value x is returned. Note: u is destructively changed so that u.k := x for k in i..j; its length remains unchanged.
+Where: S : Type setelt!(u, i..j, x) (also written: u(i..j) := x) destructively replaces each element in the segment u(i..j) by x. The value x is returned. Note: u is destructively changed so that u.k := x for k in i..j; its length remains unchanged.
 
 - **From**: `LinearAggregate(S)`
 
@@ -1757,7 +1757,7 @@ Operation defined in WSVector.
 
 ##### `sign` : `% -> Integer`
 
-sign(x) is 1 if x is positive, -1 if x is negative, 0 if x equals 0.
+Where: R : WSNumber sign(x) is 1 if x is positive, -1 if x is negative, 0 if x equals 0.
 
 - **From**: `OrderedSet`
 
@@ -1788,13 +1788,13 @@ Operation defined in WSVector.
 
 ##### `sort` : `% -> %`
 
-sort(u) returns a copy of u with elements in ascending order. Note: sort(u) = sort(<, u).
+Where: VS : AbelianGroup sort(u) returns a copy of u with elements in ascending order. Note: sort(u) = sort(<, u).
 
 - **From**: `LinearAggregate(S)`
 
 ##### `sort` : `(((S, S) -> Boolean), %) -> %`
 
-sort(p, a) returns a copy of a sorted using total ordering predicate p.
+Where: E : WSObject sort(p, a) returns a copy of a sorted using total ordering predicate p.
 
 - **From**: `LinearAggregate(S)`
 
@@ -1812,7 +1812,7 @@ sort!(u) returns u with its elements in ascending order.
 
 ##### `sort!` : `(((S, S) -> Boolean), %) -> %`
 
-sort!(p, u) returns u with its elements ordered by p.
+Where: S : Type sort!(p, u) returns u with its elements ordered by p.
 
 - **From**: `LinearAggregate(S)`
 
@@ -1834,7 +1834,7 @@ sorted?(u) tests if the elements of u are in ascending order.
 
 ##### `sorted?` : `(((S, S) -> Boolean), %) -> Boolean`
 
-sorted?(p, a) tests if a is sorted according to predicate p.
+Where: E : WSObject sorted?(p, a) tests if a is sorted according to predicate p.
 
 - **From**: `LinearAggregate(S)`
 
@@ -1844,7 +1844,7 @@ Operation defined in WSVector.
 
 #### `string` <a id="string"></a>
 
-string(jt) returns the string representation of jt.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) returns the string representation of jt.
 
 - **Signature**: `% -> String`
 - **From**: [`JLType`](JLType.md)
@@ -1871,7 +1871,9 @@ take(l,i) returns the first i elements.
 
 ##### `take` : `(%, WSList(WSInteger)) -> %`
 
-Operation defined in WSVector.
+Where: E : WSObject take(l,i) returns the first i elements.
+
+- **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `toString` <a id="tostring"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L499)\]
 
@@ -1894,7 +1896,7 @@ Operation defined in WSVector.
 
 #### `transpose` <a id="transpose"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L272)\]
 
-transpose(v) transposes v. For esoteric purpose, and if you know what you are doing. There is only one type of vector in the Wolfram language. Should not be used, and for normal purpose, does nothing.
+Where: E : WSRing transpose(v) transposes v. For esoteric purpose, and if you know what you are doing. There is only one type of vector in the Wolfram language. Should not be used, and for normal purpose, does nothing.
 
 - **Signature**: `% -> %`
 - **From**: [`WSVector(E)`](WSVector.md)
@@ -1913,7 +1915,7 @@ Operation defined in WSVector.
 
 #### `union` <a id="union"></a>
 
-union(agg1, agg2) is the union set operator. Elements are sorted on output.
+Where: S : SetCategory union(agg1, agg2) is the union set operator. Elements are sorted on output.
 
 - **Signature**: `(%, %) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)

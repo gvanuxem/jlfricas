@@ -153,7 +153,7 @@ Julia WS matrices using the MathLink Julia package.
 
 | Operation | Summary |
 | :--- | :--- |
-| [`#`](#op-hash) | #(u) returns the number of elements in u. |
+| [`#`](#op-hash) | Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory #(u) return... |
 | [`*`](#op-mul) | a * b is the matrix multiplication, not the element-wise multiplication. WS error if dimen... |
 | [`+`](#op-add) | a + b is the matrix addition. WS error if dimensions are incompatible. |
 | [`/`](#op-div) | Operation defined in WSMatrix |
@@ -164,19 +164,19 @@ Julia WS matrices using the MathLink Julia package.
 | [`adjugate`](#adjugate) | adjugate(m) returns the adjugate of square m. |
 | [`antisymmetric?`](#antisymmetric) | `antisymmetric?(m)` returns true if the matrix m is square and antisymmetric (i.e. `m[i, j`... |
 | [`any?`](#any) | any?(p, u) tests if p(x) is true for any element x of u. Note: for collections, any?(p, u)... |
-| [`append`](#append) | append(l, elt) appends elt to the list l. |
+| [`append`](#append) | Where: S : Type append(l, elt) appends elt to the list l. |
 | [`array2`](#array2) | array2(ll) constructs a 2-dimensional array, the inner list being the rows. |
 | [`blockConcat`](#blockconcat) | blockConcat(ll) concatenates arrays row and column wise, building an array from blocks. Th... |
 | [`blockSplit`](#blocksplit) | blockSplit(a, [n1,...,ni], [m1,...,mi]) splits a into multiple subarrays row and column wi... |
 | [`cholesky`](#cholesky) | cholesky(m) computes the Cholesky decomposition of the positive definite/hermitian square ... |
-| [`coerce`](#coerce) | coerce(col) converts the column col to a column matrix. |
+| [`coerce`](#coerce) | Where: R : CommutativeRing A : NonAssociativeAlgebra(R) coerce(col) converts the column co... |
 | [`colSlice`](#colslice) | colSlice(m) returns a segment s such that for m the access m(i, s) gives the i-th row. |
 | [`column`](#column) | column(mat,i) returns the i-th column. |
-| [`columnSpace`](#columnspace) | columnSpace(m) returns a sublist of columns of the matrix m forming a basis of its column ... |
-| [`convert`](#convert) | convert(a) transforms a into an element of S. |
+| [`columnSpace`](#columnspace) | Where: R : Field columnSpace(m) returns a sublist of columns of the matrix m forming a bas... |
+| [`convert`](#convert) | Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S. |
 | [`copy`](#copy) | copy(u) returns a top-level (non-recursive) copy of u. Note: for collections, copy(u) = [x... |
 | [`count`](#count) | count(x, u) returns the number of occurrences of x in u. For collections, count(x, u) = re... |
-| [`delete`](#delete) | delete(l, inds) deletes element(s) of the list l at index(es) inds. |
+| [`delete`](#delete) | Where: S : Type delete(l, inds) deletes element(s) of the list l at index(es) inds. |
 | [`determinant`](#determinant) | determinant(m) returns the determinant of the matrix m. Error: if the matrix is not square... |
 | [`diagonal`](#diagonal) | diagonal(m) returns the diagonal elements of m as a vector. |
 | [`diagonal?`](#diagonal) | `diagonal?(m)` returns true if the matrix m is square and diagonal (i.e. all entries of m ... |
@@ -190,19 +190,19 @@ Julia WS matrices using the MathLink Julia package.
 | [`empty`](#empty) | empty()\$D creates an aggregate of type D with 0 elements. Note: The \$D can be dropped if... |
 | [`empty?`](#empty) | empty?(u) tests if u has 0 elements. |
 | [`eq?`](#eq) | eq?(u, v) tests if u and v are same objects. |
-| [`eval`](#eval) | eval(f, x, v) replaces x by v in f. |
+| [`eval`](#eval) | Where: R : NMRing x : Symbol eval(f, x, v) replaces x by v in f. |
 | [`every?`](#every) | every?(p, u) tests if p(x) is true for all elements x of u. Note: for collections, every?(... |
-| [`exquo`](#exquo) | exquo(m, r) computes the exact quotient of the elements of m by r, returning "failed" if t... |
+| [`exquo`](#exquo) | Where: R : Join(SemiRng,AbelianMonoid) E : Join(AbelianMonoid,OrderedAbelianSemiGroup) exq... |
 | [`extract`](#extract) | extract(agg, parts) extracts parts of agg. |
-| [`fill!`](#fill) | fill!(m, r) fills m with r's |
-| [`first`](#first) | first(agg) returns the first element of agg. |
+| [`fill!`](#fill) | Where: Index : Type Entry : Type fill!(m, r) fills m with r's |
+| [`first`](#first) | Where: A : SetCategory B : SetCategory first(agg) returns the first element of agg. |
 | [`hash`](#hash) | hash(s) calculates a hash code for s. |
 | [`hashUpdate!`](#hashupdate) | hashUpdate!(hs, s) computes new HashState from old and s used for incremental computation ... |
 | [`hermitian?`](#hermitian) | `hermitian?(m)` checks whether or not m is hermitian. |
 | [`hessenberg`](#hessenberg) | hessenberg(m) computes the Hessenberg decomposition of the square matrix m. |
 | [`horizConcat`](#horizconcat) | horizConcat(x, y) horizontally concatenates two arrays with an equal number of rows. The e... |
 | [`horizSplit`](#horizsplit) | horizSplit(a, [n1, n2, ..., ni]) splits a into arrays having n1, ..., ni columns. Error: i... |
-| [`insert`](#insert) | insert(l, elt, ind) inserts elt to the list l at index ind. |
+| [`insert`](#insert) | Where: S : Type insert(l, elt, ind) inserts elt to the list l at index ind. |
 | [`intersection`](#intersection) | intersection(agg1, agg2) is the intersection operator. |
 | [`inverse`](#inverse) | inverse(m) computes the inverse of m. For example: |
 | [`invertIfCan`](#invertifcan) | invertIfCan(m) returns the inverse of the matrix m. If the matrix is not invertible, "fail... |
@@ -229,46 +229,46 @@ Julia WS matrices using the MathLink Julia package.
 | [`jlText`](#jltext) | jlText(obj, mimest) returns the text representation of obj as a list of String lines with ... |
 | [`jlType`](#jltype) | jlType(obj) returns the Julia type of obj. |
 | [`jlWSApply`](#jlwsapply) | jlWSApply(sym, x) creates an unevaluated Wolfram expression sym[x]. |
-| [`jlWSEval`](#jlwseval) | jlWSEval(func, x) evaluates the Wolfram function func on x. |
+| [`jlWSEval`](#jlwseval) | Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x. |
 | [`jlimref`](#jlimref) | jlimref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia im... |
 | [`jlref`](#jlref) | jlref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia muta... |
-| [`join`](#join) | join(agg1, agg2) joins the two aggregates agg1 and agg2. |
+| [`join`](#join) | Where: C : OrderedSet D : Ring join(agg1, agg2) joins the two aggregates agg1 and agg2. |
 | [`jordan`](#jordan) | jordan(m) computes the Jordan decomposition of the square matrix m. |
-| [`kroneckerProduct`](#kroneckerproduct) | kroneckerProduct(a, b) calculates the Kronecker product of the matrices a and b. This corr... |
+| [`kroneckerProduct`](#kroneckerproduct) | Where: R : JLObjectType kroneckerProduct(a, b) calculates the Kronecker product of the mat... |
 | [`kroneckerSum`](#kroneckersum) | kroneckerSum(a, b) calculates the Kronecker sum of the matrices a and b. |
 | [`kronecker_prod1`](#kronecker_prod1) | Should be local but conditional. |
-| [`last`](#last) | last(agg) returns the last element of agg. |
+| [`last`](#last) | Where: S : Type last(agg) returns the last element of agg. |
 | [`latex`](#latex) | latex(s) returns a LaTeX-printable output representation of s. |
-| [`length`](#length) | length(agg) returns the length of agg. 0 if it is a scalar. |
+| [`length`](#length) | Where: VarSet : OrderedSet length(agg) returns the length of agg. 0 if it is a scalar. |
 | [`less?`](#less) | less?(u, n) tests if u has less than n elements. |
 | [`linearSolve`](#linearsolve) | linearSolve(mat, b) finds x, solution of the equation mat * x = b. |
-| [`listOfLists`](#listoflists) | listOfLists(m) returns the rows of the array m as a list of lists. |
+| [`listOfLists`](#listoflists) | Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row :... |
 | [`lu`](#lu) | lu(m) computes the LU decomposition of the matrix m. |
-| [`map`](#map) | map(f, a) returns b, where b(i, j) = a(i, j) for all i, j. |
+| [`map`](#map) | Where: R : SetCategory map(f, a) returns b, where b(i, j) = a(i, j) for all i, j. |
 | [`map!`](#map) | map!(f, a) assigns a(i, j) to f(a(i, j)) for all i, j. |
 | [`matrix`](#matrix) | matrix(vec) returns vec as a matrix (inplace coercion). |
 | [`matrixFunction`](#matrixfunction) | matrixFunction(func, m) applies the matrix function func, if available, to the matrix m. T... |
 | [`max`](#max) | max(u) returns maximal element of u. Error if u is empty. |
-| [`maxColIndex`](#maxcolindex) | maxColIndex(m) returns the index of the 'last' column of the array m |
-| [`maxRowIndex`](#maxrowindex) | maxRowIndex(m) returns the index of the 'last' row of the array m |
+| [`maxColIndex`](#maxcolindex) | Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row :... |
+| [`maxRowIndex`](#maxrowindex) | Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row :... |
 | [`member?`](#member) | member?(x, u) tests if x is a member of u. For collections, member?(x, u) = reduce(or, [x=... |
-| [`members`](#members) | members(u) returns a list of the consecutive elements of u. For multisets members gives re... |
+| [`members`](#members) | Where: P : Join(PartialOrder,SetCategory) R : Field members(u) returns a list of the conse... |
 | [`min`](#min) | min(u) returns minimal element of u. Error if u is empty. |
-| [`minColIndex`](#mincolindex) | minColIndex(m) returns the index of the 'first' column of the array m |
-| [`minRowIndex`](#minrowindex) | minRowIndex(m) returns the index of the 'first' row of the array m |
+| [`minColIndex`](#mincolindex) | Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row :... |
+| [`minRowIndex`](#minrowindex) | Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row :... |
 | [`minordet`](#minordet) | minordet(m) computes the determinant of the matrix m using minors. Error: if the matrix is... |
 | [`minors`](#minors) | minors(m) returns the minors of m. |
 | [`missing?`](#missing) | missing?(obj) checks whether or not obj is missing. |
 | [`more?`](#more) | more?(u, n) tests if u has more than n elements. |
-| [`mutable?`](#mutable) | mutable?(obj) checks whether or not obj is mutable. |
-| [`ncols`](#ncols) | ncols(m) returns the number of columns in the array m |
-| [`new`](#new) | new(m, n, r) is an m-by-n array all of whose entries are r |
+| [`mutable?`](#mutable) | Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable. |
+| [`ncols`](#ncols) | Where: C : OrderedSet D : Ring ncols(m) returns the number of columns in the array m |
+| [`new`](#new) | Where: R : JLObjectRing new(m, n, r) is an m-by-n array all of whose entries are r |
 | [`norm`](#norm) | norm(m) returns the norm of m, i.e. the value of the maximum singular values of m. |
 | [`nothing?`](#nothing) | nothing?(obj) checks whether or not obj is nothing. |
-| [`nrows`](#nrows) | nrows(m) returns the number of rows in the array m |
+| [`nrows`](#nrows) | Where: C : OrderedSet D : Ring nrows(m) returns the number of rows in the array m |
 | [`nullSpace`](#nullspace) | nullSpace(m) returns the null space of m as a list of vectors. |
 | [`nullity`](#nullity) | nullity(m) returns the nullity of the matrix m. This is the dimension of the null space of... |
-| [`numeric`](#numeric) | numeric(expr) returns numerical expr if possible. |
+| [`numeric`](#numeric) | Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible. |
 | [`numeric?`](#numeric) | numeric?(x) checks whether or not x is or would yield a number. |
 | [`part`](#part) | part(agg,i) returns the i-th element. |
 | [`parts`](#parts) | parts(m) returns a list of the elements of m in row major order |
@@ -278,37 +278,37 @@ Julia WS matrices using the MathLink Julia package.
 | [`prepend`](#prepend) | prepend(l, elt) prepends elt to the list l. |
 | [`pseudoInverse`](#pseudoinverse) | pseudoInverse(m) computes the pseudo inverse of m also known as Moore-Penrose inverse. |
 | [`qelt`](#qelt) | qelt(mat, m, n) returns the element (m,n) of the matrix mat. No checks are done at the Fri... |
-| [`qnew`](#qnew) | qnew(m, n) is an m-by-n uninitialized array |
+| [`qnew`](#qnew) | Where: VAR : OrderedSet F : Field qnew(m, n) is an m-by-n uninitialized array |
 | [`qr`](#qr) | qr(m) computes the QR decomposition of the matrix m. |
 | [`qsetelt`](#qsetelt) | qsetelt(mat,n,m,elt) returns a new matrix with element (n,m) replaced by the element elt. |
 | [`qsetelt!`](#qsetelt) | qsetelt!(mat,n,m,elt) returns the element elt. The matrix mat is modified in place. |
 | [`randomComplexMatrix`](#randomcomplexmatrix) | randomComplexMatrix(range, dims) returns a random matrix with random complex numbers in th... |
 | [`randomRealMatrix`](#randomrealmatrix) | randomRealMatrix(range, dims) returns a random matrix with random numbers in the range ran... |
-| [`rank`](#rank) | rank(m) returns the rank of the matrix m. |
-| [`removeDuplicates`](#removeduplicates) | removeDuplicates(agg) removes duplicate elements. |
+| [`rank`](#rank) | Where: VAR : OrderedSet F : Field rank(m) returns the rank of the matrix m. |
+| [`removeDuplicates`](#removeduplicates) | Where: S : Type removeDuplicates(agg) removes duplicate elements. |
 | [`replacePart`](#replacepart) | replacePart(expr, part) replaces expr using rule(s) expressing position(s). |
-| [`rest`](#rest) | rest(agg) returns agg without the first element. |
-| [`reverse`](#reverse) | reverse(agg) reverses the elements of agg. |
+| [`rest`](#rest) | Where: S : Type rest(agg) returns agg without the first element. |
+| [`reverse`](#reverse) | Where: S : Type reverse(agg) reverses the elements of agg. |
 | [`riffle`](#riffle) | riffle(agg, elts) riffles (interleaves) element(s) elts inserts them. |
 | [`row`](#row) | row(mat,i) returns the i-th row. |
 | [`rowEchelon`](#rowechelon) | rowEchelon(m) returns the row echelon form of the matrix m. |
 | [`rowSlice`](#rowslice) | rowSlice(m) returns a segment s such that for m the access m(s, j) gives the j-th column. |
 | [`sample`](#sample) | sample yields a value of type % |
-| [`scalarMatrix`](#scalarmatrix) | scalarMatrix(n, r) returns an n-by-n matrix with r's on the diagonal and zeroes elsewhere. |
+| [`scalarMatrix`](#scalarmatrix) | Where: ndim : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCatego... |
 | [`schur`](#schur) | schur(m) computes the Schur decomposition of the square matrix m. |
 | [`setColumn!`](#setcolumn) | setColumn!(m, j, v) sets to jth column of m to v |
-| [`setIntersection`](#setintersection) | setIntersection(agg1, agg2) is the intersection set operator. |
+| [`setIntersection`](#setintersection) | Where: S : Type setIntersection(agg1, agg2) is the intersection set operator. |
 | [`setRow!`](#setrow) | setRow!(m, i, v) sets to ith row of m to v |
 | [`setelt`](#setelt) | setelt(mat,n,m,elt) returns a new matrix with element (n,m) replaced by the element elt. |
 | [`setelt!`](#setelt) | setelt!(l,i,elem) returns l with i-th element replaced by elem. |
 | [`setsubMatrix!`](#setsubmatrix) | setsubMatrix(x, i1, j1, y) destructively alters the array x. Here x(i, j) is set to y(i-i1... |
 | [`size?`](#size) | size?(u, n) tests if u has exactly n elements. |
 | [`smaller?`](#smaller) | smaller?(x, y) is a strict ordering on depending on representatives of elements of the set... |
-| [`sort`](#sort) | sort(agg) returns agg in sorted order. For complex numbers, sorts them by their real part ... |
-| [`sorted?`](#sorted) | sorted?(agg) checks whether agg is sorted or not. |
+| [`sort`](#sort) | Where: S : Type sort(agg) returns agg in sorted order. For complex numbers, sorts them by ... |
+| [`sorted?`](#sorted) | Where: S : Type sorted?(agg) checks whether agg is sorted or not. |
 | [`square?`](#square) | `square?(m)` returns true if m is a square matrix (i.e. if m has the same number of rows a... |
 | [`squareTop`](#squaretop) | squareTop(m) returns an n-by-n array consisting of the first n rows of the m-by-n array m.... |
-| [`string`](#string) | string(jt) returns the string representation of jt. |
+| [`string`](#string) | Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) ... |
 | [`subMatrix`](#submatrix) | subMatrix(x, i1, i2, j1, j2) extracts the submatrix [x(i, j)] where the index i ranges fro... |
 | [`svd`](#svd) | svd(m) computes the singular value decomposition of the matrix m. |
 | [`svdvals`](#svdvals) | svdvals(m) returns the singular values of the matrix m. |
@@ -320,10 +320,10 @@ Julia WS matrices using the MathLink Julia package.
 | [`total`](#total) | total(agg) returns the sum of the elements in agg. |
 | [`trace`](#trace) | trace(m) returns the trace of m. |
 | [`transpose`](#transpose) | transpose(m) returns the transposition of m. |
-| [`union`](#union) | union(agg1, agg2) is the union set operator. Elements are sorted on output. |
+| [`union`](#union) | Where: S : SetCategory union(agg1, agg2) is the union set operator. Elements are sorted on... |
 | [`vertConcat`](#vertconcat) | vertConcat(x, y) vertically concatenates two arrays with an equal number of columns. The e... |
 | [`vertSplit`](#vertsplit) | vertSplit(a, [n1, ..., ni]) splits a into arrays having n1, ..., ni rows. Error: if number... |
-| [`zero`](#zero) | zero(m, n) returns an m-by-n zero matrix. |
+| [`zero`](#zero) | Where: R : Type zero(m, n) returns an m-by-n zero matrix. |
 | [`zero?`](#zero) | zero?(m) returns true if m is a zero matrix and false otherwise |
 | [`~=`](#op-neq) | Operation defined in WSMatrix |
 
@@ -333,13 +333,13 @@ Julia WS matrices using the MathLink Julia package.
 
 ##### `#` : `% -> NonNegativeInteger`
 
-#(u) returns the number of elements in u.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory #(u) returns the number of elements in u.
 
 - **From**: `Aggregate`
 
 ##### `#` : `% -> WSInteger`
 
-#(agg) returns the length of agg. 0 if it is a scalar.
+Where: R : Ring E : Join(Monoid,OrderedMagma) #(agg) returns the length of agg. 0 if it is a scalar.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -465,7 +465,7 @@ Operation defined in WSMatrix.
 
 ##### `append` : `(%, E) -> %`
 
-append(l, elt) appends elt to the list l.
+Where: S : Type append(l, elt) appends elt to the list l.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -502,7 +502,7 @@ blockSplit(a, [n1,...,ni], [m1,...,mi]) splits a into multiple subarrays row and
 
 ##### `blockSplit` : `(%, PositiveInteger, PositiveInteger) -> List(List(%))`
 
-blockSplit(a, n, m) splits a into n*m subarrays of equal size row and column wise, dividing a into blocks. Error: if number of rows of a is not divisible by n or number of columns of a is not divisible by m.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) blockSplit(a, n, m) splits a into n*m subarrays of equal size row and column wise, dividing a into blocks. Error: if number of rows of a is not divisible by n or number of columns of a is not divisible by m.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -520,31 +520,31 @@ Operation defined in WSMatrix.
 
 ##### `coerce` : `Col -> %`
 
-coerce(col) converts the column col to a column matrix.
+Where: R : CommutativeRing A : NonAssociativeAlgebra(R) coerce(col) converts the column col to a column matrix.
 
 - **From**: `MatrixCategory(R,Row,Col)`
 
 ##### `coerce` : `List(E) -> %`
 
-coerce(list) tries to coerce list to a WSAggregate.
+Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCategory(F,Expon,VarSet) coerce(list) tries to coerce list to a WSAggregate.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `coerce` : `% -> S`
 
-coerce(a) transforms a into an element of S.
+Where: Kernels : SetCategory R : PartialDifferentialRing(Kernels) var : Kernels coerce(a) transforms a into an element of S.
 
 - **From**: `CoercibleTo(S)`
 
 ##### `coerce` : `% -> JLObject`
 
-coerce(obj) coerces obj to JLObject. Convenience function.
+Where: R : JLObjectRing coerce(obj) coerces obj to JLObject. Convenience function.
 
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 ##### `coerce` : `% -> WSExpression`
 
-coerce(expr) returns the WSExpression representation of expr.
+Where: S : Type coerce(expr) returns the WSExpression representation of expr.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -575,7 +575,7 @@ column(mat,i) returns the i-th column.
 
 ##### `column` : `(%, Integer) -> Col`
 
-column(m, j) returns the jth column of m error check to determine if index is in proper ranges
+Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(n,R) Col : DirectProductCategory(m,R) column(m, j) returns the jth column of m error check to determine if index is in proper ranges
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -587,7 +587,7 @@ Operation defined in WSMatrix.
 
 ##### `columnSpace` : `% -> List(Col)`
 
-columnSpace(m) returns a sublist of columns of the matrix m forming a basis of its column space.
+Where: R : Field columnSpace(m) returns a sublist of columns of the matrix m forming a basis of its column space.
 
 - **From**: `MatrixOperationsCategory(R,Row,Col)`
 
@@ -599,7 +599,7 @@ Operation defined in WSMatrix.
 
 ##### `convert` : `% -> S`
 
-convert(a) transforms a into an element of S.
+Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S.
 
 - **From**: `ConvertibleTo(S)`
 
@@ -624,7 +624,7 @@ count(x, u) returns the number of occurrences of x in u. For collections, count(
 
 ##### `count` : `((S -> Boolean), %) -> NonNegativeInteger`
 
-count(p, u) returns the number of elements x in u such that p(x) is true. For collections, count(p, u) = reduce(+, [1 for x in u | p(x)], 0).
+Where: S : Type count(p, u) returns the number of elements x in u such that p(x) is true. For collections, count(p, u) = reduce(+, [1 for x in u | p(x)], 0).
 
 - **From**: `HomogeneousAggregate(S)`
 
@@ -638,7 +638,7 @@ Operation defined in WSMatrix.
 
 #### `delete` <a id="delete"></a>
 
-delete(l, inds) deletes element(s) of the list l at index(es) inds.
+Where: S : Type delete(l, inds) deletes element(s) of the list l at index(es) inds.
 
 - **Signature**: `(%, WSList(WSInteger)) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -675,13 +675,13 @@ diagonal(m) returns the diagonal elements of m as a vector.
 
 ##### `diagonalMatrix` : `List(%) -> %`
 
-diagonalMatrix([m1, ..., mk]) creates a block diagonal matrix M with block matrices m1, ..., mk down the diagonal, with 0 block matrices elsewhere. More precisely: if ri := nrows mi, ci := ncols mi, then m is an (r1+..+rk) by (c1+..+ck) matrix with entries m.i.j = ml.(i-r1-..-r(l-1)).(j-c1-..-c(l-1)), if (r1+..+r(l-1)) < i <= r1+..+rl and (c1+..+c(l-1)) < i <= c1+..+cl, m.i.j = 0 otherwise.
+Where: R : JLObjectRing diagonalMatrix([m1, ..., mk]) creates a block diagonal matrix M with block matrices m1, ..., mk down the diagonal, with 0 block matrices elsewhere. More precisely: if ri := nrows mi, ci := ncols mi, then m is an (r1+..+rk) by (c1+..+ck) matrix with entries m.i.j = ml.(i-r1-..-r(l-1)).(j-c1-..-c(l-1)), if (r1+..+r(l-1)) < i <= r1+..+rl and (c1+..+c(l-1)) < i <= c1+..+cl, m.i.j = 0 otherwise.
 
 - **From**: `MatrixCategory(R,Row,Col)`
 
 ##### `diagonalMatrix` : `List(R) -> %`
 
-diagonalMatrix(l) returns a diagonal matrix with the elements of l on the diagonal.
+Where: R : AbelianMonoid Row : FiniteLinearAggregate(R) Col : FiniteLinearAggregate(R) diagonalMatrix(l) returns a diagonal matrix with the elements of l on the diagonal.
 
 - **From**: `MatrixCategory(R,Row,Col)`
 
@@ -746,25 +746,25 @@ elt(x, row, colList) returns an 1-by-n array consisting of elements of x, where 
 
 ##### `elt` : `(%, Integer, List(Segment(Integer))) -> %`
 
-elt(x, row, ls2) is equivalent to elt(x, row, l2) where l2 is obtained by appending expansions of elements of ls2, but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) elt(x, row, ls2) is equivalent to elt(x, row, l2) where l2 is obtained by appending expansions of elements of ls2, but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `elt` : `(%, List(Integer), Integer) -> %`
 
-elt(x, rowList, col) returns an m-by-1 array consisting of elements of x, where m = # rowList. If rowList = [i<1>, i<2>, ..., i<m>], then the (k, l)th entry of elt(x, rowList, col) is x(i<k>, col).
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory elt(x, rowList, col) returns an m-by-1 array consisting of elements of x, where m = # rowList. If rowList = [i<1>, i<2>, ..., i<m>], then the (k, l)th entry of elt(x, rowList, col) is x(i<k>, col).
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `elt` : `(%, List(Integer), List(Integer)) -> %`
 
-elt(x, rowList, colList) returns an m-by-n array consisting of elements of x, where m = # rowList and n = # colList. If rowList = [i<1>, i<2>, ..., i<m>] and colList = [j<1>, j<2>, ..., j<n>], then the (k, l)th entry of elt(x, rowList, colList) is x(i<k>, j<l>).
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) elt(x, rowList, colList) returns an m-by-n array consisting of elements of x, where m = # rowList and n = # colList. If rowList = [i<1>, i<2>, ..., i<m>] and colList = [j<1>, j<2>, ..., j<n>], then the (k, l)th entry of elt(x, rowList, colList) is x(i<k>, j<l>).
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `elt` : `(%, List(Integer), Segment(Integer)) -> %`
 
-elt(x, rowList, s) is equivalent to elt(x, rowList, expand(s)) but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) elt(x, rowList, s) is equivalent to elt(x, rowList, expand(s)) but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -776,49 +776,49 @@ elt(x, ls1, col) is equivalent to elt(x, l1, col) where l1 is obtained by append
 
 ##### `elt` : `(%, List(Segment(Integer)), List(Segment(Integer))) -> %`
 
-elt(x, ls1, ls2) is equivalent to elt(x, l1, l2) where li is obtained by appending expansions of elements of lsi, but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) elt(x, ls1, ls2) is equivalent to elt(x, l1, l2) where li is obtained by appending expansions of elements of lsi, but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `elt` : `(%, List(Segment(Integer)), Segment(Integer)) -> %`
 
-elt(x, ls1, s2) is equivalent to elt(x, l1, l2) where li is obtained by appending expansions of elements of lsi, but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) elt(x, ls1, s2) is equivalent to elt(x, l1, l2) where li is obtained by appending expansions of elements of lsi, but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `elt` : `(%, Segment(Integer), List(Integer)) -> %`
 
-elt(x, s, colList) is equivalent to elt(x, expand(s), colList) but should be more convenient and more efficient.
+Where: S : OrderedSet%bwith%d%i%l%belt%d: (%%, Symbol) -> String%l%bdisplay%d: %% -> Void%l%bfullDisplay%d: %% -> Void%u elt(x, s, colList) is equivalent to elt(x, expand(s), colList) but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `elt` : `(%, Segment(Integer), List(Segment(Integer))) -> %`
 
-elt(x, s1, ls2) is equivalent to elt(x, l1, l2) where li is obtained by appending expansions of elements of lsi, but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) elt(x, s1, ls2) is equivalent to elt(x, l1, l2) where li is obtained by appending expansions of elements of lsi, but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `elt` : `(%, Segment(Integer), Segment(Integer)) -> %`
 
-elt(x, s1, s2) is equivalent to elt(x, expand(s1), expand(s2)) but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) elt(x, s1, s2) is equivalent to elt(x, expand(s1), expand(s2)) but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `elt` : `(%, Integer) -> E`
 
-elt(agg,i) returns the i-th element.
+Where: C : OrderedSet D : Ring elt(agg,i) returns the i-th element.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `elt` : `(%, Integer, Integer) -> R`
 
-elt(m, i, j) returns the element in the ith row and jth column of the array m error check to determine if indices are in proper ranges
+Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(n,R) Col : DirectProductCategory(m,R) elt(m, i, j) returns the element in the ith row and jth column of the array m error check to determine if indices are in proper ranges
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `elt` : `(%, Integer, Integer, R) -> R`
 
-elt(m, i, j, r) returns the element in the ith row and jth column of the array m, if m has an ith row and a jth column, and returns r otherwise
+Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(n,R) Col : DirectProductCategory(m,R) elt(m, i, j, r) returns the element in the ith row and jth column of the array m, if m has an ith row and a jth column, and returns r otherwise
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -855,25 +855,25 @@ eq?(u, v) tests if u and v are same objects.
 
 ##### `eval` : `(%, A, B) -> %`
 
-eval(f, x, v) replaces x by v in f.
+Where: R : NMRing x : Symbol eval(f, x, v) replaces x by v in f.
 
 - **From**: `InnerEvalable(A,B)`
 
 ##### `eval` : `(%, Equation(R)) -> %`
 
-eval(f, x = v) replaces x by v in f.
+Where: K : KernelCategory(%) eval(f, x = v) replaces x by v in f.
 
 - **From**: `Evalable(R)`
 
 ##### `eval` : `(%, List(A), List(B)) -> %`
 
-eval(f, [x1, ..., xn], [v1, ..., vn]) replaces xi by vi in f.
+Where: S : Type eval(f, [x1, ..., xn], [v1, ..., vn]) replaces xi by vi in f.
 
 - **From**: `InnerEvalable(A,B)`
 
 ##### `eval` : `(%, List(Equation(R))) -> %`
 
-eval(f, [x1 = v1, ..., xn = vn]) replaces xi by vi in f.
+Where: K : KernelCategory(%) eval(f, [x1 = v1, ..., xn = vn]) replaces xi by vi in f.
 
 - **From**: `Evalable(R)`
 
@@ -909,7 +909,7 @@ Operation defined in WSMatrix.
 
 ##### `exquo` : `(%, R) -> Union(%,"failed")`
 
-exquo(m, r) computes the exact quotient of the elements of m by r, returning "failed" if this is not possible.
+Where: R : Join(SemiRng,AbelianMonoid) E : Join(AbelianMonoid,OrderedAbelianSemiGroup) exquo(m, r) computes the exact quotient of the elements of m by r, returning "failed" if this is not possible.
 
 - **From**: `MatrixOperationsCategory(R,Row,Col)`
 
@@ -928,7 +928,7 @@ extract(agg, parts) extracts parts of agg.
 
 ##### `fill!` : `(%, R) -> %`
 
-fill!(m, r) fills m with r's
+Where: Index : Type Entry : Type fill!(m, r) fills m with r's
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -940,7 +940,7 @@ Operation defined in WSMatrix.
 
 ##### `first` : `% -> E`
 
-first(agg) returns the first element of agg.
+Where: A : SetCategory B : SetCategory first(agg) returns the first element of agg.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -986,7 +986,9 @@ hessenberg(m) computes the Hessenberg decomposition of the square matrix m.
 
 ##### `hessenberg` : `% -> Record(p: %,h: %)`
 
-Operation defined in WSMatrix.
+Where: R : JLObjectRing hessenberg(m) computes the Hessenberg decomposition of the square matrix m.
+
+- **From**: [`WSMatrix(E)`](WSMatrix.md)
 
 #### `horizConcat` <a id="horizconcat"></a>
 
@@ -998,7 +1000,7 @@ horizConcat(x, y) horizontally concatenates two arrays with an equal number of r
 
 ##### `horizConcat` : `List(%) -> %`
 
-horizConcat(l) horizontally concatenates all members of l Error: if the arrays do not have the same number of rows.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) horizConcat(l) horizontally concatenates all members of l Error: if the arrays do not have the same number of rows.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -1012,7 +1014,7 @@ horizSplit(a, [n1, n2, ..., ni]) splits a into arrays having n1, ..., ni columns
 
 ##### `horizSplit` : `(%, PositiveInteger) -> List(%)`
 
-horizSplit(a, n) splits a into n arrays of equal size column wise. Error: if number of columns of a is not divisible by n.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) horizSplit(a, n) splits a into n arrays of equal size column wise. Error: if number of columns of a is not divisible by n.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -1020,7 +1022,7 @@ horizSplit(a, n) splits a into n arrays of equal size column wise. Error: if num
 
 ##### `insert` : `(%, E, WSInteger) -> %`
 
-insert(l, elt, ind) inserts elt to the list l at index ind.
+Where: S : Type insert(l, elt, ind) inserts elt to the list l at index ind.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -1334,7 +1336,7 @@ jlWSApply(sym, list) creates an unevaluated Wolfram expression sym[list...].
 
 ##### `jlWSEval` : `(String, %) -> WSExpression`
 
-jlWSEval(func, x) evaluates the Wolfram function func on x.
+Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -1384,7 +1386,7 @@ jlref(str) evaluates the Julia command str and returns the corresponding FriCAS 
 
 #### `join` <a id="join"></a>
 
-join(agg1, agg2) joins the two aggregates agg1 and agg2.
+Where: C : OrderedSet D : Ring join(agg1, agg2) joins the two aggregates agg1 and agg2.
 
 - **Signature**: `(%, %) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -1403,13 +1405,13 @@ Operation defined in WSMatrix.
 
 ##### `kroneckerProduct` : `(%, %) -> %`
 
-kroneckerProduct(a, b) calculates the Kronecker product of the matrices a and b. This corresponds to tensor product of corresponding operators.
+Where: R : JLObjectType kroneckerProduct(a, b) calculates the Kronecker product of the matrices a and b. This corresponds to tensor product of corresponding operators.
 
 - **From**: `MatrixCategory(R,Row,Col)`
 
 ##### `kroneckerProduct` : `List(%) -> %`
 
-kroneckerProduct([a1, a2, ..., an]) calculates the Kronecker product of the matrices a1, a2, ..., an. This corresponds to tensor product of corresponding operators.
+Where: R : AbelianMonoid Row : FiniteLinearAggregate(R) Col : FiniteLinearAggregate(R) kroneckerProduct([a1, a2, ..., an]) calculates the Kronecker product of the matrices a1, a2, ..., an. This corresponds to tensor product of corresponding operators.
 
 - **From**: `MatrixCategory(R,Row,Col)`
 
@@ -1431,7 +1433,7 @@ kroneckerSum(a, b) calculates the Kronecker sum of the matrices a and b.
 
 ##### `kroneckerSum` : `List(%) -> %`
 
-kroneckerSum([a1, a2, ..., an]) calculates the Kronecker sum of the matrices a1, a2, ..., an.
+Where: R : AbelianMonoid Row : FiniteLinearAggregate(R) Col : FiniteLinearAggregate(R) kroneckerSum([a1, a2, ..., an]) calculates the Kronecker sum of the matrices a1, a2, ..., an.
 
 - **From**: `MatrixCategory(R,Row,Col)`
 
@@ -1451,7 +1453,7 @@ Operation defined in WSMatrix.
 
 ##### `last` : `% -> E`
 
-last(agg) returns the last element of agg.
+Where: S : Type last(agg) returns the last element of agg.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -1468,7 +1470,7 @@ latex(s) returns a LaTeX-printable output representation of s.
 
 #### `length` <a id="length"></a>
 
-length(agg) returns the length of agg. 0 if it is a scalar.
+Where: VarSet : OrderedSet length(agg) returns the length of agg. 0 if it is a scalar.
 
 - **Signature**: `% -> WSInteger`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -1490,7 +1492,7 @@ linearSolve(mat, b) finds x, solution of the equation mat * x = b.
 
 ##### `listOfLists` : `% -> List(List(R))`
 
-listOfLists(m) returns the rows of the array m as a list of lists.
+Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(n,R) Col : DirectProductCategory(m,R) listOfLists(m) returns the rows of the array m as a list of lists.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -1512,25 +1514,25 @@ Operation defined in WSMatrix.
 
 ##### `map` : `((R -> R), %) -> %`
 
-map(f, a) returns b, where b(i, j) = a(i, j) for all i, j.
+Where: R : SetCategory map(f, a) returns b, where b(i, j) = a(i, j) for all i, j.
 
 - **From**: `MatrixOperationsCategory(R,Row,Col)`
 
 ##### `map` : `(((R, R) -> R), %, %) -> %`
 
-map(f, a, b) returns c, where c(i, j) = f(a(i, j), b(i, j)) for all i, j
+Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(n,R) Col : DirectProductCategory(m,R) map(f, a, b) returns c, where c(i, j) = f(a(i, j), b(i, j)) for all i, j
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `map` : `(((R, R) -> R), %, %, R) -> %`
 
-map(f, a, b, r) returns c, where c(i, j) = f(a(i, j), b(i, j)) when both a(i, j) and b(i, j) exist; else c(i, j) = f(r, b(i, j)) when a(i, j) does not exist; else c(i, j) = f(a(i, j), r) when b(i, j) does not exist; otherwise c(i, j) = f(r, r).
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) map(f, a, b, r) returns c, where c(i, j) = f(a(i, j), b(i, j)) when both a(i, j) and b(i, j) exist; else c(i, j) = f(r, b(i, j)) when a(i, j) does not exist; else c(i, j) = f(a(i, j), r) when b(i, j) does not exist; otherwise c(i, j) = f(r, r).
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `map` : `((S -> S), %) -> %`
 
-map(f, u) returns a copy of u with each element x replaced by f(x). For collections, map(f, u) = [f(x) for x in u].
+Where: S : Type map(f, u) returns a copy of u with each element x replaced by f(x). For collections, map(f, u) = [f(x) for x in u].
 
 - **From**: `HomogeneousAggregate(S)`
 
@@ -1556,7 +1558,7 @@ map!(f, a) assigns a(i, j) to f(a(i, j)) for all i, j.
 
 ##### `map!` : `((S -> S), %) -> %`
 
-map!(f, u) destructively replaces each element x of u by f(x).
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) map!(f, u) destructively replaces each element x of u by f(x).
 
 - **From**: `HomogeneousAggregate(S)`
 
@@ -1578,7 +1580,7 @@ matrix(l) converts the list of lists l to a matrix, where the list of lists is v
 
 ##### `matrix` : `(NonNegativeInteger, NonNegativeInteger, ((Integer, Integer) -> R)) -> %`
 
-matrix(n,m,f) constructs an n * m matrix with the (i,j) entry equal to f(i,j).
+Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(n,R) Col : DirectProductCategory(m,R) matrix(n,m,f) constructs an n * m matrix with the (i,j) entry equal to f(i,j).
 
 - **From**: `MatrixCategory(R,Row,Col)`
 
@@ -1611,7 +1613,7 @@ max(u) returns maximal element of u. Error if u is empty.
 
 ##### `max` : `(((S, S) -> Boolean), %) -> S`
 
-max(p, u) returns maximal element of u with respect to total ordering predicate p. Error if u is empty.
+Where: S : OrderedSet max(p, u) returns maximal element of u with respect to total ordering predicate p. Error if u is empty.
 
 - **From**: `HomogeneousAggregate(S)`
 
@@ -1625,14 +1627,14 @@ Operation defined in WSMatrix.
 
 #### `maxColIndex` <a id="maxcolindex"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L556)\]
 
-maxColIndex(m) returns the index of the 'last' column of the array m
+Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(n,R) Col : DirectProductCategory(m,R) maxColIndex(m) returns the index of the 'last' column of the array m
 
 - **Signature**: `% -> Integer`
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 #### `maxRowIndex` <a id="maxrowindex"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L554)\]
 
-maxRowIndex(m) returns the index of the 'last' row of the array m
+Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(n,R) Col : DirectProductCategory(m,R) maxRowIndex(m) returns the index of the 'last' row of the array m
 
 - **Signature**: `% -> Integer`
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
@@ -1653,7 +1655,7 @@ Operation defined in WSMatrix.
 
 ##### `members` : `% -> List(S)`
 
-members(u) returns a list of the consecutive elements of u. For multisets members gives result with no repetition. See also parts.
+Where: P : Join(PartialOrder,SetCategory) R : Field members(u) returns a list of the consecutive elements of u. For multisets members gives result with no repetition. See also parts.
 
 - **From**: `HomogeneousAggregate(S)`
 
@@ -1675,14 +1677,14 @@ Operation defined in WSMatrix.
 
 #### `minColIndex` <a id="mincolindex"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L553)\]
 
-minColIndex(m) returns the index of the 'first' column of the array m
+Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(n,R) Col : DirectProductCategory(m,R) minColIndex(m) returns the index of the 'first' column of the array m
 
 - **Signature**: `% -> Integer`
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 #### `minRowIndex` <a id="minrowindex"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L552)\]
 
-minRowIndex(m) returns the index of the 'first' row of the array m
+Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(n,R) Col : DirectProductCategory(m,R) minRowIndex(m) returns the index of the 'first' row of the array m
 
 - **Signature**: `% -> Integer`
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
@@ -1725,14 +1727,14 @@ more?(u, n) tests if u has more than n elements.
 
 #### `mutable?` <a id="mutable"></a>
 
-mutable?(obj) checks whether or not obj is mutable.
+Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 #### `ncols` <a id="ncols"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L557)\]
 
-ncols(m) returns the number of columns in the array m
+Where: C : OrderedSet D : Ring ncols(m) returns the number of columns in the array m
 
 - **Signature**: `% -> NonNegativeInteger`
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
@@ -1741,7 +1743,7 @@ ncols(m) returns the number of columns in the array m
 
 ##### `new` : `(NonNegativeInteger, NonNegativeInteger, R) -> %`
 
-new(m, n, r) is an m-by-n array all of whose entries are r
+Where: R : JLObjectRing new(m, n, r) is an m-by-n array all of whose entries are r
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -1768,7 +1770,7 @@ nothing?(obj) checks whether or not obj is nothing.
 
 #### `nrows` <a id="nrows"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L555)\]
 
-nrows(m) returns the number of rows in the array m
+Where: C : OrderedSet D : Ring nrows(m) returns the number of rows in the array m
 
 - **Signature**: `% -> NonNegativeInteger`
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
@@ -1781,7 +1783,7 @@ nullSpace(m) returns the null space of m as a list of vectors.
 
 ##### `nullSpace` : `% -> List(Col)`
 
-nullSpace(m) returns a basis for the null space of the matrix m. Note: null space is considered as vector space over quotient field of the ring.
+Where: R : Field nullSpace(m) returns a basis for the null space of the matrix m. Note: null space is considered as vector space over quotient field of the ring.
 
 - **From**: `MatrixOperationsCategory(R,Row,Col)`
 
@@ -1805,7 +1807,7 @@ Operation defined in WSMatrix.
 
 ##### `numeric` : `% -> WSExpression`
 
-numeric(expr) returns numerical expr if possible.
+Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -1844,7 +1846,7 @@ parts(m) returns a list of the elements of m in row major order
 
 ##### `parts` : `% -> List(S)`
 
-parts(u) returns a list of the consecutive elements of u. For finite collections, construct(parts(u)) = u.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) parts(u) returns a list of the consecutive elements of u. For finite collections, construct(parts(u)) = u.
 
 - **From**: `HomogeneousAggregate(S)`
 
@@ -1908,7 +1910,7 @@ qelt(agg,i) returns the i-th element. No checks are done at the FriCAS level.
 
 ##### `qelt` : `(%, Integer, Integer) -> R`
 
-qelt(m, i, j) returns the element in the ith row and jth column of the array m NO error check to determine if indices are in proper ranges
+Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(n,R) Col : DirectProductCategory(m,R) qelt(m, i, j) returns the element in the ith row and jth column of the array m NO error check to determine if indices are in proper ranges
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -1918,7 +1920,7 @@ Operation defined in WSMatrix.
 
 #### `qnew` <a id="qnew"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L691)\]
 
-qnew(m, n) is an m-by-n uninitialized array
+Where: VAR : OrderedSet F : Field qnew(m, n) is an m-by-n uninitialized array
 
 - **Signature**: `(NonNegativeInteger, NonNegativeInteger) -> %`
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
@@ -1963,7 +1965,7 @@ qsetelt!(l,i,elem) returns l with i-th element replaced by elem. No checks are d
 
 ##### `qsetelt!` : `(%, Integer, Integer, R) -> R`
 
-qsetelt!(m, i, j, r) sets the element in the ith row and jth column of m to r NO error check to determine if indices are in proper ranges
+Where: Dom : Type Im : Type qsetelt!(m, i, j, r) sets the element in the ith row and jth column of m to r NO error check to determine if indices are in proper ranges
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -1999,7 +2001,7 @@ randomRealMatrix(range,jWSList("{3,3}")$WSLIST(WSINT))@WSMAT(WSREAL)
 
 ##### `rank` : `% -> NonNegativeInteger`
 
-rank(m) returns the rank of the matrix m.
+Where: VAR : OrderedSet F : Field rank(m) returns the rank of the matrix m.
 
 - **From**: `MatrixOperationsCategory(R,Row,Col)`
 
@@ -2009,7 +2011,7 @@ Operation defined in WSMatrix.
 
 #### `removeDuplicates` <a id="removeduplicates"></a>
 
-removeDuplicates(agg) removes duplicate elements.
+Where: S : Type removeDuplicates(agg) removes duplicate elements.
 
 - **Signature**: `% -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -2023,7 +2025,7 @@ replacePart(expr, part) replaces expr using rule(s) expressing position(s).
 
 #### `rest` <a id="rest"></a>
 
-rest(agg) returns agg without the first element.
+Where: S : Type rest(agg) returns agg without the first element.
 
 - **Signature**: `% -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -2032,19 +2034,19 @@ rest(agg) returns agg without the first element.
 
 ##### `reverse` : `% -> %`
 
-reverse(agg) reverses the elements of agg.
+Where: S : Type reverse(agg) reverses the elements of agg.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `reverse` : `(%, WSInteger) -> %`
 
-reverse(agg, lev) reverses the elements of agg at level lev.
+Where: R : NMRing x : Symbol reverse(agg, lev) reverses the elements of agg at level lev.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `reverse` : `(%, WSList(WSInteger)) -> %`
 
-reverse(agg, levels) reverses the elements of agg using levels.
+Where: E : WSObject reverse(agg, levels) reverses the elements of agg using levels.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -2058,7 +2060,7 @@ riffle(agg, elts) riffles (interleaves) element(s) elts inserts them.
 
 ##### `riffle` : `(%, %, %) -> %`
 
-riffle(agg, elts, inds) riffles (interleaves) element(s) elts inserts them. If inds is min, max, n inserts at position min, min+n, min+2n..max.
+Where: E : WSObject riffle(agg, elts, inds) riffles (interleaves) element(s) elts inserts them. If inds is min, max, n inserts at position min, min+n, min+2n..max.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -2070,7 +2072,7 @@ row(mat,i) returns the i-th row.
 
 ##### `row` : `(%, Integer) -> Row`
 
-row(m, i) returns the ith row of m error check to determine if index is in proper ranges
+Where: m : NonNegativeInteger n : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(n,R) Col : DirectProductCategory(m,R) row(m, i) returns the ith row of m error check to determine if index is in proper ranges
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -2108,7 +2110,7 @@ sample yields a value of type %
 
 ##### `scalarMatrix` : `(NonNegativeInteger, R) -> %`
 
-scalarMatrix(n, r) returns an n-by-n matrix with r's on the diagonal and zeroes elsewhere.
+Where: ndim : NonNegativeInteger R : Join(SemiRng,AbelianMonoid) Row : DirectProductCategory(ndim,R) Col : DirectProductCategory(ndim,R) scalarMatrix(n, r) returns an n-by-n matrix with r's on the diagonal and zeroes elsewhere.
 
 - **From**: `MatrixCategory(R,Row,Col)`
 
@@ -2140,7 +2142,7 @@ Operation defined in WSMatrix.
 
 #### `setIntersection` <a id="setintersection"></a>
 
-setIntersection(agg1, agg2) is the intersection set operator.
+Where: S : Type setIntersection(agg1, agg2) is the intersection set operator.
 
 - **Signature**: `(%, %) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -2183,13 +2185,13 @@ setelt!(l,i,elem) returns l with i-th element replaced by elem.
 
 ##### `setelt!` : `(%, Integer, List(Integer), %) -> %`
 
-setelt!(x, row, colList) assigns to an 1-by-n selection of the array, where n = # colList.
+Where: E : WSObject setelt!(x, row, colList) assigns to an 1-by-n selection of the array, where n = # colList.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `setelt!` : `(%, Integer, List(Segment(Integer)), %) -> %`
 
-setelt!(x, row, ls2) is equivalent to setelt!(x, row, l2) where l2 is obtained by appending expansions of elements of ls2, but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) setelt!(x, row, ls2) is equivalent to setelt!(x, row, l2) where l2 is obtained by appending expansions of elements of ls2, but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -2201,55 +2203,55 @@ setelt!(x, rowList, col) assigns to an m-by-1 selection of the array, where m = 
 
 ##### `setelt!` : `(%, List(Integer), List(Integer), %) -> %`
 
-setelt!(x, rowList, colList, y) destructively alters the array x. If y is m-by-n, rowList = [i<1>, i<2>, ..., i<m>] and colList = [j<1>, j<2>, ..., j<n>], then x(i<k>, j<l>) is set to y(k, l) for k = 1, ..., m and l = 1, ..., n.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) setelt!(x, rowList, colList, y) destructively alters the array x. If y is m-by-n, rowList = [i<1>, i<2>, ..., i<m>] and colList = [j<1>, j<2>, ..., j<n>], then x(i<k>, j<l>) is set to y(k, l) for k = 1, ..., m and l = 1, ..., n.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `setelt!` : `(%, List(Integer), Segment(Integer), %) -> %`
 
-setelt!(x, l1, s2) is equivalent to setelt!(x, l1, expand(s2)) but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) setelt!(x, l1, s2) is equivalent to setelt!(x, l1, expand(s2)) but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `setelt!` : `(%, List(Segment(Integer)), Integer, %) -> %`
 
-setelt!(x, ls1, col) is equivalent to setelt!(x, l1, col) where l1 is obtained by appending expansions of elements of ls1, but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) setelt!(x, ls1, col) is equivalent to setelt!(x, l1, col) where l1 is obtained by appending expansions of elements of ls1, but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `setelt!` : `(%, List(Segment(Integer)), List(Segment(Integer)), %) -> %`
 
-setelt!(x, ls1, ls1) is equivalent to setelt!(x, l1, l2) where li is obtained by appending expansions of elements of lsi, but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) setelt!(x, ls1, ls1) is equivalent to setelt!(x, l1, l2) where li is obtained by appending expansions of elements of lsi, but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `setelt!` : `(%, List(Segment(Integer)), Segment(Integer), %) -> %`
 
-setelt!(x, ls1, s2) is equivalent to setelt!(x, l1, l2) where li is obtained by appending expansions of elements of lsi, but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) setelt!(x, ls1, s2) is equivalent to setelt!(x, l1, l2) where li is obtained by appending expansions of elements of lsi, but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `setelt!` : `(%, Segment(Integer), List(Integer), %) -> %`
 
-setelt!(x, s1, l2) is equivalent to setelt!(x, expand(s1), l2) but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) setelt!(x, s1, l2) is equivalent to setelt!(x, expand(s1), l2) but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `setelt!` : `(%, Segment(Integer), List(Segment(Integer)), %) -> %`
 
-setelt!(x, s1, ls2) is equivalent to setelt!(x, l1, l2) where li is obtained by appending expansions of elements of lsi, but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) setelt!(x, s1, ls2) is equivalent to setelt!(x, l1, l2) where li is obtained by appending expansions of elements of lsi, but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `setelt!` : `(%, Segment(Integer), Segment(Integer), %) -> %`
 
-setelt!(x, s1, s2) is equivalent to setelt!(x, expand(s1), expand(s2)) but should be more convenient and more efficient.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) setelt!(x, s1, s2) is equivalent to setelt!(x, expand(s1), expand(s2)) but should be more convenient and more efficient.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 ##### `setelt!` : `(%, Integer, Integer, R) -> R`
 
-setelt!(m, i, j, r) sets the element in the ith row and jth column of m to r error check to determine if indices are in proper ranges
+Where: Dom : Type Im : Type setelt!(m, i, j, r) sets the element in the ith row and jth column of m to r error check to determine if indices are in proper ranges
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -2289,14 +2291,14 @@ Operation defined in WSMatrix.
 
 #### `sort` <a id="sort"></a>
 
-sort(agg) returns agg in sorted order. For complex numbers, sorts them by their real part first.
+Where: S : Type sort(agg) returns agg in sorted order. For complex numbers, sorts them by their real part first.
 
 - **Signature**: `% -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `sorted?` <a id="sorted"></a>
 
-sorted?(agg) checks whether agg is sorted or not.
+Where: S : Type sorted?(agg) checks whether agg is sorted or not.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -2316,7 +2318,7 @@ squareTop(m) returns an n-by-n array consisting of the first n rows of the m-by-
 
 #### `string` <a id="string"></a>
 
-string(jt) returns the string representation of jt.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) returns the string representation of jt.
 
 - **Signature**: `% -> String`
 - **From**: [`JLType`](JLType.md)
@@ -2374,7 +2376,9 @@ take(l,i) returns the first i elements.
 
 ##### `take` : `(%, WSList(WSInteger)) -> %`
 
-Operation defined in WSMatrix.
+Where: E : WSObject take(l,i) returns the first i elements.
+
+- **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `toString` <a id="tostring"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsagg.spad#L499)\]
 
@@ -2414,7 +2418,7 @@ transpose(m) returns the transposition of m.
 
 ##### `transpose` : `Row -> %`
 
-transpose(r) converts the row r to a row matrix.
+Where: minix : Integer dim : NonNegativeInteger R : CommutativeRing transpose(r) converts the row r to a row matrix.
 
 - **From**: `MatrixCategory(R,Row,Col)`
 
@@ -2424,7 +2428,7 @@ Operation defined in WSMatrix.
 
 #### `union` <a id="union"></a>
 
-union(agg1, agg2) is the union set operator. Elements are sorted on output.
+Where: S : SetCategory union(agg1, agg2) is the union set operator. Elements are sorted on output.
 
 - **Signature**: `(%, %) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -2439,7 +2443,7 @@ vertConcat(x, y) vertically concatenates two arrays with an equal number of colu
 
 ##### `vertConcat` : `List(%) -> %`
 
-vertConcat(l) vertically concatenates all members of l Error: if the arrays do not have the same number of columns.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) vertConcat(l) vertically concatenates all members of l Error: if the arrays do not have the same number of columns.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
@@ -2453,13 +2457,13 @@ vertSplit(a, [n1, ..., ni]) splits a into arrays having n1, ..., ni rows. Error:
 
 ##### `vertSplit` : `(%, PositiveInteger) -> List(%)`
 
-vertSplit(a, n) splits a into n arrays of equal size row wise. Error: if number of rows of a is not divisible by n.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) vertSplit(a, n) splits a into n arrays of equal size row wise. Error: if number of rows of a is not divisible by n.
 
 - **From**: `TwoDimensionalArrayCategory(R,Row,Col)`
 
 #### `zero` <a id="zero"></a>
 
-zero(m, n) returns an m-by-n zero matrix.
+Where: R : Type zero(m, n) returns an m-by-n zero matrix.
 
 - **Signature**: `(NonNegativeInteger, NonNegativeInteger) -> %`
 - **From**: `MatrixCategory(R,Row,Col)`

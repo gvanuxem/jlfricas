@@ -139,7 +139,7 @@ Julia WS real numbers using the MathLink Julia package.
 | [`*`](#op-mul) | Operation defined in WSReal |
 | [`+`](#op-add) | Operation defined in WSReal |
 | [`/`](#op-div) | Operation defined in WSReal |
-| [`0`](#0) | 0 is a distinguished element, in AbelianMonoid it is the additive identity element, in Mag... |
+| [`0`](#0) | Where: R : SetCategory 0 is a distinguished element, in AbelianMonoid it is the additive i... |
 | [`1`](#1) | 1 returns the unit element, denoted by 1. |
 | [`<`](#op-lt) | Operation defined in WSReal |
 | [`<=`](#op-le) | Operation defined in WSReal |
@@ -147,7 +147,7 @@ Julia WS real numbers using the MathLink Julia package.
 | [`>=`](#op-ge) | Operation defined in WSReal |
 | [`Chi`](#chi) | Chi(x) returns the hyperbolic cosine integral of x, the integral of cosh(x) / x dx. |
 | [`Ci`](#ci) | Ci(x) returns the cosine integral of x, the integral of cos(x) / x dx. |
-| [`D`](#d) | D(x) returns the derivative of x. This function is a simple differential operator where no... |
+| [`D`](#d) | Where: A : Ring D(x) returns the derivative of x. This function is a simple differential o... |
 | [`Ei`](#ei) | Ei(x) returns the exponential integral of x, the integral of exp(x)/x dx. |
 | [`Shi`](#shi) | Shi(x) returns the hyperbolic sine integral of x, the integral of sinh(x) / x dx. |
 | [`Si`](#si) | Si(x) returns the sine integral of x, the integral of sin(x) / x dx. |
@@ -169,15 +169,15 @@ Julia WS real numbers using the MathLink Julia package.
 | [`associator`](#associator) | associator(a, b, c) returns (a*b)*c-a*(b*c). |
 | [`atan`](#atan) | atan(x,y) computes the arc tangent of y/x. |
 | [`atanh`](#atanh) | atanh(x) returns the hyperbolic arc-tangent of x. |
-| [`base`](#base) | base() returns the base of the exponent from FloatingPointSystem. |
+| [`base`](#base) | Where: S : SetCategory base() returns the base of the exponent from FloatingPointSystem. |
 | [`bits`](#bits) | bits() returns ceiling's precision in bits. |
 | [`ceiling`](#ceiling) | ceiling x returns the small integer >= x. |
 | [`characteristic`](#characteristic) | characteristic() returns the characteristic of the ring. |
 | [`coerce`](#coerce) | coerce(r) coerces r to a DoubleFloat. |
-| [`commutator`](#commutator) | commutator(a, b) returns a*b-b*a. |
-| [`convert`](#convert) | convert(a) transforms a into an element of S. |
-| [`cos`](#cos) | cos(x) returns the cosine of x. |
-| [`cosh`](#cosh) | cosh(x) returns the hyperbolic cosine of x. |
+| [`commutator`](#commutator) | Where: JB : JetBundleCategory D : JetBundleFunctionCategory(JB) commutator(a, b) returns a... |
+| [`convert`](#convert) | Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S. |
+| [`cos`](#cos) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
+| [`cosh`](#cosh) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
 | [`cot`](#cot) | cot(x) returns the cotangent of x. |
 | [`coth`](#coth) | coth(x) returns the hyperbolic cotangent of x. |
 | [`csc`](#csc) | csc(x) returns the cosecant of x. |
@@ -188,24 +188,24 @@ Julia WS real numbers using the MathLink Julia package.
 | [`divide`](#divide) | divide(x, y) divides x by y producing a record containing a quotient and remainder, where ... |
 | [`erf`](#erf) | erf(x) computes the error function of x. |
 | [`erfc`](#erfc) | erfc(x) computes the complementary error function of x. |
-| [`erfi`](#erfi) | erfi(x) denotes -%i*erf(%i*x) |
+| [`erfi`](#erfi) | Where: Options : JLObjDict erfi(x) denotes -%i*erf(%i*x) |
 | [`euclideanSize`](#euclideansize) | euclideanSize(x) returns the euclidean size of the element x. Error: if x is zero. |
 | [`exp`](#exp) | exp() returns the WSAPReal ℯ (%e or exp(1)). |
-| [`exponent`](#exponent) | exponent(x) returns the exponent from FloatingPointSystem part of x. |
+| [`exponent`](#exponent) | Where: n : PositiveInteger g : Symbol exponent(x) returns the exponent from FloatingPointS... |
 | [`expressIdealMember`](#expressidealmember) | expressIdealMember([f1, ..., fn], h) returns a representation of h as a linear combination... |
 | [`exquo`](#exquo) | exquo(a, b) either returns an element c such that c*b=a or "failed" if no such element can... |
 | [`extendedEuclidean`](#extendedeuclidean) | extendedEuclidean(x, y) returns a record rec where rec.coef1*x+rec.coef2*y = rec.generator... |
-| [`factor`](#factor) | factor(x) returns the factorization of x into irreducibles. |
+| [`factor`](#factor) | Where: R : Join(NMRing,IntegralDomain) factor(x) returns the factorization of x into irred... |
 | [`float`](#float) | float(a, e) returns a * base() ^ e. |
 | [`floor`](#floor) | floor x returns the largest integer <= x. |
-| [`fractionPart`](#fractionpart) | fractionPart x returns the fractional part of x. |
+| [`fractionPart`](#fractionpart) | Where: S : IntegralDomain fractionPart x returns the fractional part of x. |
 | [`fresnelC`](#fresnelc) | fresnelC(x) is the Fresnel integral C, defined by C(x) = integrate(cos(%pi*t^2/2), t=0..x) |
 | [`fresnelS`](#fresnels) | fresnelS(x) is the Fresnel integral S, defined by S(x) = integrate(sin(%pi*t^2/2), t=0..x) |
 | [`gcd`](#gcd) | gcd(x, y) returns the greatest common divisor of x and y. |
 | [`gcdPolynomial`](#gcdpolynomial) | gcdPolynomial(p, q) returns the greatest common divisor (gcd) of univariate polynomials ov... |
 | [`integerPart`](#integerpart) | integerPart(x) returns the integer part of x. |
 | [`integral`](#integral) | integral(f, x = a..b) returns the formal definite integral of f dx for x between a and b. |
-| [`inv`](#inv) | inv x returns the multiplicative inverse of x. Error: if x is 0. |
+| [`inv`](#inv) | Where: R : OrderedAbelianSemiGroup inv x returns the multiplicative inverse of x. Error: i... |
 | [`jWSInterpret`](#jwsinterpret) | jWSInterpret(form) interprets form. |
 | [`jWSReal`](#jwsreal) | jWSReal(z) coerces z to a WSReal. |
 | [`jlAbout`](#jlabout) | jlAbout(obj) displays Julia information about obj if you have About.jl installed in Julia. |
@@ -229,14 +229,14 @@ Julia WS real numbers using the MathLink Julia package.
 | [`jlText`](#jltext) | jlText(obj, mimest) returns the text representation of obj as a list of String lines with ... |
 | [`jlType`](#jltype) | jlType(obj) returns the Julia type of obj. |
 | [`jlWSApply`](#jlwsapply) | jlWSApply(sym, x) creates an unevaluated Wolfram expression sym[x]. |
-| [`jlWSEval`](#jlwseval) | jlWSEval(func, x) evaluates the Wolfram function func on x. |
+| [`jlWSEval`](#jlwseval) | Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x. |
 | [`jlimref`](#jlimref) | jlimref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia im... |
 | [`jlref`](#jlref) | jlref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia muta... |
 | [`latex`](#latex) | latex(s) returns a LaTeX-printable output representation of s. |
 | [`lcm`](#lcm) | lcm(x, y) returns the least common multiple of x and y. |
 | [`lcmCoef`](#lcmcoef) | lcmCoef(c1, c2) computes (llcm_res, coeff1, coeff2) such that llcm_res is least left commo... |
 | [`leftPower`](#leftpower) | leftPower(a, n) returns the n-th left power of a, leftPower(a, n) := a * leftPower(a, n-1)... |
-| [`leftRecip`](#leftrecip) | leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an elem... |
+| [`leftRecip`](#leftrecip) | Where: R : CommutativeRing leftRecip(a) returns an element, which is a left inverse of a, ... |
 | [`li`](#li) | li(x) returns the logarithmic integral of x, the integral of dx / log(x). |
 | [`log`](#log) | log(x) returns the natural logarithm of x. When evaluated into some subset of the complex ... |
 | [`log10`](#log10) | log10(x) computes the logarithm of x in base 10. |
@@ -246,56 +246,56 @@ Julia WS real numbers using the MathLink Julia package.
 | [`min`](#min) | min() returns the minimum floating point number. |
 | [`missing?`](#missing) | missing?(obj) checks whether or not obj is missing. |
 | [`multiEuclidean`](#multieuclidean) | multiEuclidean([f1, ..., fn], z) returns a list of coefficients [a1, ..., an] such that z ... |
-| [`mutable?`](#mutable) | mutable?(obj) checks whether or not obj is mutable. |
-| [`negative?`](#negative) | negative?(x) tests whether x is strictly less than 0. |
-| [`norm`](#norm) | norm x returns the same as absolute value. |
+| [`mutable?`](#mutable) | Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable. |
+| [`negative?`](#negative) | Where: R : OrderedAbelianSemiGroup negative?(x) tests whether x is strictly less than 0. |
+| [`norm`](#norm) | Where: p : PositiveInteger norm x returns the same as absolute value. |
 | [`nothing?`](#nothing) | nothing?(obj) checks whether or not obj is nothing. |
 | [`nthRoot`](#nthroot) | nthRoot(x, n) returns the nth root of x. |
-| [`numeric`](#numeric) | numeric(expr) returns numerical expr if possible. |
+| [`numeric`](#numeric) | Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible. |
 | [`numeric?`](#numeric) | numeric?(x) checks whether or not x is or would yield a number. |
 | [`one?`](#one) | one?(a) tests whether a is the unit 1. |
 | [`opposite?`](#opposite) | opposite?(x,y) holds if the sum of x and y is 0. |
 | [`order`](#order) | order x is the order of magnitude of x. Note: base ^ order x <= \|x\| < base ^ (1 + order x)... |
-| [`patternMatch`](#patternmatch) | patternMatch(expr, pat, res) matches the pattern pat to the expression expr. res contains ... |
+| [`patternMatch`](#patternmatch) | Where: R : SetCategory S : Join(PatternMatchable(R),CommutativeRing) CS : ComplexCategory(... |
 | [`pi`](#pi) | pi() returns the constant pi. |
 | [`plenaryPower`](#plenarypower) | plenaryPower(a, n) is recursively defined to be plenaryPower(a, n-1)*plenaryPower(a, n-1) ... |
-| [`positive?`](#positive) | positive?(x) tests whether x is strictly greater than 0. |
-| [`precision`](#precision) | precision() returns the precision in digits base. |
+| [`positive?`](#positive) | Where: R : OrderedAbelianSemiGroup positive?(x) tests whether x is strictly greater than 0... |
+| [`precision`](#precision) | Where: p : Integer precision() returns the precision in digits base. |
 | [`prime?`](#prime) | prime?(x) tests if x can never be written as the product of two non-units of the ring, x i... |
 | [`principalIdeal`](#principalideal) | principalIdeal([f1, ..., fn]) returns a record whose generator component is a generator of... |
 | [`quo`](#quo) | x quo y is the same as divide(x, y).quotient. See divide from EuclideanDomain. |
 | [`rationalApproximation`](#rationalapproximation) | rationalApproximation(x) tries to find a rational approximation of x. Error if x can not b... |
-| [`recip`](#recip) | recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if... |
+| [`recip`](#recip) | Where: R : CommutativeRing recip(a) returns an element, which is both a left and a right i... |
 | [`rem`](#rem) | x rem y is the same as divide(x, y).remainder. See divide from EuclideanDomain. |
 | [`retract`](#retract) | retract(a) transforms a into an element of S if possible. Error: if a cannot be made into ... |
 | [`retractIfCan`](#retractifcan) | retractIfCan(a) transforms a into an element of S if possible. Returns "failed" if a canno... |
 | [`rightPower`](#rightpower) | rightPower(a, n) returns the n-th right power of a, rightPower(a, n) := rightPower(a, n-1)... |
-| [`rightRecip`](#rightrecip) | rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an el... |
+| [`rightRecip`](#rightrecip) | Where: R : CommutativeRing rightRecip(a) returns an element, which is a right inverse of a... |
 | [`round`](#round) | round x computes the integer closest to x. |
-| [`sample`](#sample) | sample yields a value of type % |
+| [`sample`](#sample) | Where: minix : Integer dim : NonNegativeInteger R : CommutativeRing sample yields a value ... |
 | [`sec`](#sec) | sec(x) returns the secant of x. |
 | [`sech`](#sech) | sech(x) returns the hyperbolic secant of x. |
-| [`sign`](#sign) | sign(x) is 1 if x is positive, -1 if x is negative, 0 if x equals 0. |
-| [`sin`](#sin) | sin(x) returns the sine of x. |
+| [`sign`](#sign) | Where: R : WSNumber sign(x) is 1 if x is positive, -1 if x is negative, 0 if x equals 0. |
+| [`sin`](#sin) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
 | [`sinc`](#sinc) | sinc(x) computes the unnormalized sinc of x, sin(x)/x. |
-| [`sinh`](#sinh) | sinh(x) returns the hyperbolic sine of x. |
+| [`sinh`](#sinh) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
 | [`sizeLess?`](#sizeless) | sizeLess?(x, y) tests whether x is strictly smaller than y with respect to the euclideanSi... |
 | [`smaller?`](#smaller) | smaller?(x, y) is a strict ordering on depending on representatives of elements of the set... |
-| [`sqrt`](#sqrt) | sqrt(x) returns the square root of x. The branch cut lies along the negative real axis, co... |
-| [`squareFree`](#squarefree) | squareFree(x) returns the square-free factorization of x such that the factors are pairwis... |
-| [`squareFreePart`](#squarefreepart) | squareFreePart(x) returns a product of prime factors of x each taken with multiplicity one... |
-| [`string`](#string) | string(jt) returns the string representation of jt. |
+| [`sqrt`](#sqrt) | Where: p : PositiveInteger sqrt(x) returns the square root of x. The branch cut lies along... |
+| [`squareFree`](#squarefree) | Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squ... |
+| [`squareFreePart`](#squarefreepart) | Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squ... |
+| [`string`](#string) | Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) ... |
 | [`subtractIfCan`](#subtractifcan) | subtractIfCan(x, y) returns an element z such that z+y=x or "failed" if no such element ex... |
-| [`tan`](#tan) | tan(x) returns the tangent of x. |
-| [`tanh`](#tanh) | tanh(x) returns the hyperbolic tangent of x. |
+| [`tan`](#tan) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
+| [`tanh`](#tanh) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
 | [`toString`](#tostring) | toString(x) returns the string representation of x. |
 | [`truncate`](#truncate) | truncate x returns the integer between x and 0 closest to x. |
-| [`unit?`](#unit) | unit?(x) tests whether x is a unit, is invertible. |
+| [`unit?`](#unit) | Where: R : OrderedAbelianSemiGroup unit?(x) tests whether x is a unit, is invertible. |
 | [`unitCanonical`](#unitcanonical) | unitCanonical(x) returns unitNormal(x).canonical. |
 | [`unitNormal`](#unitnormal) | unitNormal(x) tries to choose a canonical element from the associate class of x. The attri... |
 | [`urand01`](#urand01) | urand01() returns a uniformly distributed random number in the range 0..1. |
-| [`wholePart`](#wholepart) | wholePart x returns the integer part of x. |
-| [`zero?`](#zero) | zero?(x) tests if x is equal to 0. |
+| [`wholePart`](#wholepart) | Where: S : IntegralDomain wholePart x returns the integer part of x. |
+| [`zero?`](#zero) | Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCat... |
 | [`~=`](#op-neq) | Operation defined in WSReal |
 
 ### Detailed Documentation
@@ -348,7 +348,7 @@ Operation defined in WSReal.
 
 #### `0` <a id="0"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L630)\]
 
-0 is a distinguished element, in AbelianMonoid it is the additive identity element, in MagmaWithZero it is multiplicative zero.
+Where: R : SetCategory 0 is a distinguished element, in AbelianMonoid it is the additive identity element, in MagmaWithZero it is multiplicative zero.
 
 - **Signature**: `() -> %`
 - **From**: `SetWithZero`
@@ -402,13 +402,13 @@ Ci(x) returns the cosine integral of x, the integral of cos(x) / x dx.
 
 ##### `D` : `% -> %`
 
-D(x) returns the derivative of x. This function is a simple differential operator where no variable needs to be specified.
+Where: A : Ring D(x) returns the derivative of x. This function is a simple differential operator where no variable needs to be specified.
 
 - **From**: `DifferentialRing`
 
 ##### `D` : `(%, NonNegativeInteger) -> %`
 
-D(x, n) returns the n-th derivative of x.
+Where: R : Ring D(x, n) returns the n-th derivative of x.
 
 - **From**: `DifferentialRing`
 
@@ -581,7 +581,7 @@ atanh(x) returns the hyperbolic arc-tangent of x.
 
 #### `base` <a id="base"></a>
 
-base() returns the base of the exponent from FloatingPointSystem.
+Where: S : SetCategory base() returns the base of the exponent from FloatingPointSystem.
 
 - **Signature**: `() -> PositiveInteger`
 - **From**: `FloatingPointSystem`
@@ -650,37 +650,37 @@ coerce(x) converts x to a WSReal.
 
 ##### `coerce` : `R -> %`
 
-coerce(r) maps the ring element r to a member of the algebra.
+Where: R : Ring VarSet : OrderedSet E : OrderedAbelianMonoidSup P : PolynomialCategory(R,E,VarSet) vl : List(VarSet) wl : List(NonNegativeInteger) wtlevel : NonNegativeInteger coerce(r) maps the ring element r to a member of the algebra.
 
 - **From**: `Algebra(R)`
 
 ##### `coerce` : `S -> %`
 
-coerce(a) transforms a into an element of %.
+Where: R : Ring coerce(a) transforms a into an element of %.
 
 - **From**: `CoercibleFrom(S)`
 
 ##### `coerce` : `Integer -> %`
 
-coerce(n) coerces the integer n to an element of the ring.
+Where: R : NMRing coerce(n) coerces the integer n to an element of the ring.
 
 - **From**: `NonAssociativeRing`
 
 ##### `coerce` : `% -> S`
 
-coerce(a) transforms a into an element of S.
+Where: Kernels : SetCategory R : PartialDifferentialRing(Kernels) var : Kernels coerce(a) transforms a into an element of S.
 
 - **From**: `CoercibleTo(S)`
 
 ##### `coerce` : `% -> JLObject`
 
-coerce(obj) coerces obj to JLObject. Convenience function.
+Where: R : JLObjectRing coerce(obj) coerces obj to JLObject. Convenience function.
 
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 ##### `coerce` : `% -> WSExpression`
 
-coerce(expr) returns the WSExpression representation of expr.
+Where: S : Type coerce(expr) returns the WSExpression representation of expr.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -698,7 +698,7 @@ Operation defined in WSReal.
 
 #### `commutator` <a id="commutator"></a>
 
-commutator(a, b) returns a*b-b*a.
+Where: JB : JetBundleCategory D : JetBundleFunctionCategory(JB) commutator(a, b) returns a*b-b*a.
 
 - **Signature**: `(%, %) -> %`
 - **From**: `NonAssociativeRng`
@@ -707,7 +707,7 @@ commutator(a, b) returns a*b-b*a.
 
 ##### `convert` : `% -> S`
 
-convert(a) transforms a into an element of S.
+Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S.
 
 - **From**: `ConvertibleTo(S)`
 
@@ -729,14 +729,14 @@ Operation defined in WSReal.
 
 #### `cos` <a id="cos"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L715)\]
 
-cos(x) returns the cosine of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory cos(x) returns the cosine of x.
 
 - **Signature**: `% -> %`
 - **From**: `TrigonometricFunctionCategory`
 
 #### `cosh` <a id="cosh"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L740)\]
 
-cosh(x) returns the hyperbolic cosine of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory cosh(x) returns the hyperbolic cosine of x.
 
 - **Signature**: `% -> %`
 - **From**: `HyperbolicFunctionCategory`
@@ -779,7 +779,7 @@ differentiate(x) returns the derivative of x. This function is a simple differen
 
 ##### `differentiate` : `(%, NonNegativeInteger) -> %`
 
-differentiate(x, n) returns the n-th derivative of x.
+Where: R : Join(NMCommutativeRing,IntegralDomain) differentiate(x, n) returns the n-th derivative of x.
 
 - **From**: `DifferentialRing`
 
@@ -819,7 +819,7 @@ erf(x) computes the error function of x.
 
 ##### `erf` : `% -> %`
 
-erf(x) returns the error function of x, 2 / sqrt(%pi) times the integral of exp(-x^2) dx.
+Where: Options : JLObjDict erf(x) returns the error function of x, 2 / sqrt(%pi) times the integral of exp(-x^2) dx.
 
 - **From**: `LiouvillianFunctionCategory`
 
@@ -831,7 +831,7 @@ erfc(x) computes the complementary error function of x.
 
 #### `erfi` <a id="erfi"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L768)\]
 
-erfi(x) denotes -%i*erf(%i*x)
+Where: Options : JLObjDict erfi(x) denotes -%i*erf(%i*x)
 
 - **Signature**: `% -> %`
 - **From**: `LiouvillianFunctionCategory`
@@ -857,7 +857,7 @@ exp(x) returns %e to the power x.
 
 #### `exponent` <a id="exponent"></a>
 
-exponent(x) returns the exponent from FloatingPointSystem part of x.
+Where: n : PositiveInteger g : Symbol exponent(x) returns the exponent from FloatingPointSystem part of x.
 
 - **Signature**: `% -> Integer`
 - **From**: `FloatingPointSystem`
@@ -892,7 +892,7 @@ extendedEuclidean(x, y, z) either returns a record rec where rec.coef1*x+rec.coe
 
 #### `factor` <a id="factor"></a>
 
-factor(x) returns the factorization of x into irreducibles.
+Where: R : Join(NMRing,IntegralDomain) factor(x) returns the factorization of x into irreducibles.
 
 - **Signature**: `% -> Factored(%)`
 - **From**: `UniqueFactorizationDomain`
@@ -920,7 +920,7 @@ floor x returns the largest integer <= x.
 
 #### `fractionPart` <a id="fractionpart"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L684)\]
 
-fractionPart x returns the fractional part of x.
+Where: S : IntegralDomain fractionPart x returns the fractional part of x.
 
 - **Signature**: `% -> %`
 - **From**: `RealNumberSystem`
@@ -982,7 +982,7 @@ integral(f, x) returns the formal integral of f dx.
 
 #### `inv` <a id="inv"></a>
 
-inv x returns the multiplicative inverse of x. Error: if x is 0.
+Where: R : OrderedAbelianSemiGroup inv x returns the multiplicative inverse of x. Error: if x is 0.
 
 - **Signature**: `% -> %`
 - **From**: `DivisionRing`
@@ -1265,7 +1265,7 @@ jlWSApply(sym, list) creates an unevaluated Wolfram expression sym[list...].
 
 ##### `jlWSEval` : `(String, %) -> WSExpression`
 
-jlWSEval(func, x) evaluates the Wolfram function func on x.
+Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -1357,7 +1357,7 @@ leftPower(a, n) returns the n-th left power of a, leftPower(a, n) := a * leftPow
 
 #### `leftRecip` <a id="leftrecip"></a>
 
-leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
@@ -1447,21 +1447,21 @@ multiEuclidean([f1, ..., fn], z) returns a list of coefficients [a1, ..., an] su
 
 #### `mutable?` <a id="mutable"></a>
 
-mutable?(obj) checks whether or not obj is mutable.
+Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 #### `negative?` <a id="negative"></a>
 
-negative?(x) tests whether x is strictly less than 0.
+Where: R : OrderedAbelianSemiGroup negative?(x) tests whether x is strictly less than 0.
 
 - **Signature**: `% -> Boolean`
 - **From**: `OrderedSet`
 
 #### `norm` <a id="norm"></a>
 
-norm x returns the same as absolute value.
+Where: p : PositiveInteger norm x returns the same as absolute value.
 
 - **Signature**: `% -> %`
 - **From**: `RealNumberSystem`
@@ -1484,7 +1484,7 @@ nthRoot(x, n) returns the nth root of x.
 
 ##### `numeric` : `% -> WSExpression`
 
-numeric(expr) returns numerical expr if possible.
+Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -1526,7 +1526,7 @@ order x is the order of magnitude of x. Note: base ^ order x <= |x| < base ^ (1 
 
 ##### `patternMatch` : `(%, Pattern(S), PatternMatchResult(S,%)) -> PatternMatchResult(S,%)`
 
-patternMatch(expr, pat, res) matches the pattern pat to the expression expr. res contains the variables of pat which are already matched and their matches (necessary for recursion). Initially, res is just the result of new which is an empty list of matches.
+Where: R : SetCategory S : Join(PatternMatchable(R),CommutativeRing) CS : ComplexCategory(S) patternMatch(expr, pat, res) matches the pattern pat to the expression expr. res contains the variables of pat which are already matched and their matches (necessary for recursion). Initially, res is just the result of new which is an empty list of matches.
 
 - **From**: `PatternMatchable(S)`
 
@@ -1550,7 +1550,7 @@ plenaryPower(a, n) is recursively defined to be plenaryPower(a, n-1)*plenaryPowe
 
 #### `positive?` <a id="positive"></a>
 
-positive?(x) tests whether x is strictly greater than 0.
+Where: R : OrderedAbelianSemiGroup positive?(x) tests whether x is strictly greater than 0.
 
 - **Signature**: `% -> Boolean`
 - **From**: `OrderedSet`
@@ -1559,7 +1559,7 @@ positive?(x) tests whether x is strictly greater than 0.
 
 ##### `precision` : `() -> PositiveInteger`
 
-precision() returns the precision in digits base.
+Where: p : Integer precision() returns the precision in digits base.
 
 - **From**: `FloatingPointSystem`
 
@@ -1602,7 +1602,7 @@ rationalApproximation(x, dx) returns a rational approximation of x within tolera
 
 #### `recip` <a id="recip"></a>
 
-recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
@@ -1662,7 +1662,7 @@ rightPower(a, n) returns the n-th right power of a, rightPower(a, n) := rightPow
 
 #### `rightRecip` <a id="rightrecip"></a>
 
-rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
@@ -1676,7 +1676,7 @@ round x computes the integer closest to x.
 
 #### `sample` <a id="sample"></a>
 
-sample yields a value of type %
+Where: minix : Integer dim : NonNegativeInteger R : CommutativeRing sample yields a value of type %
 
 - **Signature**: `() -> %`
 - **From**: `MagmaWithUnit`
@@ -1697,14 +1697,14 @@ sech(x) returns the hyperbolic secant of x.
 
 #### `sign` <a id="sign"></a>
 
-sign(x) is 1 if x is positive, -1 if x is negative, 0 if x equals 0.
+Where: R : WSNumber sign(x) is 1 if x is positive, -1 if x is negative, 0 if x equals 0.
 
 - **Signature**: `% -> Integer`
 - **From**: `OrderedSet`
 
 #### `sin` <a id="sin"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L714)\]
 
-sin(x) returns the sine of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory sin(x) returns the sine of x.
 
 - **Signature**: `% -> %`
 - **From**: `TrigonometricFunctionCategory`
@@ -1717,7 +1717,7 @@ sinc(x) computes the unnormalized sinc of x, sin(x)/x.
 
 #### `sinh` <a id="sinh"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L739)\]
 
-sinh(x) returns the hyperbolic sine of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory sinh(x) returns the hyperbolic sine of x.
 
 - **Signature**: `% -> %`
 - **From**: `HyperbolicFunctionCategory`
@@ -1738,28 +1738,28 @@ smaller?(x, y) is a strict ordering on depending on representatives of elements 
 
 #### `sqrt` <a id="sqrt"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L698)\]
 
-sqrt(x) returns the square root of x. The branch cut lies along the negative real axis, continuous with quadrant II.
+Where: p : PositiveInteger sqrt(x) returns the square root of x. The branch cut lies along the negative real axis, continuous with quadrant II.
 
 - **Signature**: `% -> %`
 - **From**: `RadicalCategory`
 
 #### `squareFree` <a id="squarefree"></a>
 
-squareFree(x) returns the square-free factorization of x such that the factors are pairwise relatively prime and each has multiple prime factors.
+Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squareFree(x) returns the square-free factorization of x such that the factors are pairwise relatively prime and each has multiple prime factors.
 
 - **Signature**: `% -> Factored(%)`
 - **From**: `UniqueFactorizationDomain`
 
 #### `squareFreePart` <a id="squarefreepart"></a>
 
-squareFreePart(x) returns a product of prime factors of x each taken with multiplicity one.
+Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squareFreePart(x) returns a product of prime factors of x each taken with multiplicity one.
 
 - **Signature**: `% -> %`
 - **From**: `UniqueFactorizationDomain`
 
 #### `string` <a id="string"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L1063)\]
 
-string(jt) returns the string representation of jt.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) returns the string representation of jt.
 
 - **Signature**: `% -> String`
 - **From**: [`JLType`](JLType.md)
@@ -1773,14 +1773,14 @@ subtractIfCan(x, y) returns an element z such that z+y=x or "failed" if no such 
 
 #### `tan` <a id="tan"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L716)\]
 
-tan(x) returns the tangent of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory tan(x) returns the tangent of x.
 
 - **Signature**: `% -> %`
 - **From**: `TrigonometricFunctionCategory`
 
 #### `tanh` <a id="tanh"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L741)\]
 
-tanh(x) returns the hyperbolic tangent of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory tanh(x) returns the hyperbolic tangent of x.
 
 - **Signature**: `% -> %`
 - **From**: `HyperbolicFunctionCategory`
@@ -1808,7 +1808,7 @@ truncate x returns the integer between x and 0 closest to x.
 
 #### `unit?` <a id="unit"></a>
 
-unit?(x) tests whether x is a unit, is invertible.
+Where: R : OrderedAbelianSemiGroup unit?(x) tests whether x is a unit, is invertible.
 
 - **Signature**: `% -> Boolean`
 - **From**: `EntireRing`
@@ -1835,14 +1835,14 @@ urand01() returns a uniformly distributed random number in the range 0..1.
 
 #### `wholePart` <a id="wholepart"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L683)\]
 
-wholePart x returns the integer part of x.
+Where: S : IntegralDomain wholePart x returns the integer part of x.
 
 - **Signature**: `% -> Integer`
 - **From**: `RealNumberSystem`
 
 #### `zero?` <a id="zero"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L702)\]
 
-zero?(x) tests if x is equal to 0.
+Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCategory(F,Expon,VarSet) zero?(x) tests if x is equal to 0.
 
 - **Signature**: `% -> Boolean`
 - **From**: `SetWithZero`

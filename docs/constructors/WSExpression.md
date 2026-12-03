@@ -448,11 +448,11 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 
 | Operation | Summary |
 | :--- | :--- |
-| [`#`](#op-hash) | #(agg) returns the length of agg. 0 if it is a scalar. |
+| [`#`](#op-hash) | Where: R : Ring E : Join(Monoid,OrderedMagma) #(agg) returns the length of agg. 0 if it is... |
 | [`*`](#op-mul) | Operation defined in WSExpression |
 | [`+`](#op-add) | Operation defined in WSExpression |
 | [`/`](#op-div) | Operation defined in WSExpression |
-| [`0`](#0) | 0 is a distinguished element, in AbelianMonoid it is the additive identity element, in Mag... |
+| [`0`](#0) | Where: R : SetCategory 0 is a distinguished element, in AbelianMonoid it is the additive i... |
 | [`1`](#1) | 1 returns the unit element, denoted by 1. |
 | [`<`](#op-lt) | Operation defined in WSExpression |
 | [`<=`](#op-le) | Operation defined in WSExpression |
@@ -461,7 +461,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`Beta`](#beta) | Beta(x, y) is Gamma(x) * Gamma(y)/Gamma(x+y). |
 | [`Chi`](#chi) | Chi(x) returns the hyperbolic cosine integral of x, the integral of cosh(x) / x dx. |
 | [`Ci`](#ci) | Ci(x) returns the cosine integral of x, the integral of cos(x) / x dx. |
-| [`D`](#d) | D(x, v) computes the partial derivative of x with respect to v. |
+| [`D`](#d) | Where: F : Join(Field,CharacteristicZero) UP : UnivariatePolynomialCategory(F) D(x, v) com... |
 | [`Ei`](#ei) | Ei(x) returns the exponential integral of x, the integral of exp(x)/x dx. |
 | [`EiEn`](#eien) | EiEn(n,z) returns the exponential integral En(z). |
 | [`Gamma`](#gamma) | Gamma(a,z1,z2) computes the generalized incomplete Gamma function. |
@@ -487,9 +487,9 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`annihilate?`](#annihilate) | annihilate?(x,y) holds when the product of x and y is 0. |
 | [`antiCommutator`](#anticommutator) | antiCommutator(a, b) returns a*b+b*a. |
 | [`apart`](#apart) | apart(expr) converts a rational expression as a sum of terms, reducing denominator(s). |
-| [`append`](#append) | append(l, elt) appends elt to the list l. |
+| [`append`](#append) | Where: S : Type append(l, elt) appends elt to the list l. |
 | [`applyQuote`](#applyquote) | applyQuote(foo, x) returns 'foo(x). |
-| [`argument`](#argument) | argument(x) returns the angle made by (1, 0) and x. |
+| [`argument`](#argument) | Where: E : OrderedSet argument(x) returns the angle made by (1, 0) and x. |
 | [`asec`](#asec) | asec(x) returns the arc-secant of x. |
 | [`asech`](#asech) | asech(x) returns the hyperbolic arc-secant of x. |
 | [`asin`](#asin) | asin(x) returns the arc-sine of x. When evaluated into some subset of the complex numbers,... |
@@ -502,7 +502,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`barnesG`](#barnesg) | barnesG(z) computes the Barnes G-function of z. |
 | [`baseForm`](#baseform) | baseForm(x, n) returns the printed representation of x in base b. |
 | [`basis`](#basis) | basis() returns the fixed R-module basis. |
-| [`belong?`](#belong) | belong?(op) tests if % accepts op as applicable to its elements. |
+| [`belong?`](#belong) | Where: R : Join(ComparableRepresentation,IntegralDomain) F : Join(FunctionSpace(R),Radical... |
 | [`besselI`](#besseli) | besselI(v, z) is the modified Bessel function of the first kind. |
 | [`besselJ`](#besselj) | besselJ(v, z) is the Bessel function of the first kind. |
 | [`besselJZero`](#besseljzero) | besselJZero(n,x) returns the n-th zero of the Bessel J n-th function. |
@@ -516,7 +516,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`catalan`](#catalan) | catalan() returns Catalan's constant. |
 | [`ceiling`](#ceiling) | ceiling(x) returns the smallest integer greater than or equal to x. |
 | [`characteristic`](#characteristic) | characteristic() returns the characteristic of the ring. |
-| [`characteristicPolynomial`](#characteristicpolynomial) | characteristicPolynomial(a) returns the characteristic polynomial of the regular represent... |
+| [`characteristicPolynomial`](#characteristicpolynomial) | Where: R : CommutativeRing characteristicPolynomial(a) returns the characteristic polynomi... |
 | [`charlierC`](#charlierc) | charlierC(n, a, z) is the Charlier polynomial. |
 | [`chebyshevT`](#chebyshevt) | chebyshevT(n, x) returns the Chebyshev polynomial of the first kind or evaluates it at x i... |
 | [`chebyshevU`](#chebyshevu) | chebyshevU(n, x) returns Chebyshev polynomial of the second kind or evaluates it at x if x... |
@@ -525,14 +525,14 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`coefficientRules`](#coefficientrules) | coefficientRules(p) returns the coefficients and exponents of p as WS rules. |
 | [`coerce`](#coerce) | coerce(z) coerces the integer z to a WSExpression. Convenience function. |
 | [`collect`](#collect) | collect(expr, var) collects same power terms with respect to variable var. |
-| [`commutator`](#commutator) | commutator(a, b) returns a*b-b*a. |
+| [`commutator`](#commutator) | Where: JB : JetBundleCategory D : JetBundleFunctionCategory(JB) commutator(a, b) returns a... |
 | [`complex`](#complex) | complex(x, y) constructs x + %i*y. |
 | [`complexExpand`](#complexexpand) | complexExpand(expr) expands expr assuming variables are real. |
 | [`conjugate`](#conjugate) | conjugate(x + %i y) returns x - %i y. |
 | [`convert`](#convert) | convert(p) converts p to a WSExpression. |
 | [`coordinates`](#coordinates) | coordinates([v1, ..., vm]) returns the coordinates of the vi's with respect to the fixed b... |
-| [`cos`](#cos) | cos(x) returns the cosine of x. |
-| [`cosh`](#cosh) | cosh(x) returns the hyperbolic cosine of x. |
+| [`cos`](#cos) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
+| [`cosh`](#cosh) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
 | [`cot`](#cot) | cot(x) returns the cotangent of x. |
 | [`coth`](#coth) | coth(x) returns the hyperbolic cotangent of x. |
 | [`coulombF`](#coulombf) | coulombF(l,eta,ro) is the regular Coulomb wave function. |
@@ -550,12 +550,12 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`defined?`](#defined) | defined?(sym) checks whether or not sym is a WS symbol. |
 | [`definingPolynomial`](#definingpolynomial) | definingPolynomial(x) returns an expression p such that p(x) = 0. |
 | [`degree`](#degree) | degree() returns conversion factor from degrees to radians, π/180. |
-| [`delete`](#delete) | delete(l, inds) deletes element(s) of the list l at index(es) inds. |
-| [`denom`](#denom) | denom(f) returns the denominator of f viewed as a polynomial in the kernels over R. |
+| [`delete`](#delete) | Where: S : Type delete(l, inds) deletes element(s) of the list l at index(es) inds. |
+| [`denom`](#denom) | Where: S : IntegralDomain denom(f) returns the denominator of f viewed as a polynomial in ... |
 | [`denominator`](#denominator) | denominator(expr) returns the denominator of expr. |
 | [`derivationCoordinates`](#derivationcoordinates) | derivationCoordinates(b, ') returns M such that b' = M b. |
 | [`derivative`](#derivative) | derivative(func,n) returns the derivative of order n of func. |
-| [`differentiate`](#differentiate) | differentiate(x, v) computes the partial derivative of x with respect to v. |
+| [`differentiate`](#differentiate) | Where: JB : JetBundleCategory differentiate(x, v) computes the partial derivative of x wit... |
 | [`digamma`](#digamma) | digamma(n,z) is the n-th derivative of the digamma function. |
 | [`dilog`](#dilog) | dilog(x) returns the dilogarithm of x, the integral of log(x) / (1 - x) dx. |
 | [`dimensions`](#dimensions) | dimensions(agg) returns dimensions of agg. |
@@ -571,16 +571,16 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`ellipticPi`](#ellipticpi) | ellipticPi(n,m) computes the complete elliptic integral of the third kind. |
 | [`ellipticTheta`](#elliptictheta) | ellipticTheta(a, u, q) computes the theta function, a ranges from 1 to 4. |
 | [`ellipticThetaPrime`](#ellipticthetaprime) | ellipticThetaPrime(a, u, q) computes the derivative of the theta function, a ranges from 1... |
-| [`elt`](#elt) | elt(op, x) or op(x) applies the unary operator op to x. |
+| [`elt`](#elt) | Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) elt(op... |
 | [`engineeringForm`](#engineeringform) | engineeringForm(x) returns the printed representation of x in engineering form. |
 | [`erf`](#erf) | erf(x,x1) computes the generalized error function. |
 | [`erfc`](#erfc) | erfc(x) computes the complementary error function. |
-| [`erfi`](#erfi) | erfi(x) denotes -%i*erf(%i*x) |
+| [`erfi`](#erfi) | Where: Options : JLObjDict erfi(x) denotes -%i*erf(%i*x) |
 | [`euclideanSize`](#euclideansize) | euclideanSize(x) returns the euclidean size of the element x. Error: if x is zero. |
 | [`eulerE`](#eulere) | eulerE(n) returns the Euler number En. |
 | [`eulerGamma`](#eulergamma) | eulerGamma() returns Euler's constant Gamma(γ). |
 | [`eulerPhi`](#eulerphi) | eulerPhi(n) is the totient function, i.e. the number of integers that are relatively prime... |
-| [`eval`](#eval) | eval(f, x, v) replaces x by v in f. |
+| [`eval`](#eval) | Where: R : NMRing x : Symbol eval(f, x, v) replaces x by v in f. |
 | [`exactNumber?`](#exactnumber) | exactNumber?(x) checks whether or not x is an exact number. |
 | [`exp`](#exp) | exp() returns ℯ (%e or exp(1)). |
 | [`expToTrig`](#exptotrig) | expToTrig(expr) returns expr with exponentials converted to (hyperbolic) trigonometric fun... |
@@ -608,7 +608,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`fibonacci`](#fibonacci) | fibonacci(n, x) returns the Fibonacci polynomial or evaluates it at x if x is a number. |
 | [`findInstance`](#findinstance) | findInstance(expr,lvars) tries to find an instance of the equation in expr. |
 | [`findRoot`](#findroot) | findRoot(expr,start) tries to find the root of expr starting at start. |
-| [`first`](#first) | first(agg) returns the first element of agg. |
+| [`first`](#first) | Where: A : SetCategory B : SetCategory first(agg) returns the first element of agg. |
 | [`floor`](#floor) | floor(x) returns the greatest integer less than or equal to x |
 | [`fourier`](#fourier) | fourier(expr) returns the discrete Fourier transform from a list of numbers. |
 | [`fractionPart`](#fractionpart) | fractionPart(x) returns the fractional part of x. Note: fractionPart(x) = x - floor(x). |
@@ -621,11 +621,11 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`gcd`](#gcd) | gcd(x, y) returns the greatest common divisor of x and y. |
 | [`gcdPolynomial`](#gcdpolynomial) | gcdPolynomial(p, q) returns the greatest common divisor (gcd) of univariate polynomials ov... |
 | [`gegenbauerC`](#gegenbauerc) | gegenbauerC(n,x) returns the renormalized form of the Gegenbauer polynomial or evaluates i... |
-| [`generator`](#generator) | generator() returns the generator for this domain. |
+| [`generator`](#generator) | Where: g : Symbol generator() returns the generator for this domain. |
 | [`goldenRatio`](#goldenratio) | goldenRatio() returns the golden ratio. |
 | [`groebnerBasis`](#groebnerbasis) | groebnerBasis(lpoly, lvar) computes a Groebner basis from the list of polynomials lpoly re... |
-| [`ground`](#ground) | ground(f) returns f as an element of R. An error occurs if f is not an element of R. |
-| [`ground?`](#ground) | ground?(f) tests if f is an element of R. |
+| [`ground`](#ground) | Where: R : Join(SemiRng,AbelianMonoid) E : Join(AbelianMonoid,OrderedAbelianSemiGroup) gro... |
+| [`ground?`](#ground) | Where: R : Join(SemiRng,AbelianMonoid) E : Join(AbelianMonoid,OrderedAbelianSemiGroup) gro... |
 | [`gudermannian`](#gudermannian) | gudermannian(z) computes the Gudermannian of z. |
 | [`guessGeneratingFunction`](#guessgeneratingfunction) | guessGeneratingFunction(l,x) finds the generating function applied to x from the list of c... |
 | [`guessSequenceFunction`](#guesssequencefunction) | guessSequenceFunction(l) finds the sequence from the list of coefficients l. For example: |
@@ -636,7 +636,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`hankelH1`](#hankelh1) | hankelH1(v, z) is first Hankel function (Bessel function of the third kind). |
 | [`hankelH2`](#hankelh2) | hankelH2(v, z) is the second Hankel function (Bessel function of the third kind). |
 | [`haversine`](#haversine) | haversine(z) computes the Haversine of z. |
-| [`height`](#height) | height(f) returns the highest nesting level appearing in f. Constants have height 0. Symbo... |
+| [`height`](#height) | Where: R : Ring UP : UnivariatePolynomialCategory(R) F : Join(FloatingPointSystem,Retracta... |
 | [`hermiteH`](#hermiteh) | hermiteH(n, x) returns the Hermite polynomial or evaluates it at x if x is a number. |
 | [`hornerForm`](#hornerform) | hornerForm(expr, x) returns the Horner form of expr (minimizing multiplications). |
 | [`hurwitzLerchPhi`](#hurwitzlerchphi) | hurwitzLerchPhi(z,s,a) computes the Hurwitz–Lerch transcendent phi function. |
@@ -647,15 +647,15 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`hypergeometric1F1`](#hypergeometric1f1) | hypergeometric1F1(a,b,z) is the Kummer confluent hypergeometric function 1F1. |
 | [`hypergeometric1F1Regularized`](#hypergeometric1f1regularized) | hypergeometric1F1Regularized(a,b,z) is the regularized confluent hypergeometric function 1... |
 | [`hypergeometricU`](#hypergeometricu) | hypergeometricU(a,b,z) is the confluent hypergeometric function U. |
-| [`imag`](#imag) | imag(x) returns imaginary part of x. |
+| [`imag`](#imag) | Where: R : Join(GcdDomain,ComparableRepresentation,RetractableTo(Integer),LinearlyExplicit... |
 | [`imaginary`](#imaginary) | imaginary() = sqrt(-1) = %i. |
-| [`insert`](#insert) | insert(l, elt, ind) inserts elt to the list l at index ind. |
+| [`insert`](#insert) | Where: S : Type insert(l, elt, ind) inserts elt to the list l at index ind. |
 | [`integer?`](#integer) | integer?(i) checks whether or not i is an integer. |
 | [`integral`](#integral) | integral(f, x = a..b) returns the formal definite integral of f dx for x between a and b. |
 | [`integrate`](#integrate) | integrate(expr, opts\|var) integrates expr with respect to opt or var as options. For examp... |
 | [`interpolatingPolynomial`](#interpolatingpolynomial) | interpolatingPolynomial(lpoly,x) interpolates the list of polynomials lpoly with respect t... |
 | [`intersection`](#intersection) | intersection(agg1, agg2) is the intersection operator. |
-| [`inv`](#inv) | inv x returns the multiplicative inverse of x. Error: if x is 0. |
+| [`inv`](#inv) | Where: R : OrderedAbelianSemiGroup inv x returns the multiplicative inverse of x. Error: i... |
 | [`inverseBetaRegularized`](#inversebetaregularized) | inverseBetaRegularized(s,a,b) computes the inverse Beta regularized function. |
 | [`inverseErf`](#inverseerf) | inverseErf(x) computes the inverse error function of x. |
 | [`inverseErfc`](#inverseerfc) | inverseErfc(x) computes the inverse complementary error function of x. |
@@ -667,10 +667,10 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`inverseJacobiSn`](#inversejacobisn) | inverseJacobiSn(nu, m) computes the inverse Jacobi SN elliptic function. |
 | [`irreducible?`](#irreducible) | irreducible?(p) checks whether or not p is irreducible. |
 | [`is?`](#is) | is?(x, op) tests if x is a kernel and if its operator is op. |
-| [`isExpt`](#isexpt) | isExpt(p) returns [x, n] if p = x^n and n ~= 0. |
+| [`isExpt`](#isexpt) | Where: R : SetCategory isExpt(p) returns [x, n] if p = x^n and n ~= 0. |
 | [`isMult`](#ismult) | isMult(p) returns [n, x] if p = n * x and n ~= 0. |
 | [`isPlus`](#isplus) | isPlus(p) returns [m1, ..., mn] if p = m1 +...+ mn and n > 1. |
-| [`isPower`](#ispower) | isPower(p) returns [x, n] if p = x^n and n ~= 0. |
+| [`isPower`](#ispower) | Where: R : SetCategory isPower(p) returns [x, n] if p = x^n and n ~= 0. |
 | [`isTimes`](#istimes) | isTimes(p) returns [a1, ..., an] if p = a1*...*an and n > 1. |
 | [`jWSAggregate`](#jwsaggregate) | jWSAggregate(list) constructs agg to a WSAggregate. |
 | [`jWSAssociation`](#jwsassociation) | jWSAssociation(rules) returns the associations (key->value) created from the rules. |
@@ -723,7 +723,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`jlWSSetPrecision`](#jlwssetprecision) | jlWSSetPrecision(expr, prec) sets precision of expr to prec. |
 | [`jlimref`](#jlimref) | jlimref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia im... |
 | [`jlref`](#jlref) | jlref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia muta... |
-| [`join`](#join) | join(agg1, agg2) joins the two aggregates agg1 and agg2. |
+| [`join`](#join) | Where: C : OrderedSet D : Ring join(agg1, agg2) joins the two aggregates agg1 and agg2. |
 | [`kelvinBei`](#kelvinbei) | kelvinBei(v, z) is the Kelvin bei function defined by equality kelvinBei(v, z) = imag(bess... |
 | [`kelvinBer`](#kelvinber) | kelvinBer(v, z) is the Kelvin ber function defined by equality kelvinBer(v, z) = real(bess... |
 | [`kelvinKei`](#kelvinkei) | kelvinKei(v, z) is the Kelvin kei function defined by equality kelvinKei(v, z) = imag(exp(... |
@@ -738,19 +738,19 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`kummerU`](#kummeru) | kummerU(mu, nu, z) is the Kummer U function. |
 | [`laguerreL`](#laguerrel) | laguerreL(n, x) returns the Laguerre polynomial or evaluates it at x if x is a number. For... |
 | [`lambertW`](#lambertw) | lambertW(k,z) returns the k-th solution to the LambertW function. |
-| [`last`](#last) | last(agg) returns the last element of agg. |
+| [`last`](#last) | Where: S : Type last(agg) returns the last element of agg. |
 | [`latex`](#latex) | latex(s) returns a LaTeX-printable output representation of s. |
 | [`lcm`](#lcm) | lcm(x, y) returns the least common multiple of x and y. |
 | [`lcmCoef`](#lcmcoef) | lcmCoef(c1, c2) computes (llcm_res, coeff1, coeff2) such that llcm_res is least left commo... |
 | [`leftPower`](#leftpower) | leftPower(a, n) returns the n-th left power of a, leftPower(a, n) := a * leftPower(a, n-1)... |
-| [`leftRecip`](#leftrecip) | leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an elem... |
+| [`leftRecip`](#leftrecip) | Where: R : CommutativeRing leftRecip(a) returns an element, which is a left inverse of a, ... |
 | [`legendreP`](#legendrep) | legendreP(n, x) returns the Legendre polynomial of the first kind or evaluates it at x if ... |
 | [`legendreQ`](#legendreq) | legendreQ(n, x) returns the Legendre function of the second kind or evaluates it at x if x... |
 | [`length`](#length) | length(expr) returns the length of expr seen as a list. |
 | [`lerchPhi`](#lerchphi) | lerchPhi(z,s,a) returns Lerch's transcendent phi of arguments. |
 | [`level`](#level) | level(expr, lev) returns the list of expression expr at level lev. |
 | [`li`](#li) | li(x) returns the logarithmic integral of x, the integral of dx / log(x). |
-| [`lift`](#lift) | lift(z) returns a minimal degree univariate polynomial up such that z=reduce up. |
+| [`lift`](#lift) | Where: R : Ring Rep : UnivariatePolynomialCategory(R) lift(z) returns a minimal degree uni... |
 | [`limit`](#limit) | limit(expr, params) returns the limit, eventually nested or multivariate, of expr. For exa... |
 | [`log`](#log) | log(x) returns the natural logarithm of x. When evaluated into some subset of the complex ... |
 | [`log10`](#log10) | log10(x) computes the logarithm of x in base 10. |
@@ -762,7 +762,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`lookup`](#lookup) | lookup(assocs,keys) returns value(s) associated to key(s). |
 | [`machineNumber?`](#machinenumber) | machineNumber?(expr) checks whether or not expr is a CPU/GPU supported number. |
 | [`mainKernel`](#mainkernel) | mainKernel(f) returns a kernel of f with maximum nesting level, or "failed" if f has no ke... |
-| [`map`](#map) | map(f, k) returns op(f(x1), ..., f(xn)) where k = op(x1, ..., xn). |
+| [`map`](#map) | Where: S : SetCategory map(f, k) returns op(f(x1), ..., f(xn)) where k = op(x1, ..., xn). |
 | [`mathieuC`](#mathieuc) | mathieuC(a,q,z) is the even Mathieu function with characteristic a and parameter q. |
 | [`mathieuCPrime`](#mathieucprime) | mathieuCPrime(a,q,z) is the derivative of the even Mathieu function. |
 | [`mathieuCharacteristicA`](#mathieucharacteristica) | mathieuCharacteristicA(r,q) returns the characteristic for even Mathieu function. |
@@ -784,18 +784,18 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`modularLambda`](#modularlambda) | modularLambda(tau) computes the lambda modular function. |
 | [`monomialList`](#monomiallist) | monomialList(p) returns the list of monomials in p. |
 | [`multiEuclidean`](#multieuclidean) | multiEuclidean([f1, ..., fn], z) returns a list of coefficients [a1, ..., an] such that z ... |
-| [`mutable?`](#mutable) | mutable?(obj) checks whether or not obj is mutable. |
+| [`mutable?`](#mutable) | Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable. |
 | [`negative?`](#negative) | negative?(expr) checks whether or not expr is negative. |
-| [`norm`](#norm) | norm(x) returns x * conjugate(x) |
+| [`norm`](#norm) | Where: R : GcdDomain PolR : UnivariatePolynomialCategory(R) E : MonogenicAlgebra(R,PolR) P... |
 | [`normal`](#normal) | normal(expr) converts expr to a normal expression from different expression types. Can be ... |
 | [`nothing?`](#nothing) | nothing?(obj) checks whether or not obj is nothing. |
 | [`nthRoot`](#nthroot) | nthRoot(x, n) returns the nth root of x. |
 | [`number?`](#number) | number?(expr) checks whether or not expr is a number. |
 | [`numberForm`](#numberform) | numberForm(x) returns the default printed representation of x. |
-| [`numer`](#numer) | numer(f) returns the numerator of f viewed as a polynomial in the kernels over R if R is a... |
+| [`numer`](#numer) | Where: S : IntegralDomain numer(f) returns the numerator of f viewed as a polynomial in th... |
 | [`numerDenom`](#numerdenom) | numerDenom(expr) returns the numerator and denominator of expr. |
 | [`numerator`](#numerator) | numerator(expr) returns the numerator of expr. |
-| [`numeric`](#numeric) | numeric(expr) returns numerical expr if possible. |
+| [`numeric`](#numeric) | Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible. |
 | [`numeric?`](#numeric) | numeric?(x) checks whether or not x is or would yield a number. |
 | [`numericDSolve`](#numericdsolve) | numericDSolve(expr,fun,xrange) solves numerically the differential equation(s) in expr for... |
 | [`numericDSolveValue`](#numericdsolvevalue) | numericDSolveValue(expr,fun,xrange) returns the numerical value solution of the differenti... |
@@ -806,7 +806,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`numericSolve`](#numericsolve) | numericSolve(eq, vars) returns the solution(s) to the equation eq. |
 | [`numericSum`](#numericsum) | numericSum(f(n),range) returns an evaluated numerical approximation of the sum f(imin) + .... |
 | [`one?`](#one) | one?(a) tests whether a is the unit 1. |
-| [`operator`](#operator) | operator(op) returns a copy of op with the domain-dependent properties appropriate for %. |
+| [`operator`](#operator) | Where: R : Join(ComparableRepresentation,IntegralDomain) F : Join(FunctionSpace(R),Radical... |
 | [`operators`](#operators) | operators(f) returns all the basic operators appearing in f, no matter what their levels a... |
 | [`opposite?`](#opposite) | opposite?(x,y) holds if the sum of x and y is 0. |
 | [`padeApproximant`](#padeapproximant) | padeApproximant(expr, "x,x0, n,m") returns the Padé approximant at x0. |
@@ -854,21 +854,21 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`ramanujanTauL`](#ramanujantaul) | ramanujanTauL(s) computes the Ramanujan tau Dirichlet L-function of s. |
 | [`ramanujanTauTheta`](#ramanujantautheta) | ramanujanTauTheta(z) returns the Ramanujan tau theta of z. |
 | [`ramanujanTauZ`](#ramanujantauz) | ramanujanTauZ(t) computes the Ramanujan tau Z-function of t. |
-| [`rank`](#rank) | rank() returns the rank of the algebra. |
+| [`rank`](#rank) | Where: F : Field rank() returns the rank of the algebra. |
 | [`rational?`](#rational) | rational?(q) checks whether or not q is a rational number. |
 | [`rationalApproximation`](#rationalapproximation) | rationalApproximation(expr) tries to find a rational approximation of the expression expr. |
 | [`rationalExpression?`](#rationalexpression) | rationalExpression?(p,x) checks whether or not p is a rational expression in x. |
-| [`real`](#real) | real(x) returns real part of x. |
+| [`real`](#real) | Where: R : Join(GcdDomain,ComparableRepresentation,RetractableTo(Integer),LinearlyExplicit... |
 | [`real?`](#real) | real?(x) checks whether or not x represents a real number. |
 | [`realNumeric?`](#realnumeric) | realNumeric?(x) checks whether or not x represents a real value (numeric). |
 | [`realNumericSolve`](#realnumericsolve) | realNumericSolve(eq, vars) returns the real solution(s) to the equation eq. |
-| [`recip`](#recip) | recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if... |
+| [`recip`](#recip) | Where: R : CommutativeRing recip(a) returns an element, which is both a left and a right i... |
 | [`reduce`](#reduce) | reduce(expr,lvars) tries to reduce the equation in expr. |
-| [`reducedSystem`](#reducedsystem) | reducedSystem(A) returns a matrix B such that A x = 0 and B x = 0 have the same solutions ... |
+| [`reducedSystem`](#reducedsystem) | Where: R : Join(IntegralDomain,ComparableRepresentation) F : FunctionSpace(R) reducedSyste... |
 | [`refine`](#refine) | refine(expr, assums) refines the expression expr with assumptions assums. |
 | [`regularRepresentation`](#regularrepresentation) | regularRepresentation(a) returns the matrix m of the linear map defined by left multiplica... |
 | [`rem`](#rem) | x rem y is the same as divide(x, y).remainder. See divide from EuclideanDomain. |
-| [`removeDuplicates`](#removeduplicates) | removeDuplicates(agg) removes duplicate elements. |
+| [`removeDuplicates`](#removeduplicates) | Where: S : Type removeDuplicates(agg) removes duplicate elements. |
 | [`replace`](#replace) | replace(expr, rule) applies rule(s) to expr. |
 | [`replaceAll`](#replaceall) | replaceAll(expr, rule) applies rule(s) to expr. |
 | [`replaceAt`](#replaceat) | replaceAt(expr, part, n) replaces the n-th element of expr using rule(s). |
@@ -877,71 +877,71 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`represents`](#represents) | represents([a1, .., an]) returns a1*v1 + ... + an*vn, where v1, ..., vn are the elements o... |
 | [`residue`](#residue) | residue(expr, x,x0) returns the residue of expr at x0. |
 | [`residueSum`](#residuesum) | residueSum(expr, var) returns the residue of expr. |
-| [`rest`](#rest) | rest(agg) returns agg without the first element. |
+| [`rest`](#rest) | Where: S : Type rest(agg) returns agg without the first element. |
 | [`resultant`](#resultant) | resultant(p1,p2,x) returns the resultant of p1 and p2. |
 | [`retract`](#retract) | retract(expr) tries to retract expr to an Expression(Integer). Throws an error otherwise. |
 | [`retractIfCan`](#retractifcan) | retractIfCan(expr) retracts expr to a JLFloat64 if it can be retracted to a 64 bits machin... |
-| [`reverse`](#reverse) | reverse(agg) reverses the elements of agg. |
+| [`reverse`](#reverse) | Where: S : Type reverse(agg) reverses the elements of agg. |
 | [`riemannSiegelTheta`](#riemannsiegeltheta) | riemannSiegelTheta(t) returns the Riemann-Siegel theta function of t. |
 | [`riemannSiegelZ`](#riemannsiegelz) | riemannSiegelZ(t) computes the Riemann-Siegel Z function of t. |
 | [`riemannZeta`](#riemannzeta) | riemannZeta(s,a) is the generalized Riemann zeta function. |
 | [`riffle`](#riffle) | riffle(agg, elts) riffles (interleaves) element(s) elts inserts them. |
 | [`rightPower`](#rightpower) | rightPower(a, n) returns the n-th right power of a, rightPower(a, n) := rightPower(a, n-1)... |
-| [`rightRecip`](#rightrecip) | rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an el... |
+| [`rightRecip`](#rightrecip) | Where: R : CommutativeRing rightRecip(a) returns an element, which is a right inverse of a... |
 | [`rootOf`](#rootof) | rootOf(p) returns y such that p(y) = 0. Error: if p has more than one variable y. |
 | [`rootReduce`](#rootreduce) | rootReduce(expr) reduces root functions. |
 | [`rootSum`](#rootsum) | Operation defined in WSExpression |
 | [`rootsOf`](#rootsof) | rootsOf(p, y) returns [y1, ..., yn] such that p(yi) = 0; Note: the returned values y1, ...... |
 | [`round`](#round) | round(x) returns the integer closest to x. |
-| [`sample`](#sample) | sample yields a value of type % |
+| [`sample`](#sample) | Where: minix : Integer dim : NonNegativeInteger R : CommutativeRing sample yields a value ... |
 | [`scientificForm`](#scientificform) | scientificForm(x) returns the printed representation of x in scientific form. |
 | [`sec`](#sec) | sec(x) returns the secant of x. |
 | [`sech`](#sech) | sech(x) returns the hyperbolic secant of x. |
 | [`select`](#select) | select(expr, form) selects elements of expr if form(element) is true. |
 | [`series`](#series) | series(expr, opt) returns a series from expr. |
-| [`setIntersection`](#setintersection) | setIntersection(agg1, agg2) is the intersection set operator. |
+| [`setIntersection`](#setintersection) | Where: S : Type setIntersection(agg1, agg2) is the intersection set operator. |
 | [`setelt`](#setelt) | setelt(l,i,elem) returns a copy of l with i-th element replaced by the element elem. |
 | [`setelt!`](#setelt) | setelt!(l,i,elem) returns l with i-th element replaced by elem. |
 | [`siegelTheta`](#siegeltheta) | siegelTheta(tau, s) computes the Siegel theta function. |
 | [`sign`](#sign) | sign(x) returns the sign of x. |
 | [`simplify`](#simplify) | simplify(expr) simplifies the expr. |
-| [`sin`](#sin) | sin(x) returns the sine of x. |
+| [`sin`](#sin) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
 | [`sinc`](#sinc) | sinc(x) computes the unnormalized sinc of x, sin(x)/x and 0 if x = 0. |
-| [`sinh`](#sinh) | sinh(x) returns the hyperbolic sine of x. |
+| [`sinh`](#sinh) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
 | [`sizeLess?`](#sizeless) | sizeLess?(x, y) tests whether x is strictly smaller than y with respect to the euclideanSi... |
 | [`smaller?`](#smaller) | smaller?(x, y) is a strict ordering on depending on representatives of elements of the set... |
 | [`solve`](#solve) | solve(eq, vars) tries to solve the equation eq. |
-| [`solveLinearPolynomialEquation`](#solvelinearpolynomialequation) | solveLinearPolynomialEquation([f1, ..., fn], g) (where the fi are relatively prime to each... |
-| [`sort`](#sort) | sort(agg) returns agg in sorted order. For complex numbers, sorts them by their real part ... |
-| [`sorted?`](#sorted) | sorted?(agg) checks whether agg is sorted or not. |
+| [`solveLinearPolynomialEquation`](#solvelinearpolynomialequation) | Where: F : FiniteFieldCategory FP : UnivariatePolynomialCategory(F) FPP : UnivariatePolyno... |
+| [`sort`](#sort) | Where: S : Type sort(agg) returns agg in sorted order. For complex numbers, sorts them by ... |
+| [`sorted?`](#sorted) | Where: S : Type sorted?(agg) checks whether agg is sorted or not. |
 | [`sphericalBesselJ`](#sphericalbesselj) | sphericalBesselJ(n,z) returns the spherical Bessel of the first kind of z. |
 | [`sphericalBesselY`](#sphericalbessely) | sphericalBesselY(n,z) returns the spherical Bessel of the second kind of z. |
 | [`sphericalHankelH1`](#sphericalhankelh1) | sphericalHankelH1(n,z) returns the spherical Hankel function of the first kind of z. |
 | [`sphericalHankelH2`](#sphericalhankelh2) | sphericalHankelH2(n,z) returns the spherical Hankel function of the second kind of z. |
 | [`sphericalHarmonicY`](#sphericalharmonicy) | sphericalHarmonicY(l, m, theta, phi) returns the spherical harmonic Y function or evaluate... |
 | [`sqrt`](#sqrt) | sqrt(x) returns the square root of x. The branch cut lies along the negative real axis, co... |
-| [`squareFree`](#squarefree) | squareFree(x) returns the square-free factorization of x such that the factors are pairwis... |
-| [`squareFreePart`](#squarefreepart) | squareFreePart(x) returns a product of prime factors of x each taken with multiplicity one... |
+| [`squareFree`](#squarefree) | Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squ... |
+| [`squareFreePart`](#squarefreepart) | Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squ... |
 | [`squareFreePolynomial`](#squarefreepolynomial) | squareFreePolynomial(p) returns the square-free factorization of the univariate polynomial... |
 | [`stieltjesGamma`](#stieltjesgamma) | stieltjesGamma(n) returns the n-th Stieltjes constant. |
-| [`string`](#string) | string(jt) returns the string representation of jt. |
+| [`string`](#string) | Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) ... |
 | [`struveH`](#struveh) | struveH(v, z) is the Struve H function. |
 | [`struveL`](#struvel) | struveL(v, z) is the Struve L function defined by the formula struveL(v, z) = -%i^exp(-v*%... |
 | [`subResultants`](#subresultants) | subResultants(p1,p2,x) returns the subresultant of p1 and p2 with respect to x. |
-| [`subst`](#subst) | subst(f, k = g) replaces the kernel k by g formally in f. |
+| [`subst`](#subst) | Where: JB : JetBundleCategory subst(f, k = g) replaces the kernel k by g formally in f. |
 | [`subtractIfCan`](#subtractifcan) | subtractIfCan(x, y) returns an element z such that z+y=x or "failed" if no such element ex... |
 | [`sum`](#sum) | sum(f(n),range) returns the sum f(imin) + ... + f(imax) defined by the list range, for exa... |
 | [`summation`](#summation) | summation(f(n), n = a..b) returns f(a) + ... + f(b) as a formal sum. |
 | [`symmetricPolynomial`](#symmetricpolynomial) | symmetricPolynomial(n,lvars) returns the n-th elementary symmetric polynomial with respect... |
 | [`symmetricReduction`](#symmetricreduction) | symmetricReduction(f,lvars) returns a pair of polynomials representing f = p+q where p is ... |
 | [`take`](#take) | take(l,i) returns the first i elements. |
-| [`tan`](#tan) | tan(x) returns the tangent of x. |
-| [`tanh`](#tanh) | tanh(x) returns the hyperbolic tangent of x. |
+| [`tan`](#tan) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
+| [`tanh`](#tanh) | Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTyp... |
 | [`toExpression`](#toexpression) | toExpression(expr) converts expr to a WS expression and evaluates it. |
 | [`toString`](#tostring) | toString(expr, form) returns the string representation of expr with WS language format for... |
 | [`together`](#together) | together(expr) puts together terms over a common denominator cancelling common factors. |
 | [`tower`](#tower) | tower(f) returns all the kernels appearing in f, no matter what their levels are. |
-| [`trace`](#trace) | trace(a) returns the trace of the regular representation of a with respect to any basis. |
+| [`trace`](#trace) | Where: E : WSRing trace(a) returns the trace of the regular representation of a with respe... |
 | [`traceMatrix`](#tracematrix) | traceMatrix() is the n-by-n matrix ( Tr(vi * vj) ), where v1, ..., vn are the elements of ... |
 | [`traditionalForm`](#traditionalform) | traditionalForm(expr) returns a traditional form of expr i.e. its WS 'TraditionalForm'. |
 | [`trigExpand`](#trigexpand) | trigExpand(expr) tries to expand (hyperbolic) trigonometric functions in expr. |
@@ -949,8 +949,8 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`trigFactorList`](#trigfactorlist) | trigFactorList(expr) returns a list of factors of (hyperbolic) trigonometric functions in ... |
 | [`trigReduce`](#trigreduce) | trigReduce(expr) reduces power and products of trigonometric functions. |
 | [`trigToExp`](#trigtoexp) | trigToExp(expr) returns expr with (hyperbolic) trigonometric functions converted to, event... |
-| [`union`](#union) | union(agg1, agg2) is the union set operator. Elements are sorted on output. |
-| [`unit?`](#unit) | unit?(x) tests whether x is a unit, is invertible. |
+| [`union`](#union) | Where: S : SetCategory union(agg1, agg2) is the union set operator. Elements are sorted on... |
+| [`unit?`](#unit) | Where: R : OrderedAbelianSemiGroup unit?(x) tests whether x is a unit, is invertible. |
 | [`unitCanonical`](#unitcanonical) | unitCanonical(x) returns unitNormal(x).canonical. |
 | [`unitNormal`](#unitnormal) | unitNormal(x) tries to choose a canonical element from the associate class of x. The attri... |
 | [`unitStep`](#unitstep) | unitStep(x) is 0 for x less than 0, 1 for x bigger or equal 0. |
@@ -976,7 +976,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 
 #### `#` <a id="op-hash"></a>
 
-#(agg) returns the length of agg. 0 if it is a scalar.
+Where: R : Ring E : Join(Monoid,OrderedMagma) #(agg) returns the length of agg. 0 if it is a scalar.
 
 - **Signature**: `% -> WSInteger`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -1021,7 +1021,7 @@ Operation defined in WSExpression.
 
 #### `0` <a id="0"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1342)\]
 
-0 is a distinguished element, in AbelianMonoid it is the additive identity element, in MagmaWithZero it is multiplicative zero.
+Where: R : SetCategory 0 is a distinguished element, in AbelianMonoid it is the additive identity element, in MagmaWithZero it is multiplicative zero.
 
 - **Signature**: `() -> %`
 - **From**: `SetWithZero`
@@ -1089,37 +1089,37 @@ Ci(x) returns the cosine integral of x, the integral of cos(x) / x dx.
 
 ##### `D` : `(%, S) -> %`
 
-D(x, v) computes the partial derivative of x with respect to v.
+Where: F : Join(Field,CharacteristicZero) UP : UnivariatePolynomialCategory(F) D(x, v) computes the partial derivative of x with respect to v.
 
 - **From**: `PartialDifferentialRing(S)`
 
 ##### `D` : `(%, S, NonNegativeInteger) -> %`
 
-D(x, s, n) computes multiple partial derivatives, n-th derivative of x with respect to s.
+Where: S : SetCategory D(x, s, n) computes multiple partial derivatives, n-th derivative of x with respect to s.
 
 - **From**: `PartialDifferentialRing(S)`
 
 ##### `D` : `(%, List(S)) -> %`
 
-D(x, [s1, ..., sn]) computes successive partial derivatives, D(...D(x, s1)..., sn).
+Where: S : SetCategory D(x, [s1, ..., sn]) computes successive partial derivatives, D(...D(x, s1)..., sn).
 
 - **From**: `PartialDifferentialRing(S)`
 
 ##### `D` : `(%, List(S), List(NonNegativeInteger)) -> %`
 
-D(x, [s1, ..., sn], [n1, ..., nn]) computes multiple partial derivatives, D(...D(x, s1, n1)..., sn, nn).
+Where: S : SetCategory D(x, [s1, ..., sn], [n1, ..., nn]) computes multiple partial derivatives, D(...D(x, s1, n1)..., sn, nn).
 
 - **From**: `PartialDifferentialRing(S)`
 
 ##### `D` : `(%, (R -> R)) -> %`
 
-D(x, deriv) differentiates x extending the derivation deriv on R.
+Where: S : SetCategory D(x, deriv) differentiates x extending the derivation deriv on R.
 
 - **From**: `DifferentialExtension(R)`
 
 ##### `D` : `(%, (R -> R), NonNegativeInteger) -> %`
 
-D(x, deriv, n) differentiate x n times using a derivation which extends deriv on R.
+Where: R : Ring D(x, deriv, n) differentiate x n times using a derivation which extends deriv on R.
 
 - **From**: `DifferentialExtension(R)`
 
@@ -1244,7 +1244,7 @@ abs(x) returns the absolute value of x.
 
 ##### `abs` : `% -> R`
 
-abs(x) returns the absolute value of x = sqrt(norm(x)).
+Where: R : Join(ComparableRepresentation,IntegralDomain) F : FunctionSpace(R) abs(x) returns the absolute value of x = sqrt(norm(x)).
 
 - **From**: `ComplexCategory(R)`
 
@@ -1358,7 +1358,7 @@ algtower(f) is algtower([f])
 
 ##### `algtower` : `List(%) -> List(K)`
 
-algtower([f1, ..., fn]) returns list of kernels [ak1, ..., akl] such that each toplevel algebraic kernel in one of f1, ..., fn or in arguments of ak1, ..., akl is one of ak1, ..., akl.
+Where: R : ComparableRepresentation K : KernelCategory(%) algtower([f1, ..., fn]) returns list of kernels [ak1, ..., akl] such that each toplevel algebraic kernel in one of f1, ..., fn or in arguments of ak1, ..., akl is one of ak1, ..., akl.
 
 - **From**: `FunctionSpace2(R,K)`
 
@@ -1410,7 +1410,7 @@ apart(expr, vars) converts a rational expression as a sum of terms as the one ar
 
 ##### `append` : `(%, E) -> %`
 
-append(l, elt) appends elt to the list l.
+Where: S : Type append(l, elt) appends elt to the list l.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -1428,25 +1428,25 @@ applyQuote(foo, x) returns 'foo(x).
 
 ##### `applyQuote` : `(Symbol, %, %) -> %`
 
-applyQuote(foo, x, y) returns 'foo(x, y).
+Where: R : ComparableRepresentation K : KernelCategory(%) applyQuote(foo, x, y) returns 'foo(x, y).
 
 - **From**: `FunctionSpace2(R,K)`
 
 ##### `applyQuote` : `(Symbol, %, %, %) -> %`
 
-applyQuote(foo, x, y, z) returns 'foo(x, y, z).
+Where: R : ComparableRepresentation K : KernelCategory(%) applyQuote(foo, x, y, z) returns 'foo(x, y, z).
 
 - **From**: `FunctionSpace2(R,K)`
 
 ##### `applyQuote` : `(Symbol, %, %, %, %) -> %`
 
-applyQuote(foo, x, y, z, t) returns 'foo(x, y, z, t).
+Where: R : ComparableRepresentation K : KernelCategory(%) applyQuote(foo, x, y, z, t) returns 'foo(x, y, z, t).
 
 - **From**: `FunctionSpace2(R,K)`
 
 ##### `applyQuote` : `(Symbol, List(%)) -> %`
 
-applyQuote(foo, [x1, ..., xn]) returns 'foo(x1, ..., xn).
+Where: R : ComparableRepresentation K : KernelCategory(%) applyQuote(foo, [x1, ..., xn]) returns 'foo(x1, ..., xn).
 
 - **From**: `FunctionSpace2(R,K)`
 
@@ -1454,7 +1454,7 @@ applyQuote(foo, [x1, ..., xn]) returns 'foo(x1, ..., xn).
 
 ##### `argument` : `% -> R`
 
-argument(x) returns the angle made by (1, 0) and x.
+Where: E : OrderedSet argument(x) returns the angle made by (1, 0) and x.
 
 - **From**: `ComplexCategory(R)`
 
@@ -1550,7 +1550,7 @@ basis() returns the fixed R-module basis.
 
 #### `belong?` <a id="belong"></a>
 
-belong?(op) tests if % accepts op as applicable to its elements.
+Where: R : Join(ComparableRepresentation,IntegralDomain) F : Join(FunctionSpace(R),RadicalCategory) belong?(op) tests if % accepts op as applicable to its elements.
 
 - **Signature**: `BasicOperator -> Boolean`
 - **From**: `ExpressionSpace2(K)`
@@ -1644,7 +1644,7 @@ characteristic() returns the characteristic of the ring.
 
 ##### `characteristicPolynomial` : `% -> UP`
 
-characteristicPolynomial(a) returns the characteristic polynomial of the regular representation of a with respect to any basis.
+Where: R : CommutativeRing characteristicPolynomial(a) returns the characteristic polynomial of the regular representation of a with respect to any basis.
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -1754,19 +1754,19 @@ coerce(expr) coerces expr to a WSRational if possible.
 
 ##### `coerce` : `R -> %`
 
-coerce(r) maps the ring element r to a member of the algebra.
+Where: R : Ring VarSet : OrderedSet E : OrderedAbelianMonoidSup P : PolynomialCategory(R,E,VarSet) vl : List(VarSet) wl : List(NonNegativeInteger) wtlevel : NonNegativeInteger coerce(r) maps the ring element r to a member of the algebra.
 
 - **From**: `Algebra(R)`
 
 ##### `coerce` : `S -> %`
 
-coerce(a) transforms a into an element of %.
+Where: R : Ring coerce(a) transforms a into an element of %.
 
 - **From**: `CoercibleFrom(S)`
 
 ##### `coerce` : `Fraction(R) -> %`
 
-coerce(q) returns q as an element of %.
+Where: R : Join(CommutativeRing,Algebra(Fraction(Integer))) E : Join(OrderedSet,AbelianGroup) coerce(q) returns q as an element of %.
 
 - **From**: `FunctionSpace2(R,K)`
 
@@ -1778,11 +1778,17 @@ coerce(f) returns f as an element of %.
 
 ##### `coerce` : `List(E) -> %`
 
-coerce(list) tries to coerce list to a WSAggregate.
+Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCategory(F,Expon,VarSet) coerce(list) tries to coerce list to a WSAggregate.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `coerce` : `Polynomial(Fraction(R)) -> %`
+
+Where: R : Ring vl : List(Symbol) wl : List(NonNegativeInteger) wtlevel : NonNegativeInteger coerce(p) returns p as an element of %.
+
+- **From**: `FunctionSpace2(R,K)`
+
+##### `coerce` : `SparseMultivariatePolynomial(R,K) -> %`
 
 coerce(p) returns p as an element of %.
 
@@ -1790,19 +1796,19 @@ coerce(p) returns p as an element of %.
 
 ##### `coerce` : `% -> S`
 
-coerce(a) transforms a into an element of S.
+Where: Kernels : SetCategory R : PartialDifferentialRing(Kernels) var : Kernels coerce(a) transforms a into an element of S.
 
 - **From**: `CoercibleTo(S)`
 
 ##### `coerce` : `% -> JLObject`
 
-coerce(obj) coerces obj to JLObject. Convenience function.
+Where: R : JLObjectRing coerce(obj) coerces obj to JLObject. Convenience function.
 
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 ##### `coerce` : `% -> WSExpression`
 
-coerce(expr) returns the WSExpression representation of expr.
+Where: S : Type coerce(expr) returns the WSExpression representation of expr.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -1858,7 +1864,7 @@ collect(expr, vars) collects same power terms with respect to variables in vars.
 
 #### `commutator` <a id="commutator"></a>
 
-commutator(a, b) returns a*b-b*a.
+Where: JB : JetBundleCategory D : JetBundleFunctionCategory(JB) commutator(a, b) returns a*b-b*a.
 
 - **Signature**: `(%, %) -> %`
 - **From**: `NonAssociativeRng`
@@ -1908,7 +1914,7 @@ convert(p) converts p to a WSExpression.
 
 ##### `convert` : `UP -> %`
 
-convert(up) converts the univariate polynomial up to an algebra element, reducing by the definingPolynomial() if necessary.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory convert(up) converts the univariate polynomial up to an algebra element, reducing by the definingPolynomial() if necessary.
 
 - **From**: `MonogenicAlgebra(R,UP)`
 
@@ -1926,7 +1932,7 @@ convert([a1, .., an]) returns a1*v1 + ... + an*vn, where v1, ..., vn are the ele
 
 ##### `convert` : `% -> S`
 
-convert(a) transforms a into an element of S.
+Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S.
 
 - **From**: `ConvertibleTo(S)`
 
@@ -1966,19 +1972,19 @@ coordinates([v1, ..., vm]) returns the coordinates of the vi's with respect to t
 
 ##### `coordinates` : `(Vector(%), Vector(%)) -> Matrix(R)`
 
-coordinates([v1, ..., vm], basis) returns the coordinates of the vi's with respect to the basis basis. The coordinates of vi are contained in the ith row of the matrix returned by this function.
+Where: R : Join(SemiRng,AbelianMonoid) coordinates([v1, ..., vm], basis) returns the coordinates of the vi's with respect to the basis basis. The coordinates of vi are contained in the ith row of the matrix returned by this function.
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
 ##### `coordinates` : `% -> Vector(R)`
 
-coordinates(a) returns the coordinates of a with respect to the fixed R-module basis.
+Where: R : CommutativeRing coordinates(a) returns the coordinates of a with respect to the fixed R-module basis.
 
 - **From**: `FramedModule(R)`
 
 ##### `coordinates` : `(%, Vector(%)) -> Vector(R)`
 
-coordinates(a, basis) returns the coordinates of a with respect to the basis basis.
+Where: R : Join(SemiRng,AbelianMonoid) coordinates(a, basis) returns the coordinates of a with respect to the basis basis.
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -2000,14 +2006,14 @@ Operation defined in WSExpression.
 
 #### `cos` <a id="cos"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1434)\]
 
-cos(x) returns the cosine of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory cos(x) returns the cosine of x.
 
 - **Signature**: `% -> %`
 - **From**: `TrigonometricFunctionCategory`
 
 #### `cosh` <a id="cosh"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1450)\]
 
-cosh(x) returns the hyperbolic cosine of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory cosh(x) returns the hyperbolic cosine of x.
 
 - **Signature**: `% -> %`
 - **From**: `HyperbolicFunctionCategory`
@@ -2151,7 +2157,7 @@ definingPolynomial(x) returns an expression p such that p(x) = 0.
 
 ##### `definingPolynomial` : `() -> UP`
 
-definingPolynomial() returns the minimal polynomial which generator() satisfies.
+Where: TheField : Join(OrderedRing,Field) ThePols : UnivariatePolynomialCategory(TheField) definingPolynomial() returns the minimal polynomial which generator() satisfies.
 
 - **From**: `MonogenicAlgebra(R,UP)`
 
@@ -2167,7 +2173,7 @@ degree() returns conversion factor from degrees to radians, π/180.
 
 #### `delete` <a id="delete"></a>
 
-delete(l, inds) deletes element(s) of the list l at index(es) inds.
+Where: S : Type delete(l, inds) deletes element(s) of the list l at index(es) inds.
 
 - **Signature**: `(%, WSList(WSInteger)) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -2176,7 +2182,7 @@ delete(l, inds) deletes element(s) of the list l at index(es) inds.
 
 ##### `denom` : `% -> SparseMultivariatePolynomial(R,K)`
 
-denom(f) returns the denominator of f viewed as a polynomial in the kernels over R.
+Where: S : IntegralDomain denom(f) returns the denominator of f viewed as a polynomial in the kernels over R.
 
 - **From**: `FunctionSpace2(R,K)`
 
@@ -2225,37 +2231,37 @@ fprimex:=derivative(operator('f),1,x)
 
 ##### `differentiate` : `(%, S) -> %`
 
-differentiate(x, v) computes the partial derivative of x with respect to v.
+Where: JB : JetBundleCategory differentiate(x, v) computes the partial derivative of x with respect to v.
 
 - **From**: `PartialDifferentialRing(S)`
 
 ##### `differentiate` : `(%, S, NonNegativeInteger) -> %`
 
-differentiate(x, s, n) computes multiple partial derivatives, n-th derivative of x with respect to s.
+Where: S : SetCategory differentiate(x, s, n) computes multiple partial derivatives, n-th derivative of x with respect to s.
 
 - **From**: `PartialDifferentialRing(S)`
 
 ##### `differentiate` : `(%, List(S)) -> %`
 
-differentiate(x, [s1, ...sn]) computes successive partial derivatives, differentiate(...differentiate(x, s1)..., sn).
+Where: S : SetCategory differentiate(x, [s1, ...sn]) computes successive partial derivatives, differentiate(...differentiate(x, s1)..., sn).
 
 - **From**: `PartialDifferentialRing(S)`
 
 ##### `differentiate` : `(%, List(S), List(NonNegativeInteger)) -> %`
 
-differentiate(x, [s1, ..., sn], [n1, ..., nn]) computes multiple partial derivatives,
+Where: S : SetCategory differentiate(x, [s1, ..., sn], [n1, ..., nn]) computes multiple partial derivatives,
 
 - **From**: `PartialDifferentialRing(S)`
 
 ##### `differentiate` : `(%, (R -> R)) -> %`
 
-differentiate(x, deriv) differentiates x extending the derivation deriv on R.
+Where: S : SetCategory differentiate(x, deriv) differentiates x extending the derivation deriv on R.
 
 - **From**: `DifferentialExtension(R)`
 
 ##### `differentiate` : `(%, (R -> R), NonNegativeInteger) -> %`
 
-differentiate(x, deriv, n) differentiate x n times using a derivation which extends deriv on R.
+Where: R : Join(SemiRng,AbelianMonoid) differentiate(x, deriv, n) differentiate x n times using a derivation which extends deriv on R.
 
 - **From**: `DifferentialExtension(R)`
 
@@ -2352,13 +2358,13 @@ discriminant(p, x) returns the discriminant of p with respect to x.
 
 ##### `discriminant` : `() -> R`
 
-discriminant() = determinant(traceMatrix()).
+Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet discriminant() = determinant(traceMatrix()).
 
 - **From**: `FramedAlgebra(R,UP)`
 
 ##### `discriminant` : `Vector(%) -> R`
 
-discriminant([v1, .., vn]) returns determinant(traceMatrix([v1, .., vn])).
+Where: R : IntegralDomain polR : UnivariatePolynomialCategory(R) discriminant([v1, .., vn]) returns determinant(traceMatrix([v1, .., vn])).
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -2439,67 +2445,67 @@ ellipticThetaPrime(a, u, q) computes the derivative of the theta function, a ran
 
 ##### `elt` : `(BasicOperator, %) -> %`
 
-elt(op, x) or op(x) applies the unary operator op to x.
+Where: R : Type Row : IndexedAggregate(Integer,R) Col : IndexedAggregate(Integer,R) elt(op, x) or op(x) applies the unary operator op to x.
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `elt` : `(BasicOperator, %, %) -> %`
 
-elt(op, x, y) or op(x, y) applies the binary operator op to x and y.
+Where: K : KernelCategory(%) elt(op, x, y) or op(x, y) applies the binary operator op to x and y.
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `elt` : `(BasicOperator, %, %, %) -> %`
 
-elt(op, x, y, z) or op(x, y, z) applies the ternary operator op to x, y and z.
+Where: K : KernelCategory(%) elt(op, x, y, z) or op(x, y, z) applies the ternary operator op to x, y and z.
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `elt` : `(BasicOperator, %, %, %, %) -> %`
 
-elt(op, x, y, z, t) or op(x, y, z, t) applies the 4-ary operator op to x, y, z and t.
+Where: K : KernelCategory(%) elt(op, x, y, z, t) or op(x, y, z, t) applies the 4-ary operator op to x, y, z and t.
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `elt` : `(BasicOperator, %, %, %, %, %) -> %`
 
-elt(op, x, y, z, t, s) applies the 5-ary operator op to x, y, z, t and s
+Where: K : KernelCategory(%) elt(op, x, y, z, t, s) applies the 5-ary operator op to x, y, z, t and s
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `elt` : `(BasicOperator, %, %, %, %, %, %) -> %`
 
-elt(op, x, y, z, t, s, r) applies the 6-ary operator op to x, y, z, t, s and r
+Where: K : KernelCategory(%) elt(op, x, y, z, t, s, r) applies the 6-ary operator op to x, y, z, t, s and r
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `elt` : `(BasicOperator, %, %, %, %, %, %, %) -> %`
 
-elt(op, x, y, z, t, s, r, q) applies the 7-ary operator op to x, y, z, t, s, r and q
+Where: K : KernelCategory(%) elt(op, x, y, z, t, s, r, q) applies the 7-ary operator op to x, y, z, t, s, r and q
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `elt` : `(BasicOperator, %, %, %, %, %, %, %, %) -> %`
 
-elt(op, x, y, z, t, s, r, q, p) applies the 8-ary operator op to x, y, z, t, s, r, q and p
+Where: K : KernelCategory(%) elt(op, x, y, z, t, s, r, q, p) applies the 8-ary operator op to x, y, z, t, s, r, q and p
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `elt` : `(BasicOperator, %, %, %, %, %, %, %, %, %) -> %`
 
-elt(op, x, y, z, t, s, r, q, p, o) applies the 9-ary operator op to x, y, z, t, s, r, q, p and o
+Where: K : KernelCategory(%) elt(op, x, y, z, t, s, r, q, p, o) applies the 9-ary operator op to x, y, z, t, s, r, q, p and o
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `elt` : `(BasicOperator, List(%)) -> %`
 
-elt(op, [x1, ..., xn]) or op([x1, ..., xn]) applies the n-ary operator op to x1, ..., xn.
+Where: K : KernelCategory(%) elt(op, [x1, ..., xn]) or op([x1, ..., xn]) applies the n-ary operator op to x1, ..., xn.
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `elt` : `(%, Integer) -> E`
 
-elt(agg,i) returns the i-th element.
+Where: C : OrderedSet D : Ring elt(agg,i) returns the i-th element.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -2525,7 +2531,7 @@ erf(x,x1) computes the generalized error function.
 
 ##### `erf` : `% -> %`
 
-erf(x) returns the error function of x, 2 / sqrt(%pi) times the integral of exp(-x^2) dx.
+Where: Options : JLObjDict erf(x) returns the error function of x, 2 / sqrt(%pi) times the integral of exp(-x^2) dx.
 
 - **From**: `LiouvillianFunctionCategory`
 
@@ -2537,7 +2543,7 @@ erfc(x) computes the complementary error function.
 
 #### `erfi` <a id="erfi"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1466)\]
 
-erfi(x) denotes -%i*erf(%i*x)
+Where: Options : JLObjDict erfi(x) denotes -%i*erf(%i*x)
 
 - **Signature**: `% -> %`
 - **From**: `LiouvillianFunctionCategory`
@@ -2575,85 +2581,97 @@ eulerPhi(n) is the totient function, i.e. the number of integers that are relati
 
 ##### `eval` : `(%, A, B) -> %`
 
-eval(f, x, v) replaces x by v in f.
+Where: R : NMRing x : Symbol eval(f, x, v) replaces x by v in f.
 
 - **From**: `InnerEvalable(A,B)`
 
 ##### `eval` : `(%, BasicOperator, %, Symbol) -> %`
 
-eval(x, s, f, y) replaces every s(a) in x by f(y) with y replaced by a for any a.
+Where: VarSet : OrderedSet R : CommutativeRing eval(x, s, f, y) replaces every s(a) in x by f(y) with y replaced by a for any a.
 
 - **From**: `FunctionSpace2(R,K)`
 
 ##### `eval` : `(%, BasicOperator, (%% -> %%)) -> %`
 
-eval(x, s, f) replaces every s(a) in x by f(a) for any a.
+Where: R : ComparableRepresentation K : KernelCategory(%) eval(x, s, f) replaces every s(a) in x by f(a) for any a.
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `eval` : `(%, BasicOperator, (List(%%) -> %%)) -> %`
 
-eval(x, s, f) replaces every s(a1, .., am) in x by f(a1, .., am) for any a1, ..., am.
+Where: K : KernelCategory(%) eval(x, s, f) replaces every s(a1, .., am) in x by f(a1, .., am) for any a1, ..., am.
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `eval` : `(%, Equation(R)) -> %`
 
-eval(f, x = v) replaces x by v in f.
+Where: K : KernelCategory(%) eval(f, x = v) replaces x by v in f.
 
 - **From**: `Evalable(R)`
 
 ##### `eval` : `(%, List(A), List(B)) -> %`
 
-eval(f, [x1, ..., xn], [v1, ..., vn]) replaces xi by vi in f.
+Where: S : Type eval(f, [x1, ..., xn], [v1, ..., vn]) replaces xi by vi in f.
 
 - **From**: `InnerEvalable(A,B)`
 
 ##### `eval` : `(%, List(BasicOperator), List(%), Symbol) -> %`
 
-eval(x, [s1, ..., sm], [f1, ..., fm], y) replaces every si(a) in x by fi(y) with y replaced by a for any a.
+Where: VarSet : OrderedSet R : CommutativeRing eval(x, [s1, ..., sm], [f1, ..., fm], y) replaces every si(a) in x by fi(y) with y replaced by a for any a.
 
 - **From**: `FunctionSpace2(R,K)`
 
 ##### `eval` : `(%, List(BasicOperator), List((%% -> %%))) -> %`
 
-eval(x, [s1, ..., sm], [f1, ..., fm]) replaces every si(a) in x by fi(a) for any a.
+Where: R : ComparableRepresentation K : KernelCategory(%) eval(x, [s1, ..., sm], [f1, ..., fm]) replaces every si(a) in x by fi(a) for any a.
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `eval` : `(%, List(BasicOperator), List((List(%%) -> %%))) -> %`
 
-eval(x, [s1, ..., sm], [f1, ..., fm]) replaces every si(a1, ..., an) in x by fi(a1, ..., an) for any a1, ..., an.
+Where: K : KernelCategory(%) eval(x, [s1, ..., sm], [f1, ..., fm]) replaces every si(a1, ..., an) in x by fi(a1, ..., an) for any a1, ..., an.
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `eval` : `(%, List(Equation(R))) -> %`
 
-eval(f, [x1 = v1, ..., xn = vn]) replaces xi by vi in f.
+Where: K : KernelCategory(%) eval(f, [x1 = v1, ..., xn = vn]) replaces xi by vi in f.
 
 - **From**: `Evalable(R)`
 
+##### `eval` : `(%, List(Symbol), List((%% -> %%))) -> %`
+
+Where: R : NMRing VarSet : List(Symbol) eval(x, [s1, ..., sm], [f1, ..., fm]) replaces every si(a) in x by fi(a) for any a.
+
+- **From**: `ExpressionSpace2(K)`
+
 ##### `eval` : `(%, List(Symbol), List(NonNegativeInteger), List((%% -> %%))) -> %`
 
-eval(x, [s1, ..., sm], [n1, ..., nm], [f1, ..., fm]) replaces every si(a)^ni in x by fi(a) for any a.
+Where: K : KernelCategory(%) eval(x, [s1, ..., sm], [n1, ..., nm], [f1, ..., fm]) replaces every si(a)^ni in x by fi(a) for any a.
 
 - **From**: `FunctionSpace2(R,K)`
 
 ##### `eval` : `(%, List(Symbol), List(NonNegativeInteger), List((List(%%) -> %%))) -> %`
 
-eval(x, [s1, ..., sm], [n1, ..., nm], [f1, ..., fm]) replaces every si(a1, ..., an)^ni in x by fi(a1, ..., an) for any a1, ..., am.
+Where: R : ComparableRepresentation K : KernelCategory(%) eval(x, [s1, ..., sm], [n1, ..., nm], [f1, ..., fm]) replaces every si(a1, ..., an)^ni in x by fi(a1, ..., an) for any a1, ..., am.
 
 - **From**: `FunctionSpace2(R,K)`
 
+##### `eval` : `(%, Symbol, (%% -> %%)) -> %`
+
+Where: R : NMRing VarSet : List(Symbol) eval(x, s, f) replaces every s(a) in x by f(a) for any a.
+
+- **From**: `ExpressionSpace2(K)`
+
 ##### `eval` : `(%, Symbol, NonNegativeInteger, (%% -> %%)) -> %`
 
-eval(x, s, n, f) replaces every s(a)^n in x by f(a) for any a.
+Where: K : KernelCategory(%) eval(x, s, n, f) replaces every s(a)^n in x by f(a) for any a.
 
 - **From**: `FunctionSpace2(R,K)`
 
 ##### `eval` : `(%, Symbol, NonNegativeInteger, (List(%%) -> %%)) -> %`
 
-eval(x, s, n, f) replaces every s(a1, ..., am)^n in x by f(a1, ..., am) for any a1, ..., am.
+Where: R : ComparableRepresentation K : KernelCategory(%) eval(x, s, n, f) replaces every s(a1, ..., am)^n in x by f(a1, ..., am) for any a1, ..., am.
 
 - **From**: `FunctionSpace2(R,K)`
 
@@ -2888,7 +2906,7 @@ factor(1 + x^2, "GaussianIntegers -> True")
 
 ##### `factor` : `% -> Factored(%)`
 
-factor(x) returns the factorization of x into irreducibles.
+Where: R : Join(NMRing,IntegralDomain) factor(x) returns the factorization of x into irreducibles.
 
 - **From**: `UniqueFactorizationDomain`
 
@@ -3047,7 +3065,7 @@ findRoot(sin(x) + cos(x), "{x, 0}")
 
 ##### `first` : `% -> E`
 
-first(agg) returns the first element of agg.
+Where: A : SetCategory B : SetCategory first(agg) returns the first element of agg.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -3100,7 +3118,7 @@ freeOf?(x, y) tests if x does not contain any occurrence of y, where y is a sing
 
 ##### `freeOf?` : `(%, Symbol) -> Boolean`
 
-freeOf?(x, s) tests if x does not contain any operator whose name is s.
+Where: JB : JetBundleCategory freeOf?(x, s) tests if x does not contain any operator whose name is s.
 
 - **From**: `ExpressionSpace2(K)`
 
@@ -3183,7 +3201,7 @@ gegenbauerC(n,lambda,x) returns the Gegenbauer polynomial or evaluates it at x i
 
 #### `generator` <a id="generator"></a>
 
-generator() returns the generator for this domain.
+Where: g : Symbol generator() returns the generator for this domain.
 
 - **Signature**: `() -> %`
 - **From**: `MonogenicAlgebra(R,UP)`
@@ -3208,7 +3226,7 @@ groebnerBasis(lpoly, lvar, opt) computes a Groebner basis from the list of polyn
 
 ##### `ground` : `% -> R`
 
-ground(f) returns f as an element of R. An error occurs if f is not an element of R.
+Where: R : Join(SemiRng,AbelianMonoid) E : Join(AbelianMonoid,OrderedAbelianSemiGroup) ground(f) returns f as an element of R. An error occurs if f is not an element of R.
 
 - **From**: `FunctionSpace2(R,K)`
 
@@ -3218,7 +3236,7 @@ Operation defined in WSExpression.
 
 #### `ground?` <a id="ground"></a>
 
-ground?(f) tests if f is an element of R.
+Where: R : Join(SemiRng,AbelianMonoid) E : Join(AbelianMonoid,OrderedAbelianSemiGroup) ground?(f) tests if f is an element of R.
 
 - **Signature**: `% -> Boolean`
 - **From**: `FunctionSpace2(R,K)`
@@ -3323,7 +3341,7 @@ haversine(z) computes the Haversine of z.
 
 #### `height` <a id="height"></a>
 
-height(f) returns the highest nesting level appearing in f. Constants have height 0. Symbols have height 1. For any operator op and expressions f1, ..., fn, op(f1, ..., fn) has height equal to 1 + max(height(f1), ..., height(fn)).
+Where: R : Ring UP : UnivariatePolynomialCategory(R) F : Join(FloatingPointSystem,RetractableTo(R),Field,TranscendentalFunctionCategory,ElementaryFunctionCategory) height(f) returns the highest nesting level appearing in f. Constants have height 0. Symbols have height 1. For any operator op and expressions f1, ..., fn, op(f1, ..., fn) has height equal to 1 + max(height(f1), ..., height(fn)).
 
 - **Signature**: `% -> NonNegativeInteger`
 - **From**: `ExpressionSpace2(K)`
@@ -3392,7 +3410,7 @@ hypergeometricU(a,b,z) is the confluent hypergeometric function U.
 
 ##### `imag` : `% -> R`
 
-imag(x) returns imaginary part of x.
+Where: R : Join(GcdDomain,ComparableRepresentation,RetractableTo(Integer),LinearlyExplicitOver(Integer)) F : Join(AlgebraicallyClosedField,TranscendentalFunctionCategory,FunctionSpace(R)) imag(x) returns imaginary part of x.
 
 - **From**: `ComplexCategory(R)`
 
@@ -3411,7 +3429,7 @@ imaginary() = sqrt(-1) = %i.
 
 ##### `insert` : `(%, E, WSInteger) -> %`
 
-insert(l, elt, ind) inserts elt to the list l at index ind.
+Where: S : Type insert(l, elt, ind) inserts elt to the list l at index ind.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -3482,7 +3500,7 @@ intersection(agg1, agg2) is the intersection operator.
 
 #### `inv` <a id="inv"></a>
 
-inv x returns the multiplicative inverse of x. Error: if x is 0.
+Where: R : OrderedAbelianSemiGroup inv x returns the multiplicative inverse of x. Error: if x is 0.
 
 - **Signature**: `% -> %`
 - **From**: `DivisionRing`
@@ -3581,19 +3599,19 @@ is?(x, s) tests if x is a kernel and if the name of its operator is s.
 
 ##### `isExpt` : `% -> Union(Record(var: K,exponent: Integer),"failed")`
 
-isExpt(p) returns [x, n] if p = x^n and n ~= 0.
+Where: R : SetCategory isExpt(p) returns [x, n] if p = x^n and n ~= 0.
 
 - **From**: `FunctionSpace2(R,K)`
 
 ##### `isExpt` : `(%, BasicOperator) -> Union(Record(var: K,exponent: Integer),"failed")`
 
-isExpt(p, op) returns [x, n] if p = x^n and n ~= 0 and x = op(a).
+Where: R : ComparableRepresentation K : KernelCategory(%) isExpt(p, op) returns [x, n] if p = x^n and n ~= 0 and x = op(a).
 
 - **From**: `FunctionSpace2(R,K)`
 
 ##### `isExpt` : `(%, Symbol) -> Union(Record(var: K,exponent: Integer),"failed")`
 
-isExpt(p, f) returns [x, n] if p = x^n and n ~= 0 and x = f(a).
+Where: R : ComparableRepresentation K : KernelCategory(%) isExpt(p, f) returns [x, n] if p = x^n and n ~= 0 and x = f(a).
 
 - **From**: `FunctionSpace2(R,K)`
 
@@ -3630,7 +3648,7 @@ isPlus(p) returns [m1, ..., mn] if p = m1 +...+ mn and n > 1.
 
 #### `isPower` <a id="ispower"></a>
 
-isPower(p) returns [x, n] if p = x^n and n ~= 0.
+Where: R : SetCategory isPower(p) returns [x, n] if p = x^n and n ~= 0.
 
 - **Signature**: `% -> Union(Record(val: %,exponent: Integer),"failed")`
 - **From**: `FunctionSpace2(R,K)`
@@ -4214,7 +4232,7 @@ jlWSEval(func, list) evaluates the WS function func on a list of arguments.
 
 ##### `jlWSEval` : `(String, %) -> WSExpression`
 
-jlWSEval(func, x) evaluates the Wolfram function func on x.
+Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -4294,7 +4312,7 @@ jlref(str) evaluates the Julia command str and returns the corresponding FriCAS 
 
 #### `join` <a id="join"></a>
 
-join(agg1, agg2) joins the two aggregates agg1 and agg2.
+Where: C : OrderedSet D : Ring join(agg1, agg2) joins the two aggregates agg1 and agg2.
 
 - **Signature**: `(%, %) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -4337,7 +4355,7 @@ kernel(op, x) constructs op(x) without evaluating it.
 
 ##### `kernel` : `(BasicOperator, List(%)) -> %`
 
-kernel(op, [f1, ..., fn]) constructs op(f1, ..., fn) without evaluating it.
+Where: K : KernelCategory(%) kernel(op, [f1, ..., fn]) constructs op(f1, ..., fn) without evaluating it.
 
 - **From**: `ExpressionSpace2(K)`
 
@@ -4351,7 +4369,7 @@ kernels(f) returns the list of all the top-level kernels appearing in f, but not
 
 ##### `kernels` : `List(%) -> List(K)`
 
-kernels([f1,...,fn]) returns the list of all the top-level kernels appearing in f1, ..., fn but not the ones appearing in the arguments of the top-level kernels.
+Where: K : KernelCategory(%) kernels([f1,...,fn]) returns the list of all the top-level kernels appearing in f1, ..., fn but not the ones appearing in the arguments of the top-level kernels.
 
 - **From**: `ExpressionSpace2(K)`
 
@@ -4432,7 +4450,7 @@ lambertW(z) = w is the principal branch of the solution to the equation we^w = z
 
 ##### `last` : `% -> E`
 
-last(agg) returns the last element of agg.
+Where: S : Type last(agg) returns the last element of agg.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -4484,7 +4502,7 @@ leftPower(a, n) returns the n-th left power of a, leftPower(a, n) := a * leftPow
 
 #### `leftRecip` <a id="leftrecip"></a>
 
-leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
@@ -4521,7 +4539,7 @@ length(expr) returns the length of expr seen as a list.
 
 ##### `length` : `% -> WSInteger`
 
-length(agg) returns the length of agg. 0 if it is a scalar.
+Where: VarSet : OrderedSet length(agg) returns the length of agg. 0 if it is a scalar.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -4552,7 +4570,7 @@ li(x) returns the logarithmic integral of x, the integral of dx / log(x).
 
 ##### `lift` : `% -> UP`
 
-lift(z) returns a minimal degree univariate polynomial up such that z=reduce up.
+Where: R : Ring Rep : UnivariatePolynomialCategory(R) lift(z) returns a minimal degree univariate polynomial up such that z=reduce up.
 
 - **From**: `MonogenicAlgebra(R,UP)`
 
@@ -4647,13 +4665,13 @@ Operation defined in WSExpression.
 
 ##### `map` : `((%% -> %%), K) -> %`
 
-map(f, k) returns op(f(x1), ..., f(xn)) where k = op(x1, ..., xn).
+Where: S : SetCategory map(f, k) returns op(f(x1), ..., f(xn)) where k = op(x1, ..., xn).
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `map` : `((R -> R), %) -> %`
 
-map(f, ex) evaluates ex, applying f to values of type R in ex.
+Where: R : IntegralDomain map(f, ex) evaluates ex, applying f to values of type R in ex.
 
 - **From**: `FullyEvalableOver(R)`
 
@@ -4783,7 +4801,7 @@ minimalPolynomial(expr,var, elem) returns the minimal polynomial in the variable
 
 ##### `minimalPolynomial` : `% -> UP`
 
-minimalPolynomial(a) returns the minimal polynomial of a.
+Where: R : NMRing x : Symbol minimalPolynomial(a) returns the minimal polynomial of a.
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -4832,7 +4850,7 @@ multiEuclidean([f1, ..., fn], z) returns a list of coefficients [a1, ..., an] su
 
 #### `mutable?` <a id="mutable"></a>
 
-mutable?(obj) checks whether or not obj is mutable.
+Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`JLObjectType`](JLObjectType.md)
@@ -4847,7 +4865,7 @@ negative?(expr) checks whether or not expr is negative.
 
 ##### `norm` : `% -> R`
 
-norm(x) returns x * conjugate(x)
+Where: R : GcdDomain PolR : UnivariatePolynomialCategory(R) E : MonogenicAlgebra(R,PolR) PolE : UnivariatePolynomialCategory(E) norm(x) returns x * conjugate(x)
 
 - **From**: `ComplexCategory(R)`
 
@@ -4905,7 +4923,7 @@ numberForm(x, expr) returns the approximate printed representation of x with exp
 
 ##### `numer` : `% -> SparseMultivariatePolynomial(R,K)`
 
-numer(f) returns the numerator of f viewed as a polynomial in the kernels over R if R is an integral domain. If not, then numer(f) = f viewed as a polynomial in the kernels over R.
+Where: S : IntegralDomain numer(f) returns the numerator of f viewed as a polynomial in the kernels over R if R is an integral domain. If not, then numer(f) = f viewed as a polynomial in the kernels over R.
 
 - **From**: `FunctionSpace2(R,K)`
 
@@ -4929,7 +4947,7 @@ numerator(expr) returns the numerator of expr.
 
 ##### `numeric` : `% -> WSExpression`
 
-numeric(expr) returns numerical expr if possible.
+Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -5069,7 +5087,7 @@ one?(a) tests whether a is the unit 1.
 
 #### `operator` <a id="operator"></a>
 
-operator(op) returns a copy of op with the domain-dependent properties appropriate for %.
+Where: R : Join(ComparableRepresentation,IntegralDomain) F : Join(FunctionSpace(R),RadicalCategory) operator(op) returns a copy of op with the domain-dependent properties appropriate for %.
 
 - **Signature**: `BasicOperator -> BasicOperator`
 - **From**: `ExpressionSpace2(K)`
@@ -5465,7 +5483,7 @@ ramanujanTauZ(t) computes the Ramanujan tau Z-function of t.
 
 #### `rank` <a id="rank"></a>
 
-rank() returns the rank of the algebra.
+Where: F : Field rank() returns the rank of the algebra.
 
 - **Signature**: `() -> PositiveInteger`
 - **From**: `FiniteRankAlgebra(R,UP)`
@@ -5500,7 +5518,7 @@ rationalExpression?(p,vlist) checks whether or not p is a rational expression in
 
 ##### `real` : `% -> R`
 
-real(x) returns real part of x.
+Where: R : Join(GcdDomain,ComparableRepresentation,RetractableTo(Integer),LinearlyExplicitOver(Integer)) F : Join(AlgebraicallyClosedField,TranscendentalFunctionCategory,FunctionSpace(R)) real(x) returns real part of x.
 
 - **From**: `ComplexCategory(R)`
 
@@ -5532,7 +5550,7 @@ realNumericSolve(expr, vars) returns the real solution(s) to the expression expr
 
 #### `recip` <a id="recip"></a>
 
-recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
@@ -5557,13 +5575,13 @@ reduce(expr,lvars,dom) tries to reduce the (in)equation in expr.
 
 ##### `reduce` : `UP -> %`
 
-reduce(up) converts the univariate polynomial up to an algebra element, reducing by the definingPolynomial() if necessary.
+Where: R : Ring Rep : UnivariatePolynomialCategory(R) reduce(up) converts the univariate polynomial up to an algebra element, reducing by the definingPolynomial() if necessary.
 
 - **From**: `MonogenicAlgebra(R,UP)`
 
 ##### `reduce` : `Fraction(UP) -> Union(%,"failed")`
 
-reduce(frac) converts the fraction frac to an algebra element.
+Where: C : GcdDomain E : OrderedAbelianMonoidSup R : Join(FiniteAbelianMonoidRing(C,E),VariablesCommuteWithCoefficients) reduce(frac) converts the fraction frac to an algebra element.
 
 - **From**: `MonogenicAlgebra(R,UP)`
 
@@ -5579,13 +5597,13 @@ Operation defined in WSExpression.
 
 ##### `reducedSystem` : `Matrix(%) -> Matrix(R)`
 
-reducedSystem(A) returns a matrix B such that A x = 0 and B x = 0 have the same solutions in R.
+Where: R : Join(IntegralDomain,ComparableRepresentation) F : FunctionSpace(R) reducedSystem(A) returns a matrix B such that A x = 0 and B x = 0 have the same solutions in R.
 
 - **From**: `LinearlyExplicitOver(R)`
 
 ##### `reducedSystem` : `(Matrix(%), Vector(%)) -> Record(mat: Matrix(R),vec: Vector(R))`
 
-reducedSystem(A, v) returns a matrix B and a vector w such that A x = v and B x = w have the same solutions in R.
+Where: R : Join(IntegralDomain,ComparableRepresentation) F : FunctionSpace(R) reducedSystem(A, v) returns a matrix B and a vector w such that A x = v and B x = w have the same solutions in R.
 
 - **From**: `LinearlyExplicitOver(R)`
 
@@ -5613,7 +5631,7 @@ regularRepresentation(a) returns the matrix m of the linear map defined by left 
 
 ##### `regularRepresentation` : `(%, Vector(%)) -> Matrix(R)`
 
-regularRepresentation(a, basis) returns the matrix m of the linear map defined by left multiplication by a with respect to the basis basis. That is for all x we have coordinates(a*x, basis) = m*coordinates(x, basis).
+Where: R : CommutativeRing UP : UnivariatePolynomialCategory(R) regularRepresentation(a, basis) returns the matrix m of the linear map defined by left multiplication by a with respect to the basis basis. That is for all x we have coordinates(a*x, basis) = m*coordinates(x, basis).
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -5634,7 +5652,7 @@ x rem y is the same as divide(x, y).remainder. See divide from EuclideanDomain.
 
 #### `removeDuplicates` <a id="removeduplicates"></a>
 
-removeDuplicates(agg) removes duplicate elements.
+Where: S : Type removeDuplicates(agg) removes duplicate elements.
 
 - **Signature**: `% -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -5683,7 +5701,7 @@ represents([a1, .., an]) returns a1*v1 + ... + an*vn, where v1, ..., vn are the 
 
 ##### `represents` : `(Vector(R), Vector(%)) -> %`
 
-represents([a1, .., an], [v1, .., vn]) returns a1*v1 + ... + an*vn.
+Where: R : Join(SemiRng,AbelianMonoid) represents([a1, .., an], [v1, .., vn]) returns a1*v1 + ... + an*vn.
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -5713,7 +5731,7 @@ residueSum(Gamma(x),x)
 
 #### `rest` <a id="rest"></a>
 
-rest(agg) returns agg without the first element.
+Where: S : Type rest(agg) returns agg without the first element.
 
 - **Signature**: `% -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -5816,19 +5834,19 @@ Operation defined in WSExpression.
 
 ##### `reverse` : `% -> %`
 
-reverse(agg) reverses the elements of agg.
+Where: S : Type reverse(agg) reverses the elements of agg.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `reverse` : `(%, WSInteger) -> %`
 
-reverse(agg, lev) reverses the elements of agg at level lev.
+Where: R : NMRing x : Symbol reverse(agg, lev) reverses the elements of agg at level lev.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 ##### `reverse` : `(%, WSList(WSInteger)) -> %`
 
-reverse(agg, levels) reverses the elements of agg using levels.
+Where: E : WSObject reverse(agg, levels) reverses the elements of agg using levels.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -5866,7 +5884,7 @@ riffle(agg, elts) riffles (interleaves) element(s) elts inserts them.
 
 ##### `riffle` : `(%, %, %) -> %`
 
-riffle(agg, elts, inds) riffles (interleaves) element(s) elts inserts them. If inds is min, max, n inserts at position min, min+n, min+2n..max.
+Where: E : WSObject riffle(agg, elts, inds) riffles (interleaves) element(s) elts inserts them. If inds is min, max, n inserts at position min, min+n, min+2n..max.
 
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
@@ -5886,7 +5904,7 @@ rightPower(a, n) returns the n-th right power of a, rightPower(a, n) := rightPow
 
 #### `rightRecip` <a id="rightrecip"></a>
 
-rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
@@ -5901,9 +5919,15 @@ rootOf(p) returns y such that p(y) = 0. Error: if p has more than one variable y
 
 ##### `rootOf` : `(%, Symbol) -> %`
 
-rootOf(p, y) returns y such that p(y) = 0. The object returned displays as 'y.
+Where: R : Join(ComparableRepresentation,IntegralDomain) rootOf(p, y) returns y such that p(y) = 0. The object returned displays as 'y.
 
 - **From**: `AlgebraicallyClosedFunctionSpace(R)`
+
+##### `rootOf` : `Polynomial(%) -> %`
+
+Where: R : Join(ComparableRepresentation,IntegralDomain) rootOf(p) returns y such that p(y) = 0. Error: if p has more than one variable y.
+
+- **From**: `AlgebraicallyClosedField`
 
 ##### `rootOf` : `SparseUnivariatePolynomial(%) -> %`
 
@@ -5911,13 +5935,11 @@ rootOf(p) returns y such that p(y) = 0.
 
 - **From**: `AlgebraicallyClosedField`
 
-##### `rootOf` : `Polynomial(%) -> %`
-
-Operation defined in WSExpression.
-
 ##### `rootOf` : `(SparseUnivariatePolynomial(%), Symbol) -> %`
 
-Operation defined in WSExpression.
+rootOf(p, y) returns y such that p(y) = 0. The object returned displays as 'y.
+
+- **From**: `AlgebraicallyClosedField`
 
 #### `rootReduce` <a id="rootreduce"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L972)\]
 
@@ -5942,13 +5964,13 @@ rootsOf(p, y) returns [y1, ..., yn] such that p(yi) = 0; Note: the returned valu
 
 ##### `rootsOf` : `(%, Symbol) -> List(%)`
 
-rootsOf(p, y) returns [y1, ..., yn] such that p(yi) = 0; The returned roots contain new symbols '%z0, '%z1 ...; Note: the new symbols are bound in the interpreter to the respective values.
+Where: R : Join(ComparableRepresentation,IntegralDomain) rootsOf(p, y) returns [y1, ..., yn] such that p(yi) = 0; The returned roots contain new symbols '%z0, '%z1 ...; Note: the new symbols are bound in the interpreter to the respective values.
 
 - **From**: `AlgebraicallyClosedFunctionSpace(R)`
 
 ##### `rootsOf` : `Polynomial(%) -> List(%)`
 
-rootsOf(p) returns [y1, ..., yn] such that p(yi) = 0. Note: the returned values y1, ..., yn contain new symbols which are bound in the interpreter to the respective values. Error: if p has more than one variable y.
+Where: R : Join(ComparableRepresentation,IntegralDomain) rootsOf(p) returns [y1, ..., yn] such that p(yi) = 0. Note: the returned values y1, ..., yn contain new symbols which are bound in the interpreter to the respective values. Error: if p has more than one variable y.
 
 - **From**: `AlgebraicallyClosedField`
 
@@ -5972,7 +5994,7 @@ round(x) returns the integer closest to x.
 
 #### `sample` <a id="sample"></a>
 
-sample yields a value of type %
+Where: minix : Integer dim : NonNegativeInteger R : CommutativeRing sample yields a value of type %
 
 - **Signature**: `() -> %`
 - **From**: `MagmaWithUnit`
@@ -6027,7 +6049,7 @@ series(inverseErfc(x),"{x,0,3}")
 
 #### `setIntersection` <a id="setintersection"></a>
 
-setIntersection(agg1, agg2) is the intersection set operator.
+Where: S : Type setIntersection(agg1, agg2) is the intersection set operator.
 
 - **Signature**: `(%, %) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -6093,7 +6115,7 @@ x:=jWSExpression("x"); simplify(sqrt(x^2), "x>0")
 
 #### `sin` <a id="sin"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1433)\]
 
-sin(x) returns the sine of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory sin(x) returns the sine of x.
 
 - **Signature**: `% -> %`
 - **From**: `TrigonometricFunctionCategory`
@@ -6106,7 +6128,7 @@ sinc(x) computes the unnormalized sinc of x, sin(x)/x and 0 if x = 0.
 
 #### `sinh` <a id="sinh"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1449)\]
 
-sinh(x) returns the hyperbolic sine of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory sinh(x) returns the hyperbolic sine of x.
 
 - **Signature**: `% -> %`
 - **From**: `HyperbolicFunctionCategory`
@@ -6147,7 +6169,7 @@ solve(expr, vars, dom) tries to solve the expression expr.
 
 ##### `solveLinearPolynomialEquation` : `(List(SparseUnivariatePolynomial(%)), SparseUnivariatePolynomial(%)) -> Union(List(SparseUnivariatePolynomial(%)),"failed")`
 
-solveLinearPolynomialEquation([f1, ..., fn], g) (where the fi are relatively prime to each other) returns a list of ai such that g/prod fi = sum ai/fi or returns "failed" if no such list of ai's exists.
+Where: F : FiniteFieldCategory FP : UnivariatePolynomialCategory(F) FPP : UnivariatePolynomialCategory(FP) solveLinearPolynomialEquation([f1, ..., fn], g) (where the fi are relatively prime to each other) returns a list of ai such that g/prod fi = sum ai/fi or returns "failed" if no such list of ai's exists.
 
 - **From**: `PolynomialFactorizationExplicit`
 
@@ -6157,14 +6179,14 @@ Operation defined in WSExpression.
 
 #### `sort` <a id="sort"></a>
 
-sort(agg) returns agg in sorted order. For complex numbers, sorts them by their real part first.
+Where: S : Type sort(agg) returns agg in sorted order. For complex numbers, sorts them by their real part first.
 
 - **Signature**: `% -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `sorted?` <a id="sorted"></a>
 
-sorted?(agg) checks whether agg is sorted or not.
+Where: S : Type sorted?(agg) checks whether agg is sorted or not.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
@@ -6208,14 +6230,14 @@ sqrt(x) returns the square root of x. The branch cut lies along the negative rea
 
 #### `squareFree` <a id="squarefree"></a>
 
-squareFree(x) returns the square-free factorization of x such that the factors are pairwise relatively prime and each has multiple prime factors.
+Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squareFree(x) returns the square-free factorization of x such that the factors are pairwise relatively prime and each has multiple prime factors.
 
 - **Signature**: `% -> Factored(%)`
 - **From**: `UniqueFactorizationDomain`
 
 #### `squareFreePart` <a id="squarefreepart"></a>
 
-squareFreePart(x) returns a product of prime factors of x each taken with multiplicity one.
+Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squareFreePart(x) returns a product of prime factors of x each taken with multiplicity one.
 
 - **Signature**: `% -> %`
 - **From**: `UniqueFactorizationDomain`
@@ -6244,7 +6266,7 @@ stieltjesGamma(n,a) returns the generalized n-th Stieltjes constant.
 
 #### `string` <a id="string"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1696)\]
 
-string(jt) returns the string representation of jt.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) returns the string representation of jt.
 
 - **Signature**: `% -> String`
 - **From**: [`JLType`](JLType.md)
@@ -6273,19 +6295,19 @@ subResultants(p1,p2,x) returns the subresultant of p1 and p2 with respect to x.
 
 ##### `subst` : `(%, Equation(%)) -> %`
 
-subst(f, k = g) replaces the kernel k by g formally in f.
+Where: JB : JetBundleCategory subst(f, k = g) replaces the kernel k by g formally in f.
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `subst` : `(%, List(K), List(%)) -> %`
 
-subst(f, [k1..., kn], [g1, ..., gn]) replaces the kernels k1, ..., kn by g1, ..., gn formally in f.
+Where: K : KernelCategory(%) subst(f, [k1..., kn], [g1, ..., gn]) replaces the kernels k1, ..., kn by g1, ..., gn formally in f.
 
 - **From**: `ExpressionSpace2(K)`
 
 ##### `subst` : `(%, List(Equation(%))) -> %`
 
-subst(f, [k1 = g1, ..., kn = gn]) replaces the kernels k1, ..., kn by g1, ..., gn formally in f.
+Where: K : KernelCategory(%) subst(f, [k1 = g1, ..., kn = gn]) replaces the kernels k1, ..., kn by g1, ..., gn formally in f.
 
 - **From**: `ExpressionSpace2(K)`
 
@@ -6360,18 +6382,20 @@ take(l,i) returns the first i elements.
 
 ##### `take` : `(%, WSList(WSInteger)) -> %`
 
-Operation defined in WSExpression.
+Where: E : WSObject take(l,i) returns the first i elements.
+
+- **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `tan` <a id="tan"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1435)\]
 
-tan(x) returns the tangent of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory tan(x) returns the tangent of x.
 
 - **Signature**: `% -> %`
 - **From**: `TrigonometricFunctionCategory`
 
 #### `tanh` <a id="tanh"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1451)\]
 
-tanh(x) returns the hyperbolic tangent of x.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory tanh(x) returns the hyperbolic tangent of x.
 
 - **Signature**: `% -> %`
 - **From**: `HyperbolicFunctionCategory`
@@ -6418,7 +6442,7 @@ tower(f) returns all the kernels appearing in f, no matter what their levels are
 
 ##### `tower` : `List(%) -> List(K)`
 
-tower([f1,...,fn]) returns all the kernels appearing in f1, ..., fn no matter what their levels are.
+Where: K : KernelCategory(%) tower([f1,...,fn]) returns all the kernels appearing in f1, ..., fn no matter what their levels are.
 
 - **From**: `ExpressionSpace2(K)`
 
@@ -6434,7 +6458,7 @@ Operation defined in WSExpression.
 
 ##### `trace` : `% -> R`
 
-trace(a) returns the trace of the regular representation of a with respect to any basis.
+Where: E : WSRing trace(a) returns the trace of the regular representation of a with respect to any basis.
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -6452,7 +6476,7 @@ traceMatrix() is the n-by-n matrix ( Tr(vi * vj) ), where v1, ..., vn are the el
 
 ##### `traceMatrix` : `Vector(%) -> Matrix(R)`
 
-traceMatrix([v1, .., vn]) is the n-by-n matrix ( Tr(vi * vj) )
+Where: R : CommutativeRing UP : UnivariatePolynomialCategory(R) traceMatrix([v1, .., vn]) is the n-by-n matrix ( Tr(vi * vj) )
 
 - **From**: `FiniteRankAlgebra(R,UP)`
 
@@ -6502,14 +6526,14 @@ trigToExp(expr) returns expr with (hyperbolic) trigonometric functions converted
 
 #### `union` <a id="union"></a>
 
-union(agg1, agg2) is the union set operator. Elements are sorted on output.
+Where: S : SetCategory union(agg1, agg2) is the union set operator. Elements are sorted on output.
 
 - **Signature**: `(%, %) -> %`
 - **From**: [`WSAggregate(E)`](WSAggregate.md)
 
 #### `unit?` <a id="unit"></a>
 
-unit?(x) tests whether x is a unit, is invertible.
+Where: R : OrderedAbelianSemiGroup unit?(x) tests whether x is a unit, is invertible.
 
 - **Signature**: `% -> Boolean`
 - **From**: `EntireRing`
@@ -6561,13 +6585,13 @@ variables(p) returns the list of variables in p.
 
 ##### `variables` : `% -> List(Symbol)`
 
-variables(f) returns the list of all the variables of f.
+Where: basicSymbols : List(Symbol) subscriptedSymbols : List(Symbol) R : FortranMachineTypeCategory variables(f) returns the list of all the variables of f.
 
 - **From**: `FunctionSpace2(R,K)`
 
 ##### `variables` : `List(%) -> List(Symbol)`
 
-variables([f1, ..., fn]) returns the list of all the variables of f1, ..., fn.
+Where: R : IntegralDomain variables([f1, ..., fn]) returns the list of all the variables of f1, ..., fn.
 
 - **From**: `FunctionSpace2(R,K)`
 
@@ -6658,13 +6682,13 @@ zeroOf(p) returns y such that p(y) = 0. The value y is expressed in terms of rad
 
 ##### `zeroOf` : `(%, Symbol) -> %`
 
-zeroOf(p, y) returns y such that p(y) = 0. The value y is expressed in terms of radicals if possible, and otherwise as an implicit algebraic quantity which displays as 'y.
+Where: R : Join(ComparableRepresentation,IntegralDomain) zeroOf(p, y) returns y such that p(y) = 0. The value y is expressed in terms of radicals if possible, and otherwise as an implicit algebraic quantity which displays as 'y.
 
 - **From**: `AlgebraicallyClosedFunctionSpace(R)`
 
 ##### `zeroOf` : `Polynomial(%) -> %`
 
-zeroOf(p) returns y such that p(y) = 0. If possible, y is expressed in terms of radicals. Otherwise it is an implicit algebraic quantity. Error: if p has more than one variable y.
+Where: R : Join(ComparableRepresentation,IntegralDomain) zeroOf(p) returns y such that p(y) = 0. If possible, y is expressed in terms of radicals. Otherwise it is an implicit algebraic quantity. Error: if p has more than one variable y.
 
 - **From**: `AlgebraicallyClosedField`
 
@@ -6690,13 +6714,13 @@ zerosOf(p) returns [y1, ..., yn] such that p(yi) = 0. The yi's are expressed in 
 
 ##### `zerosOf` : `(%, Symbol) -> List(%)`
 
-zerosOf(p, y) returns [y1, ..., yn] such that p(yi) = 0. The yi's are expressed in radicals if possible, and otherwise as implicit algebraic quantities containing new symbols which display as '%z0, '%z1, ...; The new symbols are bound in the interpreter to the respective values.
+Where: R : Join(ComparableRepresentation,IntegralDomain) zerosOf(p, y) returns [y1, ..., yn] such that p(yi) = 0. The yi's are expressed in radicals if possible, and otherwise as implicit algebraic quantities containing new symbols which display as '%z0, '%z1, ...; The new symbols are bound in the interpreter to the respective values.
 
 - **From**: `AlgebraicallyClosedFunctionSpace(R)`
 
 ##### `zerosOf` : `Polynomial(%) -> List(%)`
 
-zerosOf(p) returns [y1, ..., yn] such that p(yi) = 0. The yi's are expressed in radicals if possible. Otherwise they are implicit algebraic quantities containing new symbols. The new symbols are bound in the interpreter to the respective values. Error: if p has more than one variable y.
+Where: R : Join(ComparableRepresentation,IntegralDomain) zerosOf(p) returns [y1, ..., yn] such that p(yi) = 0. The yi's are expressed in radicals if possible. Otherwise they are implicit algebraic quantities containing new symbols. The new symbols are bound in the interpreter to the respective values. Error: if p has more than one variable y.
 
 - **From**: `AlgebraicallyClosedField`
 
@@ -6708,7 +6732,9 @@ zerosOf(p) returns [y1, ..., yn] such that p(yi) = 0. The yi's are expressed in 
 
 ##### `zerosOf` : `(SparseUnivariatePolynomial(%), Symbol) -> List(%)`
 
-Operation defined in WSExpression.
+zerosOf(p, y) returns [y1, ..., yn] such that p(yi) = 0. The yi's are expressed in radicals if possible, and otherwise as implicit algebraic quantities containing new symbols which display as '%z0, '%z1, ...; The new symbols are bound in the interpreter to the respective values.
+
+- **From**: `AlgebraicallyClosedField`
 
 #### `~=` <a id="op-neq"></a>
 

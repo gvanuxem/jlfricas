@@ -1531,9 +1531,8 @@ JLVectorFunctions2(A, B) : Exports == Implementation where
 ++ stored in Julia with no bound checking on elt`s. Minimum index is 1.
 ++ Beware, for matrix with Nemo elements, contrary to Julia matrix,
 ++ Nemo follows the \spadignore{C} language convention, it wraps and uses
-++ row major representation.\\
-++ See:\\
-++ \url{https://nemocas.github.io/Nemo.jl/stable/developer/interfaces/#Column-major-vs-row-major-matrices}
+++ row major representation.
+++ See: \url{https://nemocas.github.io/Nemo.jl/stable/developer/interfaces/#Column-major-vs-row-major-matrices}
 ++ for more information.
 -- TODO: to be improved for partially implemented JLObjectType
 JLMatrix(R : JLObjectRing) : Exports == Implementation where

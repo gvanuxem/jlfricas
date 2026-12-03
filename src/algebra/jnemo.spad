@@ -1271,13 +1271,13 @@ NMFiniteField(p : PositiveInteger, n: PositiveInteger) : Exports == Implementati
 ++ Date Created: April, 2024
 ++ Last Modified: Jul. 2025
 ++ Keywords: float, floating point, number, complex
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
 ++ Description:
 ++  \spadtype{InnerNMExactCalciumField} implements exact real/complex field
 ++  arithmetic using the Nemo Julia package. Inner domain using options,
 ++  see \url{https://fredrikj.net/calcium/ca.html#context-options} for hints.
-++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
---InnerNMExactCalciumField(jdict("Dict{Symbol,Int64}(:verbose=>0,:print_flags=>3)"))
---InnerNMExactCalciumField(jdict("Dict{Symbol,Int64}(:verbose=>0,:print_flags=>643)"))
+++ \example{InnerNMExactCalciumField(jdict("Dict{Symbol,Int64}(:verbose=>0,:print_flags=>3)"))}
+++ \example{InnerNMExactCalciumField(jdict("Dict{Symbol,Int64}(:verbose=>0,:print_flags=>643)"))}
 InnerNMExactCalciumField(Options : JLObjDict) : Exports ==
       Implementation where
   JI64      ==> JLInt64

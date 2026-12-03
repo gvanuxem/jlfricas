@@ -97,7 +97,7 @@ def clean_spad_macros(s: str, in_code: bool = False) -> str:
         "spad", "spadop", "spadfun", "spadtype", "spadvar",
         "pspadfun", "spadsys", "spadpaste", "spadcommand"
     )
-    text_macros = ("url", "spadgloss", "footnote", "s", "centerline")
+    text_macros = ("spadgloss", "footnote", "s", "centerline")
     while i < n:
         if s[i] == "\\":
             i += 1
@@ -157,7 +157,23 @@ def clean_spad_macros(s: str, in_code: bool = False) -> str:
                     i = next_pos
                 else:
                     res.append(mac)
-            elif mac in ("spadignore", "begin", "end", "indent"):
+            elif mac == "spadignore":
+                if i < n and s[i] == "{":
+                    inner, next_pos = extract_brace(s, i)
+                    res.append(inner)
+                    i = next_pos
+            elif mac == "url":
+                j = i
+                while j < n and s[j] == " ":
+                    j += 1
+                if j < n and s[j] == "{":
+                    inner, next_pos = extract_brace(s, j)
+                    url_text = inner.strip()
+                    res.append(url_text if in_code else f"[{url_text}]({url_text})")
+                    i = next_pos
+                else:
+                    res.append(mac)
+            elif mac in ("begin", "end", "indent"):
                 if i < n and s[i] == "{":
                     _, next_pos = extract_brace(s, i)
                     i = next_pos

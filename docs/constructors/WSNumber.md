@@ -65,16 +65,16 @@ Julia WS category for numbers using the Wolfram Symbol Transport Protocol.
 | :--- | :--- |
 | [`*`](#op-mul) | Operation defined in WSNumber |
 | [`+`](#op-add) | Operation defined in WSNumber |
-| [`0`](#0) | 0 is a distinguished element, in AbelianMonoid it is the additive identity element, in Mag... |
+| [`0`](#0) | Where: R : SetCategory 0 is a distinguished element, in AbelianMonoid it is the additive i... |
 | [`1`](#1) | 1 returns the unit element, denoted by 1. |
 | [`^`](#op-pow) | Operation defined in WSNumber |
 | [`annihilate?`](#annihilate) | annihilate?(x,y) holds when the product of x and y is 0. |
 | [`antiCommutator`](#anticommutator) | antiCommutator(a, b) returns a*b+b*a. |
 | [`associator`](#associator) | associator(a, b, c) returns (a*b)*c-a*(b*c). |
 | [`characteristic`](#characteristic) | characteristic() returns the characteristic of the ring. |
-| [`coerce`](#coerce) | coerce(n) coerces the integer n to an element of the ring. |
-| [`commutator`](#commutator) | commutator(a, b) returns a*b-b*a. |
-| [`convert`](#convert) | convert(a) transforms a into an element of S. |
+| [`coerce`](#coerce) | Where: R : NMRing coerce(n) coerces the integer n to an element of the ring. |
+| [`commutator`](#commutator) | Where: JB : JetBundleCategory D : JetBundleFunctionCategory(JB) commutator(a, b) returns a... |
+| [`convert`](#convert) | Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S. |
 | [`jWSInterpret`](#jwsinterpret) | jWSInterpret(form) interprets form. |
 | [`jlAbout`](#jlabout) | jlAbout(obj) displays Julia information about obj if you have About.jl installed in Julia. |
 | [`jlApply`](#jlapply) | jlApply(func, obj) applies the function func with obj as parameter and returns the result ... |
@@ -96,27 +96,27 @@ Julia WS category for numbers using the Wolfram Symbol Transport Protocol.
 | [`jlText`](#jltext) | jlText(obj, mimest) returns the text representation of obj as a list of String lines with ... |
 | [`jlType`](#jltype) | jlType(obj) returns the Julia type of obj. |
 | [`jlWSApply`](#jlwsapply) | jlWSApply(sym, x) creates an unevaluated Wolfram expression sym[x]. |
-| [`jlWSEval`](#jlwseval) | jlWSEval(func, x) evaluates the Wolfram function func on x. |
+| [`jlWSEval`](#jlwseval) | Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x. |
 | [`jlimref`](#jlimref) | jlimref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia im... |
 | [`jlref`](#jlref) | jlref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia muta... |
 | [`latex`](#latex) | latex(s) returns a LaTeX-printable output representation of s. |
 | [`leftPower`](#leftpower) | leftPower(a, n) returns the n-th left power of a, leftPower(a, n) := a * leftPower(a, n-1)... |
-| [`leftRecip`](#leftrecip) | leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an elem... |
+| [`leftRecip`](#leftrecip) | Where: R : CommutativeRing leftRecip(a) returns an element, which is a left inverse of a, ... |
 | [`missing?`](#missing) | missing?(obj) checks whether or not obj is missing. |
-| [`mutable?`](#mutable) | mutable?(obj) checks whether or not obj is mutable. |
+| [`mutable?`](#mutable) | Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable. |
 | [`nothing?`](#nothing) | nothing?(obj) checks whether or not obj is nothing. |
-| [`numeric`](#numeric) | numeric(expr) returns numerical expr if possible. |
+| [`numeric`](#numeric) | Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible. |
 | [`numeric?`](#numeric) | numeric?(x) checks whether or not x is or would yield a number. |
 | [`one?`](#one) | one?(a) tests whether a is the unit 1. |
 | [`opposite?`](#opposite) | opposite?(x,y) holds if the sum of x and y is 0. |
-| [`recip`](#recip) | recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if... |
+| [`recip`](#recip) | Where: R : CommutativeRing recip(a) returns an element, which is both a left and a right i... |
 | [`rightPower`](#rightpower) | rightPower(a, n) returns the n-th right power of a, rightPower(a, n) := rightPower(a, n-1)... |
-| [`rightRecip`](#rightrecip) | rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an el... |
-| [`sample`](#sample) | sample yields a value of type % |
-| [`string`](#string) | string(jt) returns the string representation of jt. |
+| [`rightRecip`](#rightrecip) | Where: R : CommutativeRing rightRecip(a) returns an element, which is a right inverse of a... |
+| [`sample`](#sample) | Where: minix : Integer dim : NonNegativeInteger R : CommutativeRing sample yields a value ... |
+| [`string`](#string) | Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) ... |
 | [`subtractIfCan`](#subtractifcan) | subtractIfCan(x, y) returns an element z such that z+y=x or "failed" if no such element ex... |
 | [`toString`](#tostring) | toString(obj) returns the string representation of obj. |
-| [`zero?`](#zero) | zero?(x) tests if x is equal to 0. |
+| [`zero?`](#zero) | Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCat... |
 | [`~=`](#op-neq) | Operation defined in WSNumber |
 
 ### Detailed Documentation
@@ -151,7 +151,7 @@ Operation defined in WSNumber.
 
 #### `0` <a id="0"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L367)\]
 
-0 is a distinguished element, in AbelianMonoid it is the additive identity element, in MagmaWithZero it is multiplicative zero.
+Where: R : SetCategory 0 is a distinguished element, in AbelianMonoid it is the additive identity element, in MagmaWithZero it is multiplicative zero.
 
 - **Signature**: `() -> %`
 - **From**: `SetWithZero`
@@ -205,25 +205,25 @@ characteristic() returns the characteristic of the ring.
 
 ##### `coerce` : `Integer -> %`
 
-coerce(n) coerces the integer n to an element of the ring.
+Where: R : NMRing coerce(n) coerces the integer n to an element of the ring.
 
 - **From**: `NonAssociativeRing`
 
 ##### `coerce` : `% -> S`
 
-coerce(a) transforms a into an element of S.
+Where: Kernels : SetCategory R : PartialDifferentialRing(Kernels) var : Kernels coerce(a) transforms a into an element of S.
 
 - **From**: `CoercibleTo(S)`
 
 ##### `coerce` : `% -> JLObject`
 
-coerce(obj) coerces obj to JLObject. Convenience function.
+Where: R : JLObjectRing coerce(obj) coerces obj to JLObject. Convenience function.
 
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 ##### `coerce` : `% -> WSExpression`
 
-coerce(expr) returns the WSExpression representation of expr.
+Where: S : Type coerce(expr) returns the WSExpression representation of expr.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -233,7 +233,7 @@ Operation defined in WSNumber.
 
 #### `commutator` <a id="commutator"></a>
 
-commutator(a, b) returns a*b-b*a.
+Where: JB : JetBundleCategory D : JetBundleFunctionCategory(JB) commutator(a, b) returns a*b-b*a.
 
 - **Signature**: `(%, %) -> %`
 - **From**: `NonAssociativeRng`
@@ -242,7 +242,7 @@ commutator(a, b) returns a*b-b*a.
 
 ##### `convert` : `% -> S`
 
-convert(a) transforms a into an element of S.
+Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S.
 
 - **From**: `ConvertibleTo(S)`
 
@@ -500,7 +500,7 @@ jlWSApply(sym, list) creates an unevaluated Wolfram expression sym[list...].
 
 ##### `jlWSEval` : `(String, %) -> WSExpression`
 
-jlWSEval(func, x) evaluates the Wolfram function func on x.
+Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -571,7 +571,7 @@ leftPower(a, n) returns the n-th left power of a, leftPower(a, n) := a * leftPow
 
 #### `leftRecip` <a id="leftrecip"></a>
 
-leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
@@ -585,7 +585,7 @@ missing?(obj) checks whether or not obj is missing.
 
 #### `mutable?` <a id="mutable"></a>
 
-mutable?(obj) checks whether or not obj is mutable.
+Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`JLObjectType`](JLObjectType.md)
@@ -601,7 +601,7 @@ nothing?(obj) checks whether or not obj is nothing.
 
 ##### `numeric` : `% -> WSExpression`
 
-numeric(expr) returns numerical expr if possible.
+Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -634,7 +634,7 @@ opposite?(x,y) holds if the sum of x and y is 0.
 
 #### `recip` <a id="recip"></a>
 
-recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
@@ -655,21 +655,21 @@ rightPower(a, n) returns the n-th right power of a, rightPower(a, n) := rightPow
 
 #### `rightRecip` <a id="rightrecip"></a>
 
-rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
 
 #### `sample` <a id="sample"></a>
 
-sample yields a value of type %
+Where: minix : Integer dim : NonNegativeInteger R : CommutativeRing sample yields a value of type %
 
 - **Signature**: `() -> %`
 - **From**: `MagmaWithUnit`
 
 #### `string` <a id="string"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L507)\]
 
-string(jt) returns the string representation of jt.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) returns the string representation of jt.
 
 - **Signature**: `% -> String`
 - **From**: [`JLType`](JLType.md)
@@ -690,7 +690,7 @@ toString(obj) returns the string representation of obj.
 
 #### `zero?` <a id="zero"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L395)\]
 
-zero?(x) tests if x is equal to 0.
+Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCategory(F,Expon,VarSet) zero?(x) tests if x is equal to 0.
 
 - **Signature**: `% -> Boolean`
 - **From**: `SetWithZero`

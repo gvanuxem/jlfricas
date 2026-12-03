@@ -108,13 +108,13 @@ Julia WS integers using the MathLink Julia package.
 | :--- | :--- |
 | [`*`](#op-mul) | Operation defined in WSInteger |
 | [`+`](#op-add) | Operation defined in WSInteger |
-| [`0`](#0) | 0 is a distinguished element, in AbelianMonoid it is the additive identity element, in Mag... |
+| [`0`](#0) | Where: R : SetCategory 0 is a distinguished element, in AbelianMonoid it is the additive i... |
 | [`1`](#1) | 1 returns the unit element, denoted by 1. |
 | [`<`](#op-lt) | Operation defined in WSInteger |
 | [`<=`](#op-le) | Operation defined in WSInteger |
 | [`>`](#op-gt) | Operation defined in WSInteger |
 | [`>=`](#op-ge) | Operation defined in WSInteger |
-| [`D`](#d) | D(x) returns the derivative of x. This function is a simple differential operator where no... |
+| [`D`](#d) | Where: A : Ring D(x) returns the derivative of x. This function is a simple differential o... |
 | [`^`](#op-pow) | Operation defined in WSInteger |
 | [`abs`](#abs) | abs(x) returns the absolute value of x. |
 | [`addmod`](#addmod) | addmod(a, b, p), 0<=a, b<p>1, means a+b mod p. |
@@ -127,14 +127,14 @@ Julia WS integers using the MathLink Julia package.
 | [`bit?`](#bit) | bit?(n, i) returns true if and only if i-th bit of n is a 1. |
 | [`characteristic`](#characteristic) | characteristic() returns the characteristic of the ring. |
 | [`coerce`](#coerce) | coerce(z) coerces z. |
-| [`commutator`](#commutator) | commutator(a, b) returns a*b-b*a. |
-| [`convert`](#convert) | convert(a) transforms a into an element of S. |
-| [`copy`](#copy) | copy(n) gives a copy of n. |
+| [`commutator`](#commutator) | Where: JB : JetBundleCategory D : JetBundleFunctionCategory(JB) commutator(a, b) returns a... |
+| [`convert`](#convert) | Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S. |
+| [`copy`](#copy) | Where: VAR : OrderedSet F : Field copy(n) gives a copy of n. |
 | [`dec`](#dec) | dec(x) returns x - 1. |
 | [`differentiate`](#differentiate) | differentiate(x) returns the derivative of x. This function is a simple differential opera... |
 | [`divide`](#divide) | divide(x, y) divides x by y producing a record containing a quotient and remainder, where ... |
 | [`euclideanSize`](#euclideansize) | euclideanSize(x) returns the euclidean size of the element x. Error: if x is zero. |
-| [`even?`](#even) | even?(n) returns true if and only if n is even. |
+| [`even?`](#even) | Where: K : KernelCategory(%) even?(n) returns true if and only if n is even. |
 | [`expressIdealMember`](#expressidealmember) | expressIdealMember([f1, ..., fn], h) returns a representation of h as a linear combination... |
 | [`exquo`](#exquo) | exquo(a, b) either returns an element c such that c*b=a or "failed" if no such element can... |
 | [`extendedEuclidean`](#extendedeuclidean) | extendedEuclidean(x, y) returns a record rec where rec.coef1*x+rec.coef2*y = rec.generator... |
@@ -170,14 +170,14 @@ Julia WS integers using the MathLink Julia package.
 | [`jlText`](#jltext) | jlText(obj, mimest) returns the text representation of obj as a list of String lines with ... |
 | [`jlType`](#jltype) | jlType(obj) returns the Julia type of obj. |
 | [`jlWSApply`](#jlwsapply) | jlWSApply(sym, x) creates an unevaluated Wolfram expression sym[x]. |
-| [`jlWSEval`](#jlwseval) | jlWSEval(func, x) evaluates the Wolfram function func on x. |
+| [`jlWSEval`](#jlwseval) | Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x. |
 | [`jlimref`](#jlimref) | jlimref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia im... |
 | [`jlref`](#jlref) | jlref(str) evaluates the Julia command str and returns the corresponding FriCAS Julia muta... |
 | [`latex`](#latex) | latex(s) returns a LaTeX-printable output representation of s. |
 | [`lcm`](#lcm) | lcm(x, y) returns the least common multiple of x and y. |
 | [`lcmCoef`](#lcmcoef) | lcmCoef(c1, c2) computes (llcm_res, coeff1, coeff2) such that llcm_res is least left commo... |
 | [`leftPower`](#leftpower) | leftPower(a, n) returns the n-th left power of a, leftPower(a, n) := a * leftPower(a, n-1)... |
-| [`leftRecip`](#leftrecip) | leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an elem... |
+| [`leftRecip`](#leftrecip) | Where: R : CommutativeRing leftRecip(a) returns an element, which is a left inverse of a, ... |
 | [`length`](#length) | length(a) length of a in digits. |
 | [`mask`](#mask) | mask(n) returns 2^n-1 (an n bit mask). |
 | [`max`](#max) | max(x,y) returns the maximum of x and y relative to "<". |
@@ -185,19 +185,19 @@ Julia WS integers using the MathLink Julia package.
 | [`missing?`](#missing) | missing?(obj) checks whether or not obj is missing. |
 | [`mulmod`](#mulmod) | mulmod(a, b, p), 0<=a, b<p>1, means a*b mod p. |
 | [`multiEuclidean`](#multieuclidean) | multiEuclidean([f1, ..., fn], z) returns a list of coefficients [a1, ..., an] such that z ... |
-| [`mutable?`](#mutable) | mutable?(obj) checks whether or not obj is mutable. |
-| [`negative?`](#negative) | negative?(x) tests whether x is strictly less than 0. |
+| [`mutable?`](#mutable) | Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable. |
+| [`negative?`](#negative) | Where: R : OrderedAbelianSemiGroup negative?(x) tests whether x is strictly less than 0. |
 | [`nextItem`](#nextitem) | nextItem(x) returns the next item, or "failed" if domain is exhausted. |
 | [`nothing?`](#nothing) | nothing?(obj) checks whether or not obj is nothing. |
-| [`numeric`](#numeric) | numeric(expr) returns numerical expr if possible. |
+| [`numeric`](#numeric) | Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible. |
 | [`numeric?`](#numeric) | numeric?(x) checks whether or not x is or would yield a number. |
-| [`odd?`](#odd) | odd?(n) returns true if and only if n is odd. |
+| [`odd?`](#odd) | Where: K : KernelCategory(%) odd?(n) returns true if and only if n is odd. |
 | [`one?`](#one) | one?(a) tests whether a is the unit 1. |
 | [`opposite?`](#opposite) | opposite?(x,y) holds if the sum of x and y is 0. |
-| [`patternMatch`](#patternmatch) | patternMatch(expr, pat, res) matches the pattern pat to the expression expr. res contains ... |
+| [`patternMatch`](#patternmatch) | Where: R : SetCategory S : Join(PatternMatchable(R),CommutativeRing) CS : ComplexCategory(... |
 | [`permutation`](#permutation) | permutation(n, m) returns the number of permutations of n objects taken m at a time. Note:... |
 | [`plenaryPower`](#plenarypower) | plenaryPower(a, n) is recursively defined to be plenaryPower(a, n-1)*plenaryPower(a, n-1) ... |
-| [`positive?`](#positive) | positive?(x) tests whether x is strictly greater than 0. |
+| [`positive?`](#positive) | Where: R : OrderedAbelianSemiGroup positive?(x) tests whether x is strictly greater than 0... |
 | [`positiveRemainder`](#positiveremainder) | positiveRemainder(a, b) (where b > 1) yields r where 0 <= r < b and a = q*b + r. |
 | [`powmod`](#powmod) | powmod(a, b, p), 0<=a, b<p>1, means a^b mod p. |
 | [`prime?`](#prime) | prime?(x) tests if x can never be written as the product of two non-units of the ring, x i... |
@@ -205,33 +205,33 @@ Julia WS integers using the MathLink Julia package.
 | [`qFactorial`](#qfactorial) | qFactorial(x,q) returns the q-analog of factorial of x. |
 | [`quo`](#quo) | x quo y is the same as divide(x, y).quotient. See divide from EuclideanDomain. |
 | [`random`](#random) | random(n) creates a random element from 0 to n-1. |
-| [`rational`](#rational) | rational(n) creates a rational number (see Fraction Integer). |
-| [`rational?`](#rational) | rational?(n) tests if n is a rational number (see Fraction Integer). |
-| [`rationalIfCan`](#rationalifcan) | rationalIfCan(n) creates a rational number, or returns "failed" if this is not possible. |
-| [`recip`](#recip) | recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if... |
+| [`rational`](#rational) | Where: R : IntegralDomain rational(n) creates a rational number (see Fraction Integer). |
+| [`rational?`](#rational) | Where: Options : JLObjDict rational?(n) tests if n is a rational number (see Fraction Inte... |
+| [`rationalIfCan`](#rationalifcan) | Where: R : IntegralDomain rationalIfCan(n) creates a rational number, or returns "failed" ... |
+| [`recip`](#recip) | Where: R : CommutativeRing recip(a) returns an element, which is both a left and a right i... |
 | [`rem`](#rem) | x rem y is the same as divide(x, y).remainder. See divide from EuclideanDomain. |
 | [`retract`](#retract) | retract(a) transforms a into an element of S if possible. Error: if a cannot be made into ... |
 | [`retractIfCan`](#retractifcan) | retractIfCan(a) transforms a into an element of S if possible. Returns "failed" if a canno... |
 | [`rightPower`](#rightpower) | rightPower(a, n) returns the n-th right power of a, rightPower(a, n) := rightPower(a, n-1)... |
-| [`rightRecip`](#rightrecip) | rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an el... |
-| [`sample`](#sample) | sample yields a value of type % |
+| [`rightRecip`](#rightrecip) | Where: R : CommutativeRing rightRecip(a) returns an element, which is a right inverse of a... |
+| [`sample`](#sample) | Where: minix : Integer dim : NonNegativeInteger R : CommutativeRing sample yields a value ... |
 | [`shift`](#shift) | shift(a, i) shift a by i digits. |
-| [`sign`](#sign) | sign(x) is 1 if x is positive, -1 if x is negative, 0 if x equals 0. |
+| [`sign`](#sign) | Where: R : WSNumber sign(x) is 1 if x is positive, -1 if x is negative, 0 if x equals 0. |
 | [`sizeLess?`](#sizeless) | sizeLess?(x, y) tests whether x is strictly smaller than y with respect to the euclideanSi... |
 | [`smaller?`](#smaller) | smaller?(x, y) is a strict ordering on depending on representatives of elements of the set... |
-| [`squareFree`](#squarefree) | squareFree(x) returns the square-free factorization of x such that the factors are pairwis... |
-| [`squareFreePart`](#squarefreepart) | squareFreePart(x) returns a product of prime factors of x each taken with multiplicity one... |
+| [`squareFree`](#squarefree) | Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squ... |
+| [`squareFreePart`](#squarefreepart) | Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squ... |
 | [`stirling1`](#stirling1) | stirling1(n,m) returns the Stirling number of the first kind from n and m. For example: |
 | [`stirling2`](#stirling2) | stirling2(n,m) returns the Stirling number of the second kind from n and m. For example: |
-| [`string`](#string) | string(jt) returns the string representation of jt. |
+| [`string`](#string) | Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) ... |
 | [`submod`](#submod) | submod(a, b, p), 0<=a, b<p>1, means a-b mod p. |
 | [`subtractIfCan`](#subtractifcan) | subtractIfCan(x, y) returns an element z such that z+y=x or "failed" if no such element ex... |
 | [`symmetricRemainder`](#symmetricremainder) | symmetricRemainder(a, b) (where b > 1) yields r where -b/2 < r <= b/2. |
 | [`toString`](#tostring) | toString(obj) returns the string representation of obj. |
-| [`unit?`](#unit) | unit?(x) tests whether x is a unit, is invertible. |
+| [`unit?`](#unit) | Where: R : OrderedAbelianSemiGroup unit?(x) tests whether x is a unit, is invertible. |
 | [`unitCanonical`](#unitcanonical) | unitCanonical(x) returns unitNormal(x).canonical. |
 | [`unitNormal`](#unitnormal) | unitNormal(x) tries to choose a canonical element from the associate class of x. The attri... |
-| [`zero?`](#zero) | zero?(x) tests if x is equal to 0. |
+| [`zero?`](#zero) | Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCat... |
 | [`~=`](#op-neq) | Operation defined in WSInteger |
 
 ### Detailed Documentation
@@ -266,7 +266,7 @@ Operation defined in WSInteger.
 
 #### `0` <a id="0"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L367)\]
 
-0 is a distinguished element, in AbelianMonoid it is the additive identity element, in MagmaWithZero it is multiplicative zero.
+Where: R : SetCategory 0 is a distinguished element, in AbelianMonoid it is the additive identity element, in MagmaWithZero it is multiplicative zero.
 
 - **Signature**: `() -> %`
 - **From**: `SetWithZero`
@@ -306,13 +306,13 @@ Operation defined in WSInteger.
 
 ##### `D` : `% -> %`
 
-D(x) returns the derivative of x. This function is a simple differential operator where no variable needs to be specified.
+Where: A : Ring D(x) returns the derivative of x. This function is a simple differential operator where no variable needs to be specified.
 
 - **From**: `DifferentialRing`
 
 ##### `D` : `(%, NonNegativeInteger) -> %`
 
-D(x, n) returns the n-th derivative of x.
+Where: R : Ring D(x, n) returns the n-th derivative of x.
 
 - **From**: `DifferentialRing`
 
@@ -408,31 +408,31 @@ coerce(z) coerces z.
 
 ##### `coerce` : `R -> %`
 
-coerce(r) maps the ring element r to a member of the algebra.
+Where: R : Ring VarSet : OrderedSet E : OrderedAbelianMonoidSup P : PolynomialCategory(R,E,VarSet) vl : List(VarSet) wl : List(NonNegativeInteger) wtlevel : NonNegativeInteger coerce(r) maps the ring element r to a member of the algebra.
 
 - **From**: `Algebra(R)`
 
 ##### `coerce` : `S -> %`
 
-coerce(a) transforms a into an element of %.
+Where: R : Ring coerce(a) transforms a into an element of %.
 
 - **From**: `CoercibleFrom(S)`
 
 ##### `coerce` : `% -> S`
 
-coerce(a) transforms a into an element of S.
+Where: Kernels : SetCategory R : PartialDifferentialRing(Kernels) var : Kernels coerce(a) transforms a into an element of S.
 
 - **From**: `CoercibleTo(S)`
 
 ##### `coerce` : `% -> JLObject`
 
-coerce(obj) coerces obj to JLObject. Convenience function.
+Where: R : JLObjectRing coerce(obj) coerces obj to JLObject. Convenience function.
 
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 ##### `coerce` : `% -> WSExpression`
 
-coerce(expr) returns the WSExpression representation of expr.
+Where: S : Type coerce(expr) returns the WSExpression representation of expr.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -446,7 +446,7 @@ Operation defined in WSInteger.
 
 #### `commutator` <a id="commutator"></a>
 
-commutator(a, b) returns a*b-b*a.
+Where: JB : JetBundleCategory D : JetBundleFunctionCategory(JB) commutator(a, b) returns a*b-b*a.
 
 - **Signature**: `(%, %) -> %`
 - **From**: `NonAssociativeRng`
@@ -455,7 +455,7 @@ commutator(a, b) returns a*b-b*a.
 
 ##### `convert` : `% -> S`
 
-convert(a) transforms a into an element of S.
+Where: R : Join(SemiRng,AbelianMonoid) convert(a) transforms a into an element of S.
 
 - **From**: `ConvertibleTo(S)`
 
@@ -485,7 +485,7 @@ Operation defined in WSInteger.
 
 #### `copy` <a id="copy"></a>
 
-copy(n) gives a copy of n.
+Where: VAR : OrderedSet F : Field copy(n) gives a copy of n.
 
 - **Signature**: `% -> %`
 - **From**: `IntegerNumberSystem`
@@ -507,7 +507,7 @@ differentiate(x) returns the derivative of x. This function is a simple differen
 
 ##### `differentiate` : `(%, NonNegativeInteger) -> %`
 
-differentiate(x, n) returns the n-th derivative of x.
+Where: R : Join(NMCommutativeRing,IntegralDomain) differentiate(x, n) returns the n-th derivative of x.
 
 - **From**: `DifferentialRing`
 
@@ -527,7 +527,7 @@ euclideanSize(x) returns the euclidean size of the element x. Error: if x is zer
 
 #### `even?` <a id="even"></a>
 
-even?(n) returns true if and only if n is even.
+Where: K : KernelCategory(%) even?(n) returns true if and only if n is even.
 
 - **Signature**: `% -> Boolean`
 - **From**: `IntegerNumberSystem`
@@ -568,7 +568,7 @@ factor(n) returns the WS factorization of n.
 
 ##### `factor` : `% -> Factored(%)`
 
-factor(x) returns the factorization of x into irreducibles.
+Where: R : Join(NMRing,IntegralDomain) factor(x) returns the factorization of x into irreducibles.
 
 - **From**: `UniqueFactorizationDomain`
 
@@ -895,7 +895,7 @@ jlWSApply(sym, list) creates an unevaluated Wolfram expression sym[list...].
 
 ##### `jlWSEval` : `(String, %) -> WSExpression`
 
-jlWSEval(func, x) evaluates the Wolfram function func on x.
+Where: R : WSNumber jlWSEval(func, x) evaluates the Wolfram function func on x.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -987,7 +987,7 @@ leftPower(a, n) returns the n-th left power of a, leftPower(a, n) := a * leftPow
 
 #### `leftRecip` <a id="leftrecip"></a>
 
-leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing leftRecip(a) returns an element, which is a left inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
@@ -1043,14 +1043,14 @@ multiEuclidean([f1, ..., fn], z) returns a list of coefficients [a1, ..., an] su
 
 #### `mutable?` <a id="mutable"></a>
 
-mutable?(obj) checks whether or not obj is mutable.
+Where: VAR : OrderedSet F : Field mutable?(obj) checks whether or not obj is mutable.
 
 - **Signature**: `% -> Boolean`
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 #### `negative?` <a id="negative"></a>
 
-negative?(x) tests whether x is strictly less than 0.
+Where: R : OrderedAbelianSemiGroup negative?(x) tests whether x is strictly less than 0.
 
 - **Signature**: `% -> Boolean`
 - **From**: `OrderedSet`
@@ -1073,7 +1073,7 @@ nothing?(obj) checks whether or not obj is nothing.
 
 ##### `numeric` : `% -> WSExpression`
 
-numeric(expr) returns numerical expr if possible.
+Where: S : ConvertibleTo(Float) numeric(expr) returns numerical expr if possible.
 
 - **From**: [`WSObject`](WSObject.md)
 
@@ -1092,7 +1092,7 @@ numeric?(x) checks whether or not x is or would yield a number.
 
 #### `odd?` <a id="odd"></a>
 
-odd?(n) returns true if and only if n is odd.
+Where: K : KernelCategory(%) odd?(n) returns true if and only if n is odd.
 
 - **Signature**: `% -> Boolean`
 - **From**: `IntegerNumberSystem`
@@ -1115,7 +1115,7 @@ opposite?(x,y) holds if the sum of x and y is 0.
 
 ##### `patternMatch` : `(%, Pattern(S), PatternMatchResult(S,%)) -> PatternMatchResult(S,%)`
 
-patternMatch(expr, pat, res) matches the pattern pat to the expression expr. res contains the variables of pat which are already matched and their matches (necessary for recursion). Initially, res is just the result of new which is an empty list of matches.
+Where: R : SetCategory S : Join(PatternMatchable(R),CommutativeRing) CS : ComplexCategory(S) patternMatch(expr, pat, res) matches the pattern pat to the expression expr. res contains the variables of pat which are already matched and their matches (necessary for recursion). Initially, res is just the result of new which is an empty list of matches.
 
 - **From**: `PatternMatchable(S)`
 
@@ -1139,7 +1139,7 @@ plenaryPower(a, n) is recursively defined to be plenaryPower(a, n-1)*plenaryPowe
 
 #### `positive?` <a id="positive"></a>
 
-positive?(x) tests whether x is strictly greater than 0.
+Where: R : OrderedAbelianSemiGroup positive?(x) tests whether x is strictly greater than 0.
 
 - **Signature**: `% -> Boolean`
 - **From**: `OrderedSet`
@@ -1194,28 +1194,28 @@ random(n) creates a random element from 0 to n-1.
 
 #### `rational` <a id="rational"></a>
 
-rational(n) creates a rational number (see Fraction Integer).
+Where: R : IntegralDomain rational(n) creates a rational number (see Fraction Integer).
 
 - **Signature**: `% -> Fraction(Integer)`
 - **From**: `IntegerNumberSystem`
 
 #### `rational?` <a id="rational"></a>
 
-rational?(n) tests if n is a rational number (see Fraction Integer).
+Where: Options : JLObjDict rational?(n) tests if n is a rational number (see Fraction Integer).
 
 - **Signature**: `% -> Boolean`
 - **From**: `IntegerNumberSystem`
 
 #### `rationalIfCan` <a id="rationalifcan"></a>
 
-rationalIfCan(n) creates a rational number, or returns "failed" if this is not possible.
+Where: R : IntegralDomain rationalIfCan(n) creates a rational number, or returns "failed" if this is not possible.
 
 - **Signature**: `% -> Union(Fraction(Integer),"failed")`
 - **From**: `IntegerNumberSystem`
 
 #### `recip` <a id="recip"></a>
 
-recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing recip(a) returns an element, which is both a left and a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
@@ -1267,14 +1267,14 @@ rightPower(a, n) returns the n-th right power of a, rightPower(a, n) := rightPow
 
 #### `rightRecip` <a id="rightrecip"></a>
 
-rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
+Where: R : CommutativeRing rightRecip(a) returns an element, which is a right inverse of a, or "failed" if such an element doesn't exist or cannot be determined (see unitsKnown).
 
 - **Signature**: `% -> Union(%,"failed")`
 - **From**: `MagmaWithUnit`
 
 #### `sample` <a id="sample"></a>
 
-sample yields a value of type %
+Where: minix : Integer dim : NonNegativeInteger R : CommutativeRing sample yields a value of type %
 
 - **Signature**: `() -> %`
 - **From**: `MagmaWithUnit`
@@ -1288,7 +1288,7 @@ shift(a, i) shift a by i digits.
 
 #### `sign` <a id="sign"></a>
 
-sign(x) is 1 if x is positive, -1 if x is negative, 0 if x equals 0.
+Where: R : WSNumber sign(x) is 1 if x is positive, -1 if x is negative, 0 if x equals 0.
 
 - **Signature**: `% -> Integer`
 - **From**: `OrderedSet`
@@ -1309,14 +1309,14 @@ smaller?(x, y) is a strict ordering on depending on representatives of elements 
 
 #### `squareFree` <a id="squarefree"></a>
 
-squareFree(x) returns the square-free factorization of x such that the factors are pairwise relatively prime and each has multiple prime factors.
+Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squareFree(x) returns the square-free factorization of x such that the factors are pairwise relatively prime and each has multiple prime factors.
 
 - **Signature**: `% -> Factored(%)`
 - **From**: `UniqueFactorizationDomain`
 
 #### `squareFreePart` <a id="squarefreepart"></a>
 
-squareFreePart(x) returns a product of prime factors of x each taken with multiplicity one.
+Where: R : Join(SemiRng,AbelianMonoid) E : OrderedAbelianMonoidSup VarSet : OrderedSet squareFreePart(x) returns a product of prime factors of x each taken with multiplicity one.
 
 - **Signature**: `% -> %`
 - **From**: `UniqueFactorizationDomain`
@@ -1343,7 +1343,7 @@ stirling2(20, jWSInteger 2)
 
 #### `string` <a id="string"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L507)\]
 
-string(jt) returns the string representation of jt.
+Where: Str : SetCategory Sym : SetCategory Int : SetCategory Flt : SetCategory string(jt) returns the string representation of jt.
 
 - **Signature**: `% -> String`
 - **From**: [`JLType`](JLType.md)
@@ -1378,7 +1378,7 @@ toString(obj) returns the string representation of obj.
 
 #### `unit?` <a id="unit"></a>
 
-unit?(x) tests whether x is a unit, is invertible.
+Where: R : OrderedAbelianSemiGroup unit?(x) tests whether x is a unit, is invertible.
 
 - **Signature**: `% -> Boolean`
 - **From**: `EntireRing`
@@ -1399,7 +1399,7 @@ unitNormal(x) tries to choose a canonical element from the associate class of x.
 
 #### `zero?` <a id="zero"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L395)\]
 
-zero?(x) tests if x is equal to 0.
+Where: F : Field Expon : OrderedAbelianMonoidSup VarSet : OrderedSet DPoly : PolynomialCategory(F,Expon,VarSet) zero?(x) tests if x is equal to 0.
 
 - **Signature**: `% -> Boolean`
 - **From**: `SetWithZero`
