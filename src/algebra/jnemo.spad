@@ -2343,8 +2343,12 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
     ++ x * q is multiplication by a Nemo rational.
     "*" : (NMFraction(NMInteger), %) -> %
     ++ q * x is multiplication by a Nemo rational.
+    numerator : % -> %
+    ++ numerator(x) returns the numerator of x.
+    denominator : % -> NMInteger
+    ++ denominator(x) returns the denominator of x.
     jlNMOutput : Boolean -> Boolean -- TODO (fricas-vscode) syntax highlighting
-    ++ Controls the output.
+    ++ jlNMOutput(bool) controls the output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
     coerce : Integer -> %
@@ -2378,6 +2382,8 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
     0 == jlref(concat(["zero(", jlNMRing(), ")"]))
     1 == jlref(concat(["one(", jlNMRing(), ")"]))
     characteristic() == 0
+    numerator(x) == junfunc("numerator", x)
+    denominator(x) == junfunc("denominator", x)
     degree() == jlEvalString(concat(["degree(", jlNMRing(), ")"]))@PositiveInteger
     discriminant() == jlref(concat(["QQ(discriminant(", jlNMRing(), "))"]))
     basis() == jlref(concat(["basis(", jlNMRing(), ")"]))
@@ -2400,9 +2406,10 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
     coerce(q : Fraction(Integer)) ==
       jlref(concat([jlNMRing(), "(", string(numer(q)), "//", string(denom(q)), ")"]))
     coerce(x : %) : OutputForm ==
-      str := jlRegexReplace(string(x), jlRegex("//"), jlSubstitute("/"))
-      nprint => message(str)
-      (ret := strToFPoly(str)) case "failed" => message(str)
+      str : String := jlEvalString(concat(["replace(raw_"",
+        string(x), "_",", jlString("//"),"=>" , jlString("/"), ")"]))
+      nprint => message str
+      (ret := strToFPoly(str)) case "failed" => message str
       coerce(ret)
 
 )abbrev domain NNFIELD NMNumberField
@@ -2506,7 +2513,7 @@ NMRationalFunctionField(R : NMField, x : Symbol) : Exports == Implementation whe
     coerce : R -> %
     ++ coerce(r) coerces a base field element.
     jlNMOutput : Boolean -> Boolean
-    ++ Controls the output.
+    ++ jlNMOutput(bool) controls the output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
   Implementation ==> add
@@ -2591,7 +2598,7 @@ NMMultivariateRationalFunctionField(R : NMField, VarSet : List Symbol) :
     "*" : (R, %) -> %
     ++ r * f is scalar multiplication.
     jlNMOutput : Boolean -> Boolean
-    ++ Controls the output.
+    ++ jlNMOutput(bool) controls the output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
     coerce : OVL -> %
@@ -2710,7 +2717,7 @@ NMFunctionField(R : NMField, P : NMUnivariatePolynomialCategory(R),
     coerce : P -> %
     ++ coerce(p) coerces a polynomial in P into the function field.
     jlNMOutput : Boolean -> Boolean
-    ++ Controls the output.
+    ++ jlNMOutput(bool) controls the output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
   Implementation ==> add
@@ -2853,6 +2860,7 @@ NMFactoredFractionField(R : Join(NMCommutativeRing, IntegralDomain)) :
     recip(x) ==
       zero?(x) => "failed"
       inv(x)
+    gcd(x,y) == jbinfunc("gcd", x, y)
     derivative(f : %, r : R) == jbinfunc("derivative", f, r)
     coerce(r : R) == jlref(concat([FFR, "(", getind(r), ")"]))
     coerce(i : Integer) == jlref(concat([FFR, "(", string(i), ")"]))
@@ -2886,7 +2894,7 @@ NMTotalRingOfFractions(R : NMCommutativeRing) : Exports == Implementation where
     inv : % -> %
     ++ inv(x) returns the inverse of x if it exists.
     jlNMOutput : Boolean -> Boolean
-    ++ Controls the output.
+    ++ jlNMOutput(bool) controls the output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
     coerce : R -> %

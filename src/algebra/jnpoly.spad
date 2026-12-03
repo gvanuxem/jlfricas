@@ -176,7 +176,7 @@ NMUnivariatePolynomial(R : NMRing, x : Symbol):
     shiftRight! : (%, NNI) -> %
     ++ shiftRight(p) right shift p in-place.
     jlNMOutput : Boolean -> Boolean
-    ++ Controls the output.
+    ++ jlNMOutput(bool) controls the output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
     coerce   : Variable(x) -> %
@@ -727,7 +727,7 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
     vectorOfTerms : % -> JLVector(%)
     ++ vectorOfTerms(p) returns the Julia vector whose elements are terms of p.
     jlNMOutput : Boolean -> Boolean
-    ++ Controls the output.
+    ++ jlNMOutput(bool)controls the output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
   Implementation ==> add
@@ -1168,7 +1168,7 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
     leading_exponent_vector : % -> JLVector(JLObjInt64)
     ++ leading_exponent_vector(lp) returns the of leading exponent.
     jlNMOutput : Boolean -> Boolean
-    ++ Controls the output.
+    ++ jlNMOutput(bool) controls the output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
   Implementation ==> add
