@@ -8,11 +8,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        os: [ubuntu-latest, ubuntu-26.04-arm]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     env:
-      ARCH: ${{ matrix.os == 'ubuntu-24.04' && 'x86-64' || 'arm64' }}
+      ARCH: ${{ matrix.os == 'ubuntu-latest' && 'x86-64' || 'arm64' }}
 
     steps:
     - uses: actions/checkout@v6
@@ -20,10 +20,10 @@ jobs:
     - name: install dependencies
       run: |
         sudo apt-get update
-        sudo apt-get install sbcl libgmp-dev libxpm-dev cl-hunchentoot cl-yason python3-sphinx
+        sudo apt-get install sbcl libgmp-dev libxpm-dev cl-hunchentoot python3-sphinx
     - name: install Julia libraries
       run: |
-        julia -e "import Pkg;Pkg.add([\"Nemo\", \"Suppressor\", \"SpecialFunctions\", \"DataFrames\", \"Latexify\", \"LaTeXStrings\", \"Statistics\"])"
+        julia -e "import Pkg;Pkg.add([\"Nemo\", \"Suppressor\", \"SpecialFunctions\", \"DataFrames\", \"Statistics\"])"
     - name: configure
       run: ./configure --with-lisp=sbcl --with-gmp --enable-julia --enable-mcp --enable-hunchentoot --enable-mathlink --with-x || cat config.log
 
