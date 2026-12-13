@@ -41,6 +41,7 @@ $semanticErrorStack := []
 DROP(n, l) ==
     n >= 0 =>
         while n > 0 repeat
+            n := dec_SI(n)
             l := rest(l)
         l
     TAKE(#l + n, l)
@@ -91,7 +92,7 @@ displayComp level ==
   nil
 
 mkErrorExpr level ==
-  bracket ASSOCLEFT DROP(level-#$s,$s) where
+  bracket ASSOCLEFT(TAKE(level, $s)) where
     bracket l ==
       #l<2 => l
       l is [a,b] =>
@@ -243,48 +244,6 @@ makeCommonEnvironment(e,e') ==
           nx>ny => fn(rest x,y,nx-1,ny)
           nx<ny => fn(x,rest y,nx,ny-1)
           [x,y]
-
-printEnv E ==
-  for x in E for i in 1.. repeat
-    for y in x for j in 1.. repeat
-      SAY('"******CONTOUR ",j,'", LEVEL ",i,'":******")
-      for z in y repeat
-        TERPRI()
-        SAY('"Properties Of: ",first z)
-        for u in rest z repeat
-          PRIN1(first(u))
-          printString '": "
-          PRETTYPRINT tran(rest u,first u) where
-            tran(val,prop) ==
-              prop="value" => DROP(-1,val)
-              val
-
-prEnv E ==
-  for x in E for i in 1.. repeat
-    for y in x for j in 1.. repeat
-      SAY('"******CONTOUR ",j,'", LEVEL ",i,'":******")
-      for z in y | not LASSOC("modemap",rest z) repeat
-        TERPRI()
-        SAY('"Properties Of: ",first z)
-        for u in rest z repeat
-          PRIN1(first(u))
-          printString '": "
-          PRETTYPRINT tran(rest u,first u) where
-            tran(val,prop) ==
-              prop="value" => DROP(-1,val)
-              val
-
-prModemaps E ==
-  listOfOperatorsSeenSoFar:= nil
-  for x in E for i in 1.. repeat
-    for y in x for j in 1.. repeat
-      for z in y | null member(first z,listOfOperatorsSeenSoFar) and
-        (modemap:= LASSOC("modemap",rest z)) repeat
-          listOfOperatorsSeenSoFar:= [first z,:listOfOperatorsSeenSoFar]
-          TERPRI()
-          PRIN1(first(z))
-          printString '": "
-          PRETTYPRINT modemap
 
 prTriple T ==
    SAY '"Code:"

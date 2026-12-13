@@ -1,3 +1,51 @@
+2026-12-08  Waldek Hebisch  <cas@fricas.org>
+
+	* src/algebra/rsimp.spad: Better simplify roots
+	src/algebra/Makefile.in: Adjust
+
+2026-12-08  Waldek Hebisch  <cas@fricas.org>
+
+	src/interp/compiler.boot, src/interp/m_util.boot,
+	src/interp/macros.lisp, src/interp/msgdb.boot,
+	src/interp/nlib.lisp, src/interp/setq.boot,
+	src/interp/i-funsel.boot: Misc cleanups
+	src/interp/compress.boot: Remove, move content to
+	src/interp/g-util.boot
+	src/interp/Makefile.in: Adjust
+
+2026-12-07  Fabian Hassler  <fahasch@yahoo.de>
+
+	* src/interp/compiler.boot: Fix implementation of shadowing
+
+2026-12-06  Waldek Hebisch  <cas@fricas.org>
+
+	* src/interp/br-data.boot, src/interp/c-util.boot,
+	src/interp/clammed.boot, src/interp/compiler.boot,
+	src/interp/g-util.boot, src/interp/i-intern.boot,
+	src/interp/lisplib.boot:  Misc cleanups
+
+2026-12-06  Fabian Hassler  <fahasch@yahoo.de>
+            Waldek Hebisch  <cas@fricas.org>
+
+	* src/interp/c-util.boot: Fix DROP
+
+2026-12-04  Johannes Grabmeier <johannes@grabmeier.net>
+
+        * src/interp/radix.spad: New function 'representation'
+
+2026-12-04  Johannes Grabmeier <johannes@grabmeier.net>
+
+	* src/interp/radix.spad: Fix 'fractRagits' in nonperiodic
+	case
+
+2026-12-04  Waldek Hebisch  <cas@fricas.org>
+
+	* src/interp/setvars.boot: Fix 'setOutputCharacters'
+
+2026-12-04  Martin Rubey <axiomize@yahoo.de>
+
+	* src/algebra/fffg.spad: Fix FFFG
+
 2026-11-05  Fabian Hassler  <fahasch@yahoo.de>
 
 	* src/interp/define.boot: Keep the representation correct for a

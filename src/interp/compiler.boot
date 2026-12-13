@@ -79,23 +79,19 @@ compTopLevel(x,m,e) ==
   $envHashTable : local := MAKE_HASHTABLE('EQUAL)
   initEnvHashTable(e)
   initEnvHashTable($CategoryFrame)
-  -- The next line allows the new compiler to be tested interactively.
-  compFun := 'compOrCroak
   x is ["DEF",:.] or x is ["where",["DEF",:.],:.] =>
-    ([val,mode,.]:= FUNCALL(compFun,x,m,e); [val,mode,e])
         --keep old environment after top level function defs
-  FUNCALL(compFun,x,m,e)
+        ([val, mode, .] := compOrCroak(x, m, e); [val, mode, e])
+  compOrCroak(x, m, e)
 
 compUniquely(x,m,e) ==
   $compUniquelyIfTrue: local:= true
   CATCH("compUniquely",comp(x,m,e))
 
-compOrCroak(x,m,e) == compOrCroak1(x,m,e,'comp)
-
-compOrCroak1(x,m,e,compFn) ==
-  fn(x,m,e,nil,nil,compFn) where
-    fn(x,m,e,$compStack,$compErrorMessageStack,compFn) ==
-      T:= CATCH("compOrCroak",FUNCALL(compFn,x,m,e)) => T
+compOrCroak(x,m,e) ==
+  fn(x, m, e, nil, nil) where
+    fn(x, m, e, $compStack, $compErrorMessageStack) ==
+      T:= CATCH("compOrCroak", comp(x, m, e)) => T
       -- stackAndThrow does the appropriate THROW
       $compStack:= [[x,m,e,$exitModeStack],:$compStack]
       $s:=
@@ -514,6 +510,10 @@ compForm1(form is [op,:argl],m,e) ==
       nil
   op is ["Sel", domain, op'] => compSel1(domain, op', argl, m, e)
 
+  -- try variable first
+  isSymbol(op) and get(op, "value", e) and
+        (T := compToApply(op, argl, m, e)) => T
+
   e:= addDomain(m,e) --???unnecessary because of comp2's call???
   (mmList:= getFormModemaps(form,e)) and (T:= compForm2(form,m,e,mmList)) => T
   compToApply(op,argl,m,e)
@@ -630,7 +630,7 @@ setqSingle(id,val,m,E) ==
         T:= comp(val,m'',E) => T
         not get(id,"mode",E) and m'' ~= (maxm'':=maxSuperType(m'',E)) and
            (T:=comp(val,maxm'',E)) => T
-        (T:= comp(val,$EmptyMode,E)) and getmode(T.mode,E) =>
+        (T:= comp(val, $EmptyMode, E)) and getmode(opOf(T.mode), E) =>
           assignError(val,T.mode,id,m'')
   m'' = $EmptyMode and T.mode = $EmptyMode =>
       stackMessage ['"No mode in assignment to: ", id]
@@ -1136,7 +1136,7 @@ compColon([":",f,t],m,e) ==
   if not $bootStrapMode and $insideFunctorIfTrue and
     makeCategoryForm(t,e) is [catform,e] then
         e:= put(f,"value",[genSomeVariable(),t,$noEnv],e)
-  ["/throwAway",getmode(f,e),e]
+  ["/throwAway", getmode(opOf(f), e), e]
 
 unknownTypeError name ==
   name:=
@@ -1213,9 +1213,9 @@ coerceHard(T,m) ==
       [["QUOTE", INTERN(T.expr, "BOOT")], m, e]
   modeEqual(m', m) => [T.expr, m, e]
   STRINGP T.expr and T.expr = m => [T.expr, m, e]
-  pl' := getProplist(m', e)
+  pl' := getProplist(opOf(m'), e)
   check_prop(pl', m) => [T.expr, m, e]
-  pl := getProplist(m, e)
+  pl := getProplist(opOf(m), e)
   check_prop(pl, m') => [T.expr, m, e]
   isCategoryForm(m) =>
       $bootStrapMode = true => [T.expr, m, e]
