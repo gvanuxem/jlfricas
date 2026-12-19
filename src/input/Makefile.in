@@ -171,7 +171,7 @@ endif
 
 ifeq (@BUILD_ALDOR_INTERFACE@,yes)
 
-ALDOR_REGRESS = aldor1.output aldor2.output aldor3.output
+ALDOR_REGRESS = aldor1.output aldor2.output aldor3.output aldor4.output
 
 else
 
@@ -218,6 +218,8 @@ aldor1.output: sieve.as
 aldor2.output: simple.as
 
 aldor3.output: mord.as
+
+aldor4.output: cats.as
 
 ALDOR_ARGS = -O -Fasy -Flsp -lfricas -Y ../aldor/al \
              -I $(fricas_top_srcdir)/src/aldor/aldor
