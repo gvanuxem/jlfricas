@@ -2349,6 +2349,7 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
     ++ denominator(x) returns the denominator of x.
     jlNMOutput : Boolean -> Boolean -- TODO (fricas-vscode) syntax highlighting
     ++ jlNMOutput(bool) controls the output mode.
+    ++ Returns the previous output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
     coerce : Integer -> %
@@ -2514,6 +2515,7 @@ NMRationalFunctionField(R : NMField, x : Symbol) : Exports == Implementation whe
     ++ coerce(r) coerces a base field element.
     jlNMOutput : Boolean -> Boolean
     ++ jlNMOutput(bool) controls the output mode.
+    ++ Returns the previous output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
   Implementation ==> add
@@ -2599,6 +2601,7 @@ NMMultivariateRationalFunctionField(R : NMField, VarSet : List Symbol) :
     ++ r * f is scalar multiplication.
     jlNMOutput : Boolean -> Boolean
     ++ jlNMOutput(bool) controls the output mode.
+    ++ Returns the previous output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
     coerce : OVL -> %
@@ -2718,6 +2721,7 @@ NMFunctionField(R : NMField, P : NMUnivariatePolynomialCategory(R),
     ++ coerce(p) coerces a polynomial in P into the function field.
     jlNMOutput : Boolean -> Boolean
     ++ jlNMOutput(bool) controls the output mode.
+    ++ Returns the previous output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
   Implementation ==> add
@@ -2895,6 +2899,7 @@ NMTotalRingOfFractions(R : NMCommutativeRing) : Exports == Implementation where
     ++ inv(x) returns the inverse of x if it exists.
     jlNMOutput : Boolean -> Boolean
     ++ jlNMOutput(bool) controls the output mode.
+    ++ Returns the previous output mode.
     ++ false means FriCAS "output" when possible,
     ++ true means default Nemo output (default is false).
     coerce : R -> %
