@@ -946,7 +946,7 @@ AC_ARG_WITH([julia-lib],
 
 AC_ARG_ENABLE([julia],
             [AS_HELP_STRING([--enable-julia],
-               [use Julia with Clozure CL, SBCL or GCL])],
+               [use Julia with Clozure CL or SBCL])],
             [case $enableval in
                yes) JULIA_WRAP_SO_TARGET=julia_wrap_so ;;
                no) JULIA_WRAP_SO_TARGET="" ;;
@@ -1008,9 +1008,9 @@ fi
 
 # Now Check that Common Lisp requirements are available.
 
-AS_IF([test x"$JULIA_LISP_REQUIREMENTS" = xyes],
+AS_IF([test -n "$JULIA_LISP_REQUIREMENTS"],
   [AC_MSG_CHECKING([Common Lisp requirements])
-  AS_IF([$fricas_lisp --eval "(progn $JULIA_LISP_REQUIREMENTS)"],
+  AS_IF([$fricas_lisp $fricas_quiet_flags $fricas_eval_flags "(handler-case (progn $JULIA_LISP_REQUIREMENTS #+:sbcl (sb-ext:exit :code 0) #+:openmcl (ccl:quit 0)) (error () #+:sbcl (sb-ext:exit :code 1) #+:openmcl (ccl:quit 1)))" < /dev/null >/dev/null 2>&1],
     [AC_MSG_RESULT([yes])],
     [AC_MSG_RESULT([no])
      AC_MSG_ERROR([Common Lisp requirements are not satified for --enable-julia])

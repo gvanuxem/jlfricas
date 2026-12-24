@@ -1433,7 +1433,7 @@ Optional Features:
                           algebra
   --enable-hunchentoot    include the hunchentoot webserver into jlFriCASsys,
                           (yes/no)
-  --enable-julia          use Julia with Clozure CL, SBCL or GCL
+  --enable-julia          use Julia with Clozure CL or SBCL
   --enable-mathlink       use MathLink.jl with Julia if enabled (yes/no)
   --enable-mcp            build the SBCL or Clozure CL MCP interface on Linux,
                           (yes/no)
@@ -7851,11 +7851,11 @@ fi
 
 # Now Check that Common Lisp requirements are available.
 
-if test x"$JULIA_LISP_REQUIREMENTS" = xyes
+if test -n "$JULIA_LISP_REQUIREMENTS"
 then :
   { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking Common Lisp requirements" >&5
 printf %s "checking Common Lisp requirements... " >&6; }
-  if $fricas_lisp --eval "(progn $JULIA_LISP_REQUIREMENTS)"
+  if $fricas_lisp $fricas_quiet_flags $fricas_eval_flags "(handler-case (progn $JULIA_LISP_REQUIREMENTS #+:sbcl (sb-ext:exit :code 0) #+:openmcl (ccl:quit 0)) (error () #+:sbcl (sb-ext:exit :code 1) #+:openmcl (ccl:quit 1)))" < /dev/null >/dev/null 2>&1
 then :
   { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: yes" >&5
 printf '%s\n' "yes" >&6; }

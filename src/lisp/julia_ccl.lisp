@@ -334,6 +334,26 @@
                     :signed-doubleword cplx :address s :address ptr :signed-doubleword m :signed-doubleword n
                     :address ptr1 :signed-doubleword o :signed-doubleword p :signed-byte)))) 0) nil t)))
 
+(defun |jl_flt_2d2ffunction| (cplx func array m array1 o)
+    (let ((n (get_ncols cplx array m))
+          (p (get_ncols cplx array1 o)))
+        (ccl::with-encoded-cstrs :utf-8 ((s func))
+            (ccl:with-pointer-to-ivector (ptr array)
+            (ccl:with-pointer-to-ivector (ptr1 array1)
+                (ccl::external-call "jl_call_flt_2d2ffunction"
+                    :signed-doubleword cplx :address s :address ptr :signed-doubleword m :signed-doubleword n
+                    :address ptr1 :signed-doubleword o :signed-doubleword p :single-float))))))
+
+(defun |jl_dbl_2d2function| (cplx func array m array1 o)
+    (let ((n (get_ncols cplx array m))
+          (p (get_ncols cplx array1 o)))
+        (ccl::with-encoded-cstrs :utf-8 ((s func))
+            (ccl:with-pointer-to-ivector (ptr array)
+            (ccl:with-pointer-to-ivector (ptr1 array1)
+                (ccl::external-call "jl_call_dbl_2d2function"
+                    :signed-doubleword cplx :address s :address ptr :signed-doubleword m :signed-doubleword n
+                    :address ptr1 :signed-doubleword o :signed-doubleword p :double-float))))))
+
 (defun |jl_2d3ffunction| (cplx func array m array1 o array2 q)
     (let ((n (get_ncols cplx array m))
           (p (get_ncols cplx array1 o))

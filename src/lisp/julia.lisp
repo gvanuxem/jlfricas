@@ -148,6 +148,8 @@
     c-string (func c-string) (arg double))
 (fricas-foreign-call boot::|jl_string_getindex| "jl_stringify_wrapped_index"
     c-string (index long))
+(fricas-foreign-call boot::|jl_call_stringify_wrapped_index| "jl_call_stringify_wrapped_index"
+    c-string (func c-string) (mime c-string) (index long))
 (fricas-foreign-call jl_hasproperty_wrapped_index "jl_hasproperty_wrapped_index"
     jbool (varind long) (prop c-string))
 (fricas-foreign-call boot::|jl_typeof_wrapped_index| "jl_typeof_wrapped_index"
@@ -168,6 +170,8 @@
         (func c-string) (arg double))
 (fricas-foreign-call jl_stringify_wrapped_index "jl_stringify_wrapped_index" c-string
     (index long))
+(fricas-foreign-call jl_call_stringify_wrapped_index "jl_call_stringify_wrapped_index" c-string
+    (func c-string) (mime c-string) (index long))
 (fricas-foreign-call jl_bool_function_flt_flt "jl_call_bool_function_flt_flt" jbool
         (func c-string) (arg1 float) (arg2 float))
 (fricas-foreign-call jl_call1_bool_wrapped_index "jl_call1_bool_wrapped_index" jbool
@@ -208,6 +212,8 @@
     `(ccl::%get-utf-8-cstring (jl_string_function_dbl ,func ,dbl)))
 (defmacro boot::|jl_string_getindex| (index)
     `(ccl::%get-utf-8-cstring (jl_stringify_wrapped_index ,index)))
+(defmacro boot::|jl_call_stringify_wrapped_index| (func mime index)
+    `(ccl::%get-utf-8-cstring (jl_call_stringify_wrapped_index ,func ,mime ,index)))
 (defmacro boot::|jl_typeof_wrapped_index| (varind)
     `(ccl::%get-utf-8-cstring (jl_typeof_wrapped_index ,varind)))
 )
@@ -654,10 +660,8 @@
 #+(or :sbcl :openmcl)
 (defun |jl_stringify_wrapped_index| (func mime index)
     (split-str
-        (|jl_string_eval_string| (concatenate 'string
-            "io = IOBuffer();" func "(io," mime ", getindex(refs,"
-                (princ-to-string index) "));String(take!(io))"))
-                    (string #\newline)))
+        (|jl_call_stringify_wrapped_index| func mime index)
+        (string #\newline)))
 
 (defun |jl_using_package|(pack)
     (|jl_bool_eval_string| (concatenate 'string "try using " pack

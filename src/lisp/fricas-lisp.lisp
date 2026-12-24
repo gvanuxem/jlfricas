@@ -467,7 +467,7 @@ with this hack and will try to convince the GCL crowd to fix this.
     (float    :single-float)
     (double   :double-float)
     (char-*   :address)
-    (float-*  :adress)
+    (float-*  :address)
     (double-* :address)
 ))
 

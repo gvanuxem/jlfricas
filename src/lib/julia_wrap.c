@@ -1,32 +1,66 @@
 #include <julia.h>
+#include <stdio.h>
+#include <string.h>
 
 static jl_value_t *jl_complex64_type, *jl_complex32_type, *V, *refs; // *irefs;
-static jl_datatype_t* reft;
+static jl_datatype_t *reft;
 static jl_value_t *array_int64, *array_dbl, *array_cdbl, *array2_dbl,
     *array2_cdbl;
 static jl_value_t *array_flt, *array_cflt, *array2_flt, *array2_cflt;
 static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
-    *printstyle;
+    *printstyle, *tuple_fn, *iobuffer_fn, *takebang_fn, *deepcopy_fn;
+
+static inline void report_jl_exception(void) {
+  jl_call2(jl_get_function(jl_base_module, "showerror"), jl_stderr_obj(),
+           jl_exception_occurred());
+  jl_printf(jl_stderr_stream(), "\n");
+  jl_exception_clear();
+}
 
 #define JL_CHECK_EXCEPT(retval)                                                \
   if (jl_exception_occurred()) {                                               \
-    jl_call2(jl_get_function(jl_base_module, "showerror"), jl_stderr_obj(),    \
-             jl_exception_occurred());                                         \
-    jl_printf(jl_stderr_stream(), "\n");                                       \
-    jl_exception_clear();                                                      \
+    report_jl_exception();                                                     \
     return retval;                                                             \
   }
+
+#define JL_CHECK_EXCEPT_POP(retval)                                            \
+  if (jl_exception_occurred()) {                                               \
+    report_jl_exception();                                                     \
+    JL_GC_POP();                                                               \
+    return retval;                                                             \
+  }
+
+static inline jl_value_t *lookup_jl_func(const char *function) {
+  jl_value_t *func = jl_get_function(jl_main_module, function);
+  if (!func) func = jl_get_function(jl_base_module, function);
+  return func;
+}
+
+static inline jl_array_t *ptr_to_array_2d(int64_t cplx, jl_value_t *t_real,
+                                          jl_value_t *t_cplx, void *data,
+                                          int64_t m, int64_t n) {
+  if (!tuple_fn) tuple_fn = jl_get_function(jl_base_module, "tuple");
+  jl_value_t *jm = jl_box_int64(m);
+  jl_value_t *jn = NULL;
+  jl_value_t *dims = NULL;
+  JL_GC_PUSH3(&jm, &jn, &dims);
+  jn = jl_box_int64(n);
+  dims = jl_call2(tuple_fn, jm, jn);
+  jl_array_t *arr = jl_ptr_to_array(cplx ? t_cplx : t_real, data, dims, 0);
+  JL_GC_POP();
+  return arr;
+}
 
 // Macros for 1D/2D Array wrappers
 #define GEN_JL_CALL_1D_VOID(name, c_type, arr_flt, arr_cflt)                   \
   void name(int64_t cplx, const char *func, c_type *array, int64_t size) {     \
-    jl_array_t *x;                                                             \
-    if (cplx)                                                                  \
-      x = jl_ptr_to_array_1d(arr_cflt, array, size, 0);                        \
-    else                                                                       \
-      x = jl_ptr_to_array_1d(arr_flt, array, size, 0);                         \
-    jl_value_t *function = jl_get_function(jl_main_module, func);           \
+    jl_value_t *function = lookup_jl_func(func);                               \
+    if (!function) return;                                                     \
+    jl_array_t *x =                                                            \
+        jl_ptr_to_array_1d(cplx ? arr_cflt : arr_flt, array, size, 0);         \
+    JL_GC_PUSH1(&x);                                                           \
     jl_call1(function, (jl_value_t *)x);                                       \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT()                                                          \
     return;                                                                    \
   }
@@ -35,13 +69,13 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
                            err)                                                \
   ret_c_type name(int64_t cplx, const char *func, c_type *array,               \
                   int64_t size) {                                              \
-    jl_array_t *x;                                                             \
-    if (cplx)                                                                  \
-      x = jl_ptr_to_array_1d(arr_cflt, array, size, 0);                        \
-    else                                                                       \
-      x = jl_ptr_to_array_1d(arr_flt, array, size, 0);                         \
-    jl_value_t *function = jl_get_function(jl_main_module, func);           \
+    jl_value_t *function = lookup_jl_func(func);                               \
+    if (!function) return err;                                                 \
+    jl_array_t *x =                                                            \
+        jl_ptr_to_array_1d(cplx ? arr_cflt : arr_flt, array, size, 0);         \
+    JL_GC_PUSH1(&x);                                                           \
     jl_value_t *ret = jl_call1(function, (jl_value_t *)x);                     \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT(err)                                                       \
     return unbox(ret);                                                         \
   }
@@ -50,14 +84,15 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
                                unbox, box, err)                                \
   ret_c_type name(int64_t cplx, const char *func, c_type *array, int64_t size, \
                   c_type val) {                                                \
-    jl_array_t *x;                                                             \
-    if (cplx)                                                                  \
-      x = jl_ptr_to_array_1d(arr_cflt, array, size, 0);                        \
-    else                                                                       \
-      x = jl_ptr_to_array_1d(arr_flt, array, size, 0);                         \
-    jl_value_t *function = jl_get_function(jl_main_module, func);           \
-    jl_value_t *ret =                                                          \
-        jl_call2(function, (jl_value_t *)x, (jl_value_t *)box(val));           \
+    jl_value_t *function = lookup_jl_func(func);                               \
+    if (!function) return err;                                                 \
+    jl_array_t *x =                                                            \
+        jl_ptr_to_array_1d(cplx ? arr_cflt : arr_flt, array, size, 0);         \
+    jl_value_t *jval = NULL;                                                   \
+    JL_GC_PUSH2(&x, &jval);                                                    \
+    jval = (jl_value_t *)box(val);                                             \
+    jl_value_t *ret = jl_call2(function, (jl_value_t *)x, jval);               \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT(err)                                                       \
     return unbox(ret);                                                         \
   }
@@ -65,16 +100,15 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
 #define GEN_JL_CALL_1D2_VOID(name, c_type, arr_flt, arr_cflt)                  \
   void name(int64_t cplx, const char *func, c_type *array1, int64_t size1,     \
             c_type *array2, int64_t size2) {                                   \
-    jl_array_t *x, *y;                                                         \
-    if (cplx) {                                                                \
-      x = jl_ptr_to_array_1d(arr_cflt, array1, size1, 0);                      \
-      y = jl_ptr_to_array_1d(arr_cflt, array2, size2, 0);                      \
-    } else {                                                                   \
-      x = jl_ptr_to_array_1d(arr_flt, array1, size1, 0);                       \
-      y = jl_ptr_to_array_1d(arr_flt, array2, size2, 0);                       \
-    }                                                                          \
-    jl_value_t *function = jl_get_function(jl_main_module, func);           \
+    jl_value_t *function = lookup_jl_func(func);                               \
+    if (!function) return;                                                     \
+    jl_array_t *x =                                                            \
+        jl_ptr_to_array_1d(cplx ? arr_cflt : arr_flt, array1, size1, 0);       \
+    jl_array_t *y = NULL;                                                      \
+    JL_GC_PUSH2(&x, &y);                                                       \
+    y = jl_ptr_to_array_1d(cplx ? arr_cflt : arr_flt, array2, size2, 0);       \
     jl_call2(function, (jl_value_t *)x, (jl_value_t *)y);                      \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT()                                                          \
     return;                                                                    \
   }
@@ -83,16 +117,15 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
                             unbox, err)                                        \
   ret_c_type name(int64_t cplx, const char *func, c_type *array1,              \
                   int64_t size1, c_type *array2, int64_t size2) {              \
-    jl_array_t *x, *y;                                                         \
-    if (cplx) {                                                                \
-      x = jl_ptr_to_array_1d(arr_cflt, array1, size1, 0);                      \
-      y = jl_ptr_to_array_1d(arr_cflt, array2, size2, 0);                      \
-    } else {                                                                   \
-      x = jl_ptr_to_array_1d(arr_flt, array1, size1, 0);                       \
-      y = jl_ptr_to_array_1d(arr_flt, array2, size2, 0);                       \
-    }                                                                          \
-    jl_value_t *function = jl_get_function(jl_main_module, func);           \
+    jl_value_t *function = lookup_jl_func(func);                               \
+    if (!function) return err;                                                 \
+    jl_array_t *x =                                                            \
+        jl_ptr_to_array_1d(cplx ? arr_cflt : arr_flt, array1, size1, 0);       \
+    jl_array_t *y = NULL;                                                      \
+    JL_GC_PUSH2(&x, &y);                                                       \
+    y = jl_ptr_to_array_1d(cplx ? arr_cflt : arr_flt, array2, size2, 0);       \
     jl_value_t *ret = jl_call2(function, (jl_value_t *)x, (jl_value_t *)y);    \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT(err)                                                       \
     return unbox(ret);                                                         \
   }
@@ -100,11 +133,15 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
 #define GEN_JL_CALL_1D3_VOID(name, c_type, arr_flt)                            \
   void name(const char *func, c_type *array1, int64_t size1, c_type *array2,   \
             int64_t size2, c_type *array3, int64_t size3) {                    \
+    jl_value_t *function = lookup_jl_func(func);                               \
+    if (!function) return;                                                     \
     jl_array_t *x = jl_ptr_to_array_1d(arr_flt, array1, size1, 0);             \
-    jl_array_t *y = jl_ptr_to_array_1d(arr_flt, array2, size2, 0);             \
-    jl_array_t *z = jl_ptr_to_array_1d(arr_flt, array3, size2, 0);             \
-    jl_value_t *function = jl_get_function(jl_main_module, func);           \
+    jl_array_t *y = NULL, *z = NULL;                                           \
+    JL_GC_PUSH3(&x, &y, &z);                                                   \
+    y = jl_ptr_to_array_1d(arr_flt, array2, size2, 0);                         \
+    z = jl_ptr_to_array_1d(arr_flt, array3, size3, 0);                         \
     jl_call3(function, (jl_value_t *)x, (jl_value_t *)y, (jl_value_t *)z);     \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT()                                                          \
     return;                                                                    \
   }
@@ -112,16 +149,12 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
 #define GEN_JL_CALL_2D_VOID(name, c_type, arr_flt, arr_cflt)                   \
   void name(int64_t cplx, const char *func, c_type *array, int64_t m,          \
             int64_t n) {                                                       \
-    char cdims[50];                                                            \
-    jl_array_t *mat;                                                           \
-    sprintf(cdims, "(%ld, %ld)", m, n);                                        \
-    jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);                    \
-    if (cplx)                                                                  \
-      mat = jl_ptr_to_array(arr_cflt, array, dims, 0);                         \
-    else                                                                       \
-      mat = jl_ptr_to_array(arr_flt, array, dims, 0);                          \
-    jl_value_t *function = jl_get_function(jl_main_module, func);           \
+    jl_value_t *function = lookup_jl_func(func);                               \
+    if (!function) return;                                                     \
+    jl_array_t *mat = ptr_to_array_2d(cplx, arr_flt, arr_cflt, array, m, n);   \
+    JL_GC_PUSH1(&mat);                                                         \
     jl_call1(function, (jl_value_t *)mat);                                     \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT()                                                          \
     return;                                                                    \
   }
@@ -130,16 +163,12 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
                            err)                                                \
   ret_c_type name(int64_t cplx, const char *func, c_type *array, int64_t m,    \
                   int64_t n) {                                                 \
-    char cdims[50];                                                            \
-    jl_array_t *mat;                                                           \
-    sprintf(cdims, "(%ld, %ld)", m, n);                                        \
-    jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);                    \
-    if (cplx)                                                                  \
-      mat = jl_ptr_to_array(arr_cflt, array, dims, 0);                         \
-    else                                                                       \
-      mat = jl_ptr_to_array(arr_flt, array, dims, 0);                          \
-    jl_value_t *function = jl_get_function(jl_main_module, func);           \
+    jl_value_t *function = lookup_jl_func(func);                               \
+    if (!function) return err;                                                 \
+    jl_array_t *mat = ptr_to_array_2d(cplx, arr_flt, arr_cflt, array, m, n);   \
+    JL_GC_PUSH1(&mat);                                                         \
     jl_value_t *ret = jl_call1(function, (jl_value_t *)mat);                   \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT(err)                                                       \
     return unbox(ret);                                                         \
   }
@@ -148,16 +177,14 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
                                unbox, box, err)                                \
   ret_c_type name(int64_t cplx, const char *func, c_type *array, int64_t m,    \
                   int64_t n, c_type val) {                                     \
-    char cdims[50];                                                            \
-    jl_array_t *mat;                                                           \
-    sprintf(cdims, "(%ld, %ld)", m, n);                                        \
-    jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);                    \
-    if (cplx)                                                                  \
-      mat = jl_ptr_to_array(arr_cflt, array, dims, 0);                         \
-    else                                                                       \
-      mat = jl_ptr_to_array(arr_flt, array, dims, 0);                          \
-    jl_value_t *function = jl_get_function(jl_main_module, func);           \
-    jl_value_t *ret = jl_call2(function, (jl_value_t *)mat, box(val));         \
+    jl_value_t *function = lookup_jl_func(func);                               \
+    if (!function) return err;                                                 \
+    jl_array_t *mat = ptr_to_array_2d(cplx, arr_flt, arr_cflt, array, m, n);   \
+    jl_value_t *jval = NULL;                                                   \
+    JL_GC_PUSH2(&mat, &jval);                                                  \
+    jval = box(val);                                                           \
+    jl_value_t *ret = jl_call2(function, (jl_value_t *)mat, jval);             \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT(err)                                                       \
     return unbox(ret);                                                         \
   }
@@ -165,21 +192,14 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
 #define GEN_JL_CALL_2D2_VOID(name, c_type, arr_flt, arr_cflt)                  \
   void name(int64_t cplx, const char *func, c_type *array, int64_t m,          \
             int64_t n, c_type *array1, int64_t o, int64_t p) {                 \
-    char cdims[50];                                                            \
-    jl_array_t *mat, *mat1;                                                    \
-    sprintf(cdims, "(%ld, %ld)", m, n);                                        \
-    jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);                    \
-    sprintf(cdims, "(%ld, %ld)", o, p);                                        \
-    jl_value_t *dims1 = (jl_value_t *)jl_eval_string(cdims);                   \
-    if (cplx) {                                                                \
-      mat = jl_ptr_to_array(arr_cflt, array, dims, 0);                         \
-      mat1 = jl_ptr_to_array(arr_cflt, array1, dims1, 0);                      \
-    } else {                                                                   \
-      mat = jl_ptr_to_array(arr_flt, array, dims, 0);                          \
-      mat1 = jl_ptr_to_array(arr_flt, array1, dims1, 0);                       \
-    }                                                                          \
-    jl_value_t *function = jl_get_function(jl_main_module, func);           \
+    jl_value_t *function = lookup_jl_func(func);                               \
+    if (!function) return;                                                     \
+    jl_array_t *mat = ptr_to_array_2d(cplx, arr_flt, arr_cflt, array, m, n);   \
+    jl_array_t *mat1 = NULL;                                                   \
+    JL_GC_PUSH2(&mat, &mat1);                                                  \
+    mat1 = ptr_to_array_2d(cplx, arr_flt, arr_cflt, array1, o, p);             \
     jl_call2(function, (jl_value_t *)mat, (jl_value_t *)mat1);                 \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT()                                                          \
     return;                                                                    \
   }
@@ -188,22 +208,15 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
                             unbox, err)                                        \
   ret_c_type name(int64_t cplx, const char *func, c_type *array, int64_t m,    \
                   int64_t n, c_type *array1, int64_t o, int64_t p) {           \
-    char cdims[50];                                                            \
-    jl_array_t *mat, *mat1;                                                    \
-    sprintf(cdims, "(%ld, %ld)", m, n);                                        \
-    jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);                    \
-    sprintf(cdims, "(%ld, %ld)", o, p);                                        \
-    jl_value_t *dims1 = (jl_value_t *)jl_eval_string(cdims);                   \
-    if (cplx) {                                                                \
-      mat = jl_ptr_to_array(arr_cflt, array, dims, 0);                         \
-      mat1 = jl_ptr_to_array(arr_cflt, array1, dims1, 0);                      \
-    } else {                                                                   \
-      mat = jl_ptr_to_array(arr_flt, array, dims, 0);                          \
-      mat1 = jl_ptr_to_array(arr_flt, array1, dims1, 0);                       \
-    }                                                                          \
-    jl_value_t *function = jl_get_function(jl_main_module, func);           \
+    jl_value_t *function = lookup_jl_func(func);                               \
+    if (!function) return err;                                                 \
+    jl_array_t *mat = ptr_to_array_2d(cplx, arr_flt, arr_cflt, array, m, n);   \
+    jl_array_t *mat1 = NULL;                                                   \
+    JL_GC_PUSH2(&mat, &mat1);                                                  \
+    mat1 = ptr_to_array_2d(cplx, arr_flt, arr_cflt, array1, o, p);             \
     jl_value_t *ret =                                                          \
         jl_call2(function, (jl_value_t *)mat, (jl_value_t *)mat1);             \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT(err)                                                       \
     return unbox(ret);                                                         \
   }
@@ -212,26 +225,16 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
   void name(int64_t cplx, const char *func, c_type *array, int64_t m,          \
             int64_t n, c_type *array1, int64_t o, int64_t p, c_type *array2,   \
             int64_t q, int64_t r) {                                            \
-    char cdims[50];                                                            \
-    jl_array_t *mat, *mat1, *mat2;                                             \
-    sprintf(cdims, "(%ld, %ld)", m, n);                                        \
-    jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);                    \
-    sprintf(cdims, "(%ld, %ld)", o, p);                                        \
-    jl_value_t *dims1 = (jl_value_t *)jl_eval_string(cdims);                   \
-    sprintf(cdims, "(%ld, %ld)", q, r);                                        \
-    jl_value_t *dims2 = (jl_value_t *)jl_eval_string(cdims);                   \
-    if (cplx) {                                                                \
-      mat = jl_ptr_to_array(arr_cflt, array, dims, 0);                         \
-      mat1 = jl_ptr_to_array(arr_cflt, array1, dims1, 0);                      \
-      mat2 = jl_ptr_to_array(arr_cflt, array2, dims2, 0);                      \
-    } else {                                                                   \
-      mat = jl_ptr_to_array(arr_flt, array, dims, 0);                          \
-      mat1 = jl_ptr_to_array(arr_flt, array1, dims1, 0);                       \
-      mat2 = jl_ptr_to_array(arr_flt, array2, dims2, 0);                       \
-    }                                                                          \
-    jl_value_t *function = jl_get_function(jl_main_module, func);           \
+    jl_value_t *function = lookup_jl_func(func);                               \
+    if (!function) return;                                                     \
+    jl_array_t *mat = ptr_to_array_2d(cplx, arr_flt, arr_cflt, array, m, n);   \
+    jl_array_t *mat1 = NULL, *mat2 = NULL;                                     \
+    JL_GC_PUSH3(&mat, &mat1, &mat2);                                           \
+    mat1 = ptr_to_array_2d(cplx, arr_flt, arr_cflt, array1, o, p);             \
+    mat2 = ptr_to_array_2d(cplx, arr_flt, arr_cflt, array2, q, r);             \
     jl_call3(function, (jl_value_t *)mat, (jl_value_t *)mat1,                  \
              (jl_value_t *)mat2);                                              \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT()                                                          \
     return;                                                                    \
   }
@@ -239,7 +242,8 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
 // Macros for Scalar Wrapper functions
 #define GEN_JL_CALL_VOID_ARG1(name, c_type, box_func)                          \
   void name(const char *function, c_type arg) {                                \
-    jl_value_t *func = jl_get_function(jl_main_module, function);           \
+    jl_value_t *func = lookup_jl_func(function);                               \
+    if (!func) return;                                                         \
     jl_value_t *argument = box_func(arg);                                      \
     jl_call1(func, argument);                                                  \
     JL_CHECK_EXCEPT()                                                          \
@@ -248,21 +252,29 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
 
 #define GEN_JL_CALL_VOID_ARG2(name, c_type, box_func)                          \
   void name(const char *function, c_type arg1, c_type arg2) {                  \
-    jl_value_t *func = jl_get_function(jl_main_module, function);           \
+    jl_value_t *func = lookup_jl_func(function);                               \
+    if (!func) return;                                                         \
     jl_value_t *argument1 = box_func(arg1);                                    \
-    jl_value_t *argument2 = box_func(arg2);                                    \
+    jl_value_t *argument2 = NULL;                                              \
+    JL_GC_PUSH2(&argument1, &argument2);                                       \
+    argument2 = box_func(arg2);                                                \
     jl_call2(func, argument1, argument2);                                      \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT()                                                          \
     return;                                                                    \
   }
 
 #define GEN_JL_CALL_VOID_ARG3(name, c_type, box_func)                          \
   void name(const char *function, c_type arg1, c_type arg2, c_type arg3) {     \
-    jl_value_t *func = jl_get_function(jl_main_module, function);           \
+    jl_value_t *func = lookup_jl_func(function);                               \
+    if (!func) return;                                                         \
     jl_value_t *argument1 = box_func(arg1);                                    \
-    jl_value_t *argument2 = box_func(arg2);                                    \
-    jl_value_t *argument3 = box_func(arg3);                                    \
+    jl_value_t *argument2 = NULL, *argument3 = NULL;                           \
+    JL_GC_PUSH3(&argument1, &argument2, &argument3);                           \
+    argument2 = box_func(arg2);                                                \
+    argument3 = box_func(arg3);                                                \
     jl_call3(func, argument1, argument2, argument3);                           \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT()                                                          \
     return;                                                                    \
   }
@@ -270,7 +282,8 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
 #define GEN_JL_CALL_RET_ARG1(name, ret_c_type, c_type, unbox_func, box_func,   \
                              err)                                              \
   ret_c_type name(const char *function, c_type arg) {                          \
-    jl_value_t *func = jl_get_function(jl_main_module, function);           \
+    jl_value_t *func = lookup_jl_func(function);                               \
+    if (!func) return err;                                                     \
     jl_value_t *argument = box_func(arg);                                      \
     jl_value_t *ret = jl_call1(func, argument);                                \
     JL_CHECK_EXCEPT(err)                                                       \
@@ -280,10 +293,14 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
 #define GEN_JL_CALL_RET_ARG2(name, ret_c_type, c_type, unbox_func, box_func,   \
                              err)                                              \
   ret_c_type name(const char *function, c_type arg1, c_type arg2) {            \
-    jl_value_t *func = jl_get_function(jl_main_module, function);           \
+    jl_value_t *func = lookup_jl_func(function);                               \
+    if (!func) return err;                                                     \
     jl_value_t *argument1 = box_func(arg1);                                    \
-    jl_value_t *argument2 = box_func(arg2);                                    \
+    jl_value_t *argument2 = NULL;                                              \
+    JL_GC_PUSH2(&argument1, &argument2);                                       \
+    argument2 = box_func(arg2);                                                \
     jl_value_t *ret = jl_call2(func, argument1, argument2);                    \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT(err)                                                       \
     return unbox_func(ret);                                                    \
   }
@@ -292,11 +309,15 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
                              err)                                              \
   ret_c_type name(const char *function, c_type arg1, c_type arg2,              \
                   c_type arg3) {                                               \
-    jl_value_t *func = jl_get_function(jl_main_module, function);           \
+    jl_value_t *func = lookup_jl_func(function);                               \
+    if (!func) return err;                                                     \
     jl_value_t *argument1 = box_func(arg1);                                    \
-    jl_value_t *argument2 = box_func(arg2);                                    \
-    jl_value_t *argument3 = box_func(arg3);                                    \
+    jl_value_t *argument2 = NULL, *argument3 = NULL;                           \
+    JL_GC_PUSH3(&argument1, &argument2, &argument3);                           \
+    argument2 = box_func(arg2);                                                \
+    argument3 = box_func(arg3);                                                \
     jl_value_t *ret = jl_call3(func, argument1, argument2, argument3);         \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT(err)                                                       \
     return unbox_func(ret);                                                    \
   }
@@ -305,10 +326,14 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
 #define GEN_JL_CALL_RET_ARG2_MIX(name, ret_c_type, type1, type2, unbox_func,   \
                                  box1, box2, err)                              \
   ret_c_type name(const char *function, type1 arg1, type2 arg2) {              \
-    jl_value_t *func = jl_get_function(jl_main_module, function);           \
+    jl_value_t *func = lookup_jl_func(function);                               \
+    if (!func) return err;                                                     \
     jl_value_t *argument1 = box1(arg1);                                        \
-    jl_value_t *argument2 = box2(arg2);                                        \
+    jl_value_t *argument2 = NULL;                                              \
+    JL_GC_PUSH2(&argument1, &argument2);                                       \
+    argument2 = box2(arg2);                                                    \
     jl_value_t *ret = jl_call2(func, argument1, argument2);                    \
+    JL_GC_POP();                                                               \
     JL_CHECK_EXCEPT(err)                                                       \
     return unbox_func(ret);                                                    \
   }
@@ -316,7 +341,8 @@ static jl_value_t *setind, *getind, *delind, *stringify, *Stringify, *MIME,
 // Macros for String Wrapper functions
 #define GEN_JL_CALL_STRING_ARG1(name, c_type, box_func)                        \
   char *name(const char *function, c_type arg) {                               \
-    jl_value_t *func = jl_get_function(jl_main_module, function);           \
+    jl_value_t *func = lookup_jl_func(function);                               \
+    if (!func) return "";                                                      \
     jl_value_t *argument = box_func(arg);                                      \
     jl_value_t *str = jl_call1(func, argument);                                \
     JL_CHECK_EXCEPT("")                                                        \
@@ -328,19 +354,27 @@ static inline void ensure_refs(void) {
   if (!refs) {
     refs = jl_eval_string("isdefined(Main, :refs) ? Main.refs : (Main.refs = IdDict{Int64, Any}())");
   }
+  if (!reft) reft = (jl_datatype_t *)jl_eval_string("Base.RefValue{Any}");
   if (!getind) getind = jl_get_function(jl_base_module, "getindex");
   if (!setind) setind = jl_get_function(jl_base_module, "setindex!");
   if (!delind) delind = jl_get_function(jl_base_module, "delete!");
   if (!stringify) stringify = jl_get_function(jl_base_module, "string");
+  if (!tuple_fn) tuple_fn = jl_get_function(jl_base_module, "tuple");
+}
+
+static inline jl_value_t *get_ref(int64_t varind) {
+  jl_value_t *val = jl_call2(getind, refs, jl_box_int64(varind));
+  JL_CHECK_EXCEPT(NULL)
+  return val;
 }
 
 // Function call on wrapped index
 int8_t jl_call1_bool_wrapped_index(const char *function, int64_t varind) {
   ensure_refs();
   if (!refs || varind == 0) return -1;
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
-  jl_value_t *func = jl_get_function(jl_main_module, function);
-  if (!func) func = jl_get_function(jl_base_module, function);
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return -1;
+  jl_value_t *func = lookup_jl_func(function);
   if (!func) return -1;
   jl_value_t *res = jl_call1(func, arg);
   JL_CHECK_EXCEPT(-1)
@@ -351,10 +385,11 @@ int8_t jl_call2_bool_wrapped_index(const char *function, int64_t varind1,
                                    int64_t varind2) {
   ensure_refs();
   if (!refs || varind1 == 0 || varind2 == 0) return -1;
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
-  jl_value_t *func = jl_get_function(jl_main_module, function);
-  if (!func) func = jl_get_function(jl_base_module, function);
+  jl_value_t *arg1 = get_ref(varind1);
+  if (!arg1) return -1;
+  jl_value_t *arg2 = get_ref(varind2);
+  if (!arg2) return -1;
+  jl_value_t *func = lookup_jl_func(function);
   if (!func) return -1;
   jl_value_t *res = jl_call2(func, arg1, arg2);
   JL_CHECK_EXCEPT(-1)
@@ -365,9 +400,9 @@ int64_t jl_call1_wrapped_index(const char *function, int64_t index,
                                int64_t varind) {
   ensure_refs();
   if (!refs || varind == 0) return 0;
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
-  jl_value_t *func = jl_get_function(jl_main_module, function);
-  if (!func) func = jl_get_function(jl_base_module, function);
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return 0;
+  jl_value_t *func = lookup_jl_func(function);
   if (!func) return 0;
   jl_value_t *res = jl_call1(func, arg);
   JL_CHECK_EXCEPT(0)
@@ -381,10 +416,11 @@ int64_t jl_call2_wrapped_index(const char *function, int64_t index,
                                int64_t varind1, int64_t varind2) {
   ensure_refs();
   if (!refs || varind1 == 0 || varind2 == 0) return 0;
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
-  jl_value_t *func = jl_get_function(jl_main_module, function);
-  if (!func) func = jl_get_function(jl_base_module, function);
+  jl_value_t *arg1 = get_ref(varind1);
+  if (!arg1) return 0;
+  jl_value_t *arg2 = get_ref(varind2);
+  if (!arg2) return 0;
+  jl_value_t *func = lookup_jl_func(function);
   if (!func) return 0;
   jl_value_t *res = jl_call2(func, arg1, arg2);
   JL_CHECK_EXCEPT(0)
@@ -399,11 +435,13 @@ int64_t jl_call3_wrapped_index(const char *function, int64_t index,
                                int64_t varind3) {
   ensure_refs();
   if (!refs || varind1 == 0 || varind2 == 0 || varind3 == 0) return 0;
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
-  jl_value_t *arg3 = jl_call2(getind, refs, jl_box_int64(varind3));
-  jl_value_t *func = jl_get_function(jl_main_module, function);
-  if (!func) func = jl_get_function(jl_base_module, function);
+  jl_value_t *arg1 = get_ref(varind1);
+  if (!arg1) return 0;
+  jl_value_t *arg2 = get_ref(varind2);
+  if (!arg2) return 0;
+  jl_value_t *arg3 = get_ref(varind3);
+  if (!arg3) return 0;
+  jl_value_t *func = lookup_jl_func(function);
   if (!func) return 0;
   jl_value_t *res = jl_call3(func, arg1, arg2, arg3);
   JL_CHECK_EXCEPT(0)
@@ -419,12 +457,13 @@ int64_t jl_call4_wrapped_index(const char *function, int64_t index,
                                int64_t varind3, int64_t varind4) {
   ensure_refs();
   if (!refs || varind1 == 0 || varind2 == 0 || varind3 == 0 || varind4 == 0) return 0;
-  jl_value_t *args[4] = {jl_call2(getind, refs, jl_box_int64(varind1)),
-                         jl_call2(getind, refs, jl_box_int64(varind2)),
-                         jl_call2(getind, refs, jl_box_int64(varind3)),
-                         jl_call2(getind, refs, jl_box_int64(varind4))};
-  jl_value_t *func = jl_get_function(jl_main_module, function);
-  if (!func) func = jl_get_function(jl_base_module, function);
+  jl_value_t *arg1 = get_ref(varind1);
+  jl_value_t *arg2 = get_ref(varind2);
+  jl_value_t *arg3 = get_ref(varind3);
+  jl_value_t *arg4 = get_ref(varind4);
+  if (!arg1 || !arg2 || !arg3 || !arg4) return 0;
+  jl_value_t *args[4] = {arg1, arg2, arg3, arg4};
+  jl_value_t *func = lookup_jl_func(function);
   if (!func) return 0;
   jl_value_t *res = jl_call(func, args, 4);
   JL_CHECK_EXCEPT(0)
@@ -440,13 +479,14 @@ int64_t jl_call5_wrapped_index(const char *function, int64_t index,
                                int64_t varind5) {
   ensure_refs();
   if (!refs || varind1 == 0 || varind2 == 0 || varind3 == 0 || varind4 == 0 || varind5 == 0) return 0;
-  jl_value_t *args[5] = {jl_call2(getind, refs, jl_box_int64(varind1)),
-                         jl_call2(getind, refs, jl_box_int64(varind2)),
-                         jl_call2(getind, refs, jl_box_int64(varind3)),
-                         jl_call2(getind, refs, jl_box_int64(varind4)),
-                         jl_call2(getind, refs, jl_box_int64(varind5))};
-  jl_value_t *func = jl_get_function(jl_main_module, function);
-  if (!func) func = jl_get_function(jl_base_module, function);
+  jl_value_t *arg1 = get_ref(varind1);
+  jl_value_t *arg2 = get_ref(varind2);
+  jl_value_t *arg3 = get_ref(varind3);
+  jl_value_t *arg4 = get_ref(varind4);
+  jl_value_t *arg5 = get_ref(varind5);
+  if (!arg1 || !arg2 || !arg3 || !arg4 || !arg5) return 0;
+  jl_value_t *args[5] = {arg1, arg2, arg3, arg4, arg5};
+  jl_value_t *func = lookup_jl_func(function);
   if (!func) return 0;
   jl_value_t *res = jl_call(func, args, 5);
   JL_CHECK_EXCEPT(0)
@@ -460,8 +500,8 @@ int64_t jl_call5_wrapped_index(const char *function, int64_t index,
 int64_t jl_length_wrapped_index(int64_t varind) {
   ensure_refs();
   if (!refs || varind == 0) return 0;
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
-  JL_CHECK_EXCEPT(0)
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return 0;
   static jl_value_t *length_func = NULL;
   if (!length_func) length_func = jl_get_function(jl_base_module, "length");
   jl_value_t *res = jl_call1(length_func, arg);
@@ -472,8 +512,8 @@ int64_t jl_length_wrapped_index(int64_t varind) {
 int64_t jl_size_wrapped_index(int64_t varind, int64_t dim) {
   ensure_refs();
   if (!refs || varind == 0) return 0;
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
-  JL_CHECK_EXCEPT(0)
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return 0;
   static jl_value_t *size_func = NULL;
   if (!size_func) size_func = jl_get_function(jl_base_module, "size");
   jl_value_t *res = jl_call2(size_func, arg, jl_box_int64(dim));
@@ -484,8 +524,8 @@ int64_t jl_size_wrapped_index(int64_t varind, int64_t dim) {
 char *jl_typeof_wrapped_index(int64_t varind) {
   ensure_refs();
   if (!refs || varind == 0) return "";
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
-  JL_CHECK_EXCEPT("")
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return "";
   jl_value_t *t = (jl_value_t *)jl_typeof(arg);
   jl_value_t *res = jl_call1(stringify, t);
   JL_CHECK_EXCEPT("")
@@ -496,8 +536,8 @@ int64_t jl_getproperty_wrapped_index(int64_t index, int64_t varind, const char *
   ensure_refs();
   if (!refs || varind == 0 || !prop) return 0;
   if (*prop == ':') prop++;
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
-  JL_CHECK_EXCEPT(0)
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return 0;
   static jl_value_t *getprop_func = NULL;
   if (!getprop_func) getprop_func = jl_get_function(jl_base_module, "getproperty");
   jl_value_t *sym = (jl_value_t *)jl_symbol(prop);
@@ -513,8 +553,8 @@ int8_t jl_hasproperty_wrapped_index(int64_t varind, const char *prop) {
   ensure_refs();
   if (!refs || varind == 0 || !prop) return 0;
   if (*prop == ':') prop++;
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
-  JL_CHECK_EXCEPT(0)
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return 0;
   static jl_value_t *hasprop_func = NULL;
   if (!hasprop_func) hasprop_func = jl_get_function(jl_base_module, "hasproperty");
   jl_value_t *sym = (jl_value_t *)jl_symbol(prop);
@@ -527,8 +567,8 @@ int64_t jl_getfield_wrapped_index(int64_t index, int64_t varind, const char *fie
   ensure_refs();
   if (!refs || varind == 0 || !field) return 0;
   if (*field == ':') field++;
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
-  JL_CHECK_EXCEPT(0)
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return 0;
   static jl_value_t *getfield_func = NULL;
   if (!getfield_func) getfield_func = jl_get_function(jl_core_module, "getfield");
   jl_value_t *sym = (jl_value_t *)jl_symbol(field);
@@ -543,8 +583,8 @@ int64_t jl_getfield_wrapped_index(int64_t index, int64_t varind, const char *fie
 int64_t jl_getindex_int64_wrapped_index(int64_t index, int64_t varind, int64_t i) {
   ensure_refs();
   if (!refs || varind == 0) return 0;
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
-  JL_CHECK_EXCEPT(0)
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return 0;
   jl_value_t *res = jl_call2(getind, arg, jl_box_int64(i));
   JL_CHECK_EXCEPT(0)
   JL_GC_PUSH1(&res);
@@ -556,9 +596,9 @@ int64_t jl_getindex_int64_wrapped_index(int64_t index, int64_t varind, int64_t i
 void jl_setindex_int64_wrapped_index(int64_t varind, int64_t valind, int64_t i) {
   ensure_refs();
   if (!refs || varind == 0 || valind == 0) return;
-  jl_value_t *arr = jl_call2(getind, refs, jl_box_int64(varind));
-  jl_value_t *val = jl_call2(getind, refs, jl_box_int64(valind));
-  JL_CHECK_EXCEPT()
+  jl_value_t *arr = get_ref(varind);
+  jl_value_t *val = get_ref(valind);
+  if (!arr || !val) return;
   jl_call3(setind, arr, val, jl_box_int64(i));
   JL_CHECK_EXCEPT()
 }
@@ -566,8 +606,8 @@ void jl_setindex_int64_wrapped_index(int64_t varind, int64_t valind, int64_t i) 
 int64_t jl_getindex2_int64_wrapped_index(int64_t index, int64_t varind, int64_t i, int64_t j) {
   ensure_refs();
   if (!refs || varind == 0) return 0;
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
-  JL_CHECK_EXCEPT(0)
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return 0;
   jl_value_t *res = jl_call3(getind, arg, jl_box_int64(i), jl_box_int64(j));
   JL_CHECK_EXCEPT(0)
   JL_GC_PUSH1(&res);
@@ -579,9 +619,9 @@ int64_t jl_getindex2_int64_wrapped_index(int64_t index, int64_t varind, int64_t 
 void jl_setindex2_int64_wrapped_index(int64_t varind, int64_t valind, int64_t i, int64_t j) {
   ensure_refs();
   if (!refs || varind == 0 || valind == 0) return;
-  jl_value_t *arr = jl_call2(getind, refs, jl_box_int64(varind));
-  jl_value_t *val = jl_call2(getind, refs, jl_box_int64(valind));
-  JL_CHECK_EXCEPT()
+  jl_value_t *arr = get_ref(varind);
+  jl_value_t *val = get_ref(valind);
+  if (!arr || !val) return;
   static jl_value_t *setind2_fn = NULL;
   if (!setind2_fn) setind2_fn = jl_get_function(jl_base_module, "setindex!");
   jl_call4(setind2_fn, arr, val, jl_box_int64(i), jl_box_int64(j));
@@ -591,10 +631,9 @@ void jl_setindex2_int64_wrapped_index(int64_t varind, int64_t valind, int64_t i,
 int64_t jl_call1_int64_wrapped_index(const char *function, int64_t varind) {
   ensure_refs();
   if (!refs || varind == 0) return 0;
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
-  JL_CHECK_EXCEPT(0)
-  jl_value_t *func = jl_get_function(jl_main_module, function);
-  if (!func) func = jl_get_function(jl_base_module, function);
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return 0;
+  jl_value_t *func = lookup_jl_func(function);
   if (!func) return 0;
   jl_value_t *res = jl_call1(func, arg);
   JL_CHECK_EXCEPT(0)
@@ -605,11 +644,11 @@ int64_t jl_call2_wrapped_index_int64(const char *function, int64_t index,
                                      int64_t varind, int64_t arg2) {
   ensure_refs();
   if (!refs || varind == 0) return 0;
-  jl_value_t *v1 = jl_call2(getind, refs, jl_box_int64(varind));
-  jl_value_t *v2 = jl_box_int64(arg2);
-  jl_value_t *func = jl_get_function(jl_main_module, function);
-  if (!func) func = jl_get_function(jl_base_module, function);
+  jl_value_t *v1 = get_ref(varind);
+  if (!v1) return 0;
+  jl_value_t *func = lookup_jl_func(function);
   if (!func) return 0;
+  jl_value_t *v2 = jl_box_int64(arg2);
   jl_value_t *res = jl_call2(func, v1, v2);
   JL_CHECK_EXCEPT(0)
   JL_GC_PUSH1(&res);
@@ -622,11 +661,11 @@ int64_t jl_call2_int64_wrapped_index(const char *function, int64_t index,
                                      int64_t arg1, int64_t varind) {
   ensure_refs();
   if (!refs || varind == 0) return 0;
-  jl_value_t *v1 = jl_box_int64(arg1);
-  jl_value_t *v2 = jl_call2(getind, refs, jl_box_int64(varind));
-  jl_value_t *func = jl_get_function(jl_main_module, function);
-  if (!func) func = jl_get_function(jl_base_module, function);
+  jl_value_t *v2 = get_ref(varind);
+  if (!v2) return 0;
+  jl_value_t *func = lookup_jl_func(function);
   if (!func) return 0;
+  jl_value_t *v1 = jl_box_int64(arg1);
   jl_value_t *res = jl_call2(func, v1, v2);
   JL_CHECK_EXCEPT(0)
   JL_GC_PUSH1(&res);
@@ -638,10 +677,9 @@ int64_t jl_call2_int64_wrapped_index(const char *function, int64_t index,
 void jl_call1_void_wrapped_index(const char *function, int64_t varind) {
   ensure_refs();
   if (!refs || varind == 0) return;
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
-  JL_CHECK_EXCEPT()
-  jl_value_t *func = jl_get_function(jl_main_module, function);
-  if (!func) func = jl_get_function(jl_base_module, function);
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return;
+  jl_value_t *func = lookup_jl_func(function);
   if (!func) return;
   jl_call1(func, arg);
   JL_CHECK_EXCEPT()
@@ -749,7 +787,8 @@ int64_t jl_weval1_wrapped_index(const char *function, int64_t index,
   ensure_ws_helpers();
   char clean_fn[128];
   extract_ws_name(function, clean_fn, sizeof(clean_fn));
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return 0;
   jl_value_t *fn_str = jl_cstr_to_string(clean_fn);
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_eval1");
   if (!func) { return 0; }
@@ -766,8 +805,9 @@ int64_t jl_weval2_wrapped_index(const char *function, int64_t index,
   ensure_ws_helpers();
   char clean_fn[128];
   extract_ws_name(function, clean_fn, sizeof(clean_fn));
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
+  jl_value_t *arg1 = get_ref(varind1);
+  jl_value_t *arg2 = get_ref(varind2);
+  if (!arg1 || !arg2) return 0;
   jl_value_t *fn_str = jl_cstr_to_string(clean_fn);
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_eval2");
   if (!func) return 0;
@@ -785,9 +825,10 @@ int64_t jl_weval3_wrapped_index(const char *function, int64_t index,
   ensure_ws_helpers();
   char clean_fn[128];
   extract_ws_name(function, clean_fn, sizeof(clean_fn));
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
-  jl_value_t *arg3 = jl_call2(getind, refs, jl_box_int64(varind3));
+  jl_value_t *arg1 = get_ref(varind1);
+  jl_value_t *arg2 = get_ref(varind2);
+  jl_value_t *arg3 = get_ref(varind3);
+  if (!arg1 || !arg2 || !arg3) return 0;
   jl_value_t *fn_str = jl_cstr_to_string(clean_fn);
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_eval3");
   if (!func) return 0;
@@ -805,10 +846,11 @@ int64_t jl_weval4_wrapped_index(const char *function, int64_t index,
   ensure_ws_helpers();
   char clean_fn[128];
   extract_ws_name(function, clean_fn, sizeof(clean_fn));
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
-  jl_value_t *arg3 = jl_call2(getind, refs, jl_box_int64(varind3));
-  jl_value_t *arg4 = jl_call2(getind, refs, jl_box_int64(varind4));
+  jl_value_t *arg1 = get_ref(varind1);
+  jl_value_t *arg2 = get_ref(varind2);
+  jl_value_t *arg3 = get_ref(varind3);
+  jl_value_t *arg4 = get_ref(varind4);
+  if (!arg1 || !arg2 || !arg3 || !arg4) return 0;
   jl_value_t *fn_str = jl_cstr_to_string(clean_fn);
   jl_value_t *args[5] = {fn_str, arg1, arg2, arg3, arg4};
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_eval4");
@@ -828,11 +870,12 @@ int64_t jl_weval5_wrapped_index(const char *function, int64_t index,
   ensure_ws_helpers();
   char clean_fn[128];
   extract_ws_name(function, clean_fn, sizeof(clean_fn));
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
-  jl_value_t *arg3 = jl_call2(getind, refs, jl_box_int64(varind3));
-  jl_value_t *arg4 = jl_call2(getind, refs, jl_box_int64(varind4));
-  jl_value_t *arg5 = jl_call2(getind, refs, jl_box_int64(varind5));
+  jl_value_t *arg1 = get_ref(varind1);
+  jl_value_t *arg2 = get_ref(varind2);
+  jl_value_t *arg3 = get_ref(varind3);
+  jl_value_t *arg4 = get_ref(varind4);
+  jl_value_t *arg5 = get_ref(varind5);
+  if (!arg1 || !arg2 || !arg3 || !arg4 || !arg5) return 0;
   jl_value_t *fn_str = jl_cstr_to_string(clean_fn);
   jl_value_t *args[6] = {fn_str, arg1, arg2, arg3, arg4, arg5};
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_eval5");
@@ -850,7 +893,8 @@ int64_t jl_weval_list_wrapped_index(const char *function, int64_t index,
   ensure_ws_helpers();
   char clean_fn[128];
   extract_ws_name(function, clean_fn, sizeof(clean_fn));
-  jl_value_t *list = jl_call2(getind, refs, jl_box_int64(list_ind));
+  jl_value_t *list = get_ref(list_ind);
+  if (!list) return 0;
   jl_value_t *fn_str = jl_cstr_to_string(clean_fn);
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_eval_list");
   if (!func) return 0;
@@ -867,8 +911,9 @@ int64_t jl_weval_binop_wrapped_index(const char *op, int64_t index,
   ensure_ws_helpers();
   char clean_op[128];
   extract_ws_name(op, clean_op, sizeof(clean_op));
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
+  jl_value_t *arg1 = get_ref(varind1);
+  jl_value_t *arg2 = get_ref(varind2);
+  if (!arg1 || !arg2) return 0;
   jl_value_t *op_str = jl_cstr_to_string(clean_op);
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_binop");
   if (!func) return 0;
@@ -883,8 +928,9 @@ int64_t jl_weval_binop_wrapped_index(const char *op, int64_t index,
 int8_t jl_weval_binbop_wrapped_index(const char *op, int64_t varind1,
                                      int64_t varind2) {
   ensure_ws_helpers();
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
+  jl_value_t *arg1 = get_ref(varind1);
+  jl_value_t *arg2 = get_ref(varind2);
+  if (!arg1 || !arg2) return -1;
   jl_value_t *op_str = jl_cstr_to_string(op);
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_binbop");
   if (!func) return -1;
@@ -898,7 +944,8 @@ int64_t jl_wapply1_wrapped_index(const char *sym, int64_t index,
   ensure_ws_helpers();
   char clean_fn[128];
   extract_ws_name(sym, clean_fn, sizeof(clean_fn));
-  jl_value_t *arg = jl_call2(getind, refs, jl_box_int64(varind));
+  jl_value_t *arg = get_ref(varind);
+  if (!arg) return 0;
   jl_value_t *sym_str = jl_cstr_to_string(clean_fn);
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_apply1");
   if (!func) return 0;
@@ -915,8 +962,9 @@ int64_t jl_wapply2_wrapped_index(const char *sym, int64_t index,
   ensure_ws_helpers();
   char clean_fn[128];
   extract_ws_name(sym, clean_fn, sizeof(clean_fn));
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
+  jl_value_t *arg1 = get_ref(varind1);
+  jl_value_t *arg2 = get_ref(varind2);
+  if (!arg1 || !arg2) return 0;
   jl_value_t *sym_str = jl_cstr_to_string(clean_fn);
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_apply2");
   if (!func) return 0;
@@ -934,9 +982,10 @@ int64_t jl_wapply3_wrapped_index(const char *sym, int64_t index,
   ensure_ws_helpers();
   char clean_fn[128];
   extract_ws_name(sym, clean_fn, sizeof(clean_fn));
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
-  jl_value_t *arg3 = jl_call2(getind, refs, jl_box_int64(varind3));
+  jl_value_t *arg1 = get_ref(varind1);
+  jl_value_t *arg2 = get_ref(varind2);
+  jl_value_t *arg3 = get_ref(varind3);
+  if (!arg1 || !arg2 || !arg3) return 0;
   jl_value_t *sym_str = jl_cstr_to_string(clean_fn);
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_apply3");
   if (!func) return 0;
@@ -954,10 +1003,11 @@ int64_t jl_wapply4_wrapped_index(const char *sym, int64_t index,
   ensure_ws_helpers();
   char clean_fn[128];
   extract_ws_name(sym, clean_fn, sizeof(clean_fn));
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
-  jl_value_t *arg3 = jl_call2(getind, refs, jl_box_int64(varind3));
-  jl_value_t *arg4 = jl_call2(getind, refs, jl_box_int64(varind4));
+  jl_value_t *arg1 = get_ref(varind1);
+  jl_value_t *arg2 = get_ref(varind2);
+  jl_value_t *arg3 = get_ref(varind3);
+  jl_value_t *arg4 = get_ref(varind4);
+  if (!arg1 || !arg2 || !arg3 || !arg4) return 0;
   jl_value_t *sym_str = jl_cstr_to_string(clean_fn);
   jl_value_t *args[5] = {sym_str, arg1, arg2, arg3, arg4};
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_apply4");
@@ -977,11 +1027,12 @@ int64_t jl_wapply5_wrapped_index(const char *sym, int64_t index,
   ensure_ws_helpers();
   char clean_fn[128];
   extract_ws_name(sym, clean_fn, sizeof(clean_fn));
-  jl_value_t *arg1 = jl_call2(getind, refs, jl_box_int64(varind1));
-  jl_value_t *arg2 = jl_call2(getind, refs, jl_box_int64(varind2));
-  jl_value_t *arg3 = jl_call2(getind, refs, jl_box_int64(varind3));
-  jl_value_t *arg4 = jl_call2(getind, refs, jl_box_int64(varind4));
-  jl_value_t *arg5 = jl_call2(getind, refs, jl_box_int64(varind5));
+  jl_value_t *arg1 = get_ref(varind1);
+  jl_value_t *arg2 = get_ref(varind2);
+  jl_value_t *arg3 = get_ref(varind3);
+  jl_value_t *arg4 = get_ref(varind4);
+  jl_value_t *arg5 = get_ref(varind5);
+  if (!arg1 || !arg2 || !arg3 || !arg4 || !arg5) return 0;
   jl_value_t *sym_str = jl_cstr_to_string(clean_fn);
   jl_value_t *args[6] = {sym_str, arg1, arg2, arg3, arg4, arg5};
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_apply5");
@@ -999,7 +1050,8 @@ int64_t jl_wapply_list_wrapped_index(const char *sym, int64_t index,
   ensure_ws_helpers();
   char clean_fn[128];
   extract_ws_name(sym, clean_fn, sizeof(clean_fn));
-  jl_value_t *list = jl_call2(getind, refs, jl_box_int64(list_ind));
+  jl_value_t *list = get_ref(list_ind);
+  if (!list) return 0;
   jl_value_t *sym_str = jl_cstr_to_string(clean_fn);
   jl_value_t *func = jl_get_function(jl_main_module, "_ws_apply_list");
   if (!func) return 0;
@@ -1091,10 +1143,11 @@ int64_t jl_setindex_imwrap_eval_string(int64_t index, const char *code) {
   if (!refs || !reft) return 0;
   jl_value_t *res = jl_eval_string(code);
   JL_CHECK_EXCEPT(0)
-  JL_GC_PUSH1(&res);
-  jl_value_t* rvar = jl_new_struct(reft, res);
-  JL_GC_POP();
+  jl_value_t *rvar = NULL;
+  JL_GC_PUSH2(&res, &rvar);
+  rvar = jl_new_struct(reft, res);
   jl_call3(setind, refs, rvar, jl_box_int64(index));
+  JL_GC_POP();
   return (index);
 }
 
@@ -1120,8 +1173,8 @@ char *jl_stringify_wrapped_index(int64_t index) {
   }
   ensure_refs();
   if (!refs) return "";
-  jl_value_t *result = jl_call2(getind, refs, jl_box_int64(index));
-  JL_CHECK_EXCEPT("")
+  jl_value_t *result = get_ref(index);
+  if (!result) return "";
   result = jl_call1(stringify, result);
   JL_CHECK_EXCEPT("")
   return (jl_string_data(result));
@@ -1189,28 +1242,57 @@ GEN_JL_CALL_RET_ARG2(jl_call_bool_function_dbl_dbl, int8_t, double,
 ///////////////////////////////////////////////////////////////////
 // Vectors
 
-char *jl_call_stringify_1difunction(const char *function, const char *mime,
-                                    int64_t *array, int64_t size) {
-  jl_array_t *x;
-  jl_value_t *ret;
-  jl_value_t *mm = jl_eval_string(mime);
-  jl_value_t *io = jl_call0(jl_get_function(jl_base_module, "IOBuffer"));
-  x = jl_ptr_to_array_1d(array_int64, array, size, 0);
+static inline char *stringify_mime_obj(const char *function, const char *mime,
+                                       jl_value_t *obj) {
+  jl_value_t *func = lookup_jl_func(function);
+  if (!func) {
+    jl_printf(jl_stderr_stream(), "ERROR: Julia function '%s' not found\n",
+              function);
+    return "";
+  }
+  if (!MIME) MIME = jl_get_function(jl_base_module, "MIME");
+  if (!Stringify) Stringify = jl_get_function(jl_base_module, "String");
+  if (!iobuffer_fn) iobuffer_fn = jl_get_function(jl_base_module, "IOBuffer");
+  if (!takebang_fn) takebang_fn = jl_get_function(jl_base_module, "take!");
 
-  jl_call3(jl_get_function(jl_main_module, function), io,
-           (jl_value_t *)jl_call1(MIME, mm), (jl_value_t *)x);
-  JL_CHECK_EXCEPT((""))
-
-  ret = jl_call1(Stringify,
-                 jl_call1(jl_get_function(jl_main_module, "take!"), io));
-  JL_CHECK_EXCEPT((""))
+  size_t mlen = mime ? strlen(mime) : 0;
+  jl_value_t *mm = NULL;
+  jl_value_t *mime_obj = NULL;
+  jl_value_t *io = NULL;
+  jl_value_t *ret = NULL;
+  JL_GC_PUSH5(&obj, &mm, &mime_obj, &io, &ret);
+  if (mlen >= 2 && mime[0] == '"' && mime[mlen - 1] == '"') {
+    mm = jl_pchar_to_string(mime + 1, mlen - 2);
+  } else {
+    mm = jl_cstr_to_string(mime ? mime : "text/plain");
+  }
+  mime_obj = jl_call1(MIME, mm);
+  JL_CHECK_EXCEPT_POP("")
+  io = jl_call0(iobuffer_fn);
+  JL_CHECK_EXCEPT_POP("")
+  jl_call3(func, io, mime_obj, obj);
+  JL_CHECK_EXCEPT_POP("")
+  ret = jl_call1(takebang_fn, io);
+  JL_CHECK_EXCEPT_POP("")
+  ret = jl_call1(Stringify, ret);
+  JL_CHECK_EXCEPT_POP("")
+  JL_GC_POP();
   return (jl_string_data(ret));
 }
 
-void jl_call_1difunction(const char *func, int64_t *array, int64_t size) {
+char *jl_call_stringify_1difunction(const char *function, const char *mime,
+                                    int64_t *array, int64_t size) {
   jl_array_t *x = jl_ptr_to_array_1d(array_int64, array, size, 0);
-  jl_value_t *function = jl_get_function(jl_main_module, func);
+  return stringify_mime_obj(function, mime, (jl_value_t *)x);
+}
+
+void jl_call_1difunction(const char *func, int64_t *array, int64_t size) {
+  jl_value_t *function = lookup_jl_func(func);
+  if (!function) return;
+  jl_array_t *x = jl_ptr_to_array_1d(array_int64, array, size, 0);
+  JL_GC_PUSH1(&x);
   jl_call1(function, (jl_value_t *)x);
+  JL_GC_POP();
   JL_CHECK_EXCEPT()
   return;
 }
@@ -1218,47 +1300,17 @@ void jl_call_1difunction(const char *func, int64_t *array, int64_t size) {
 char *jl_call_stringify_1dffunction(int64_t cplx, const char *function,
                                     const char *mime, float *array,
                                     int64_t size) {
-  jl_array_t *x;
-  jl_value_t *ret;
-  jl_value_t *mm = jl_eval_string(mime);
-  jl_value_t *io = jl_call0(jl_get_function(jl_base_module, "IOBuffer"));
-
-  if (cplx)
-    x = jl_ptr_to_array_1d(array_cflt, array, size, 0);
-  else
-    x = jl_ptr_to_array_1d(array_flt, array, size, 0);
-
-  jl_call3(jl_get_function(jl_main_module, function), io,
-           (jl_value_t *)jl_call1(MIME, mm), (jl_value_t *)x);
-  JL_CHECK_EXCEPT((""))
-
-  ret = jl_call1(Stringify,
-                 jl_call1(jl_get_function(jl_main_module, "take!"), io));
-  JL_CHECK_EXCEPT((""))
-  return (jl_string_data(ret));
+  jl_array_t *x =
+      jl_ptr_to_array_1d(cplx ? array_cflt : array_flt, array, size, 0);
+  return stringify_mime_obj(function, mime, (jl_value_t *)x);
 }
 
 char *jl_call_stringify_1dfunction(int64_t cplx, const char *function,
                                    const char *mime, double *array,
                                    int64_t size) {
-  jl_array_t *x;
-  jl_value_t *ret;
-  jl_value_t *mm = jl_eval_string(mime);
-  jl_value_t *io = jl_call0(jl_get_function(jl_base_module, "IOBuffer"));
-
-  if (cplx)
-    x = jl_ptr_to_array_1d(array_cdbl, array, size, 0);
-  else
-    x = jl_ptr_to_array_1d(array_dbl, array, size, 0);
-
-  jl_call3(jl_get_function(jl_main_module, function), io,
-           (jl_value_t *)jl_call1(MIME, mm), (jl_value_t *)x);
-  JL_CHECK_EXCEPT((""))
-
-  ret = jl_call1(Stringify,
-                 jl_call1(jl_get_function(jl_main_module, "take!"), io));
-  JL_CHECK_EXCEPT((""))
-  return (jl_string_data(ret));
+  jl_array_t *x =
+      jl_ptr_to_array_1d(cplx ? array_cdbl : array_dbl, array, size, 0);
+  return stringify_mime_obj(function, mime, (jl_value_t *)x);
 }
 
 GEN_JL_CALL_1D_VOID(jl_call_1dffunction, float, array_flt, array_cflt)
@@ -1300,19 +1352,15 @@ GEN_JL_CALL_1D3_VOID(jl_call_1d3function, double, array_dbl)
 
 void jl_call_farray_1dffunction(int64_t acplx, int64_t cplx, char *func,
                                 float *arr, float *array, int64_t n) {
-
   float *svref;
-  jl_array_t *v;
-  if (cplx)
-    v = jl_ptr_to_array_1d(array_cflt, array, n, 0);
-  else
-    v = jl_ptr_to_array_1d(array_flt, array, n, 0);
-
-  jl_value_t *function = jl_get_function(jl_main_module, func);
-  jl_array_t *ret = (jl_array_t *)jl_call1(function, (jl_value_t *)v);
-  JL_CHECK_EXCEPT()
-
-  JL_GC_PUSH1(&ret);
+  jl_value_t *function = lookup_jl_func(func);
+  if (!function) return;
+  jl_array_t *v =
+      jl_ptr_to_array_1d(cplx ? array_cflt : array_flt, array, n, 0);
+  jl_array_t *ret = NULL;
+  JL_GC_PUSH2(&v, &ret);
+  ret = (jl_array_t *)jl_call1(function, (jl_value_t *)v);
+  JL_CHECK_EXCEPT_POP()
 
 #if JULIA_VERSION_MINOR > 10
   svref = (float *)jl_array_data(ret, float);
@@ -1337,19 +1385,15 @@ void jl_call_farray_1dffunction(int64_t acplx, int64_t cplx, char *func,
 
 void jl_call_array_1dfunction(int64_t acplx, int64_t cplx, char *func,
                               double *arr, double *array, int64_t n) {
-
   double *svref;
-  jl_array_t *v;
-  if (cplx)
-    v = jl_ptr_to_array_1d(array_cdbl, array, n, 0);
-  else
-    v = jl_ptr_to_array_1d(array_dbl, array, n, 0);
-
-  jl_value_t *function = jl_get_function(jl_main_module, func);
-  jl_array_t *ret = (jl_array_t *)jl_call1(function, (jl_value_t *)v);
-  JL_CHECK_EXCEPT()
-
-  JL_GC_PUSH1(&ret);
+  jl_value_t *function = lookup_jl_func(func);
+  if (!function) return;
+  jl_array_t *v =
+      jl_ptr_to_array_1d(cplx ? array_cdbl : array_dbl, array, n, 0);
+  jl_array_t *ret = NULL;
+  JL_GC_PUSH2(&v, &ret);
+  ret = (jl_array_t *)jl_call1(function, (jl_value_t *)v);
+  JL_CHECK_EXCEPT_POP()
 
 #if JULIA_VERSION_MINOR > 10
   svref = (double *)jl_array_data(ret, double);
@@ -1374,17 +1418,13 @@ void jl_call_array_1dfunction(int64_t acplx, int64_t cplx, char *func,
 
 int64_t jl_call_wrap_1dfarray(int64_t cplx, int64_t index, float *array,
                               int64_t n) {
-  jl_array_t *v;
-
-  if (cplx)
-    v = jl_ptr_to_array_1d(array_cflt, array, n, 0);
-  else
-    v = jl_ptr_to_array_1d(array_flt, array, n, 0);
-
   jl_value_t *function = jl_get_function(jl_main_module, "deepcopy");
-  jl_value_t *var = jl_call1(function, (jl_value_t *)v);
-  JL_CHECK_EXCEPT((0))
-  JL_GC_PUSH1(&var);
+  jl_array_t *v =
+      jl_ptr_to_array_1d(cplx ? array_cflt : array_flt, array, n, 0);
+  jl_value_t *var = NULL;
+  JL_GC_PUSH2(&v, &var);
+  var = jl_call1(function, (jl_value_t *)v);
+  JL_CHECK_EXCEPT_POP((0))
   jl_call3(setind, refs, var, jl_box_int64(index));
   JL_GC_POP();
   return (index);
@@ -1392,17 +1432,15 @@ int64_t jl_call_wrap_1dfarray(int64_t cplx, int64_t index, float *array,
 
 int64_t jl_call_wrap_1darray(int64_t cplx, int64_t index, double *array,
                              int64_t n) {
-  jl_array_t *v;
-
-  if (cplx)
-    v = jl_ptr_to_array_1d(array_cdbl, array, n, 0);
-  else
-    v = jl_ptr_to_array_1d(array_dbl, array, n, 0);
-
+  ensure_refs();
+  if (!refs) return 0;
   jl_value_t *function = jl_get_function(jl_main_module, "deepcopy");
-  jl_value_t *var = jl_call1(function, (jl_value_t *)v);
-  JL_CHECK_EXCEPT((0))
-  JL_GC_PUSH1(&var);
+  jl_array_t *v =
+      jl_ptr_to_array_1d(cplx ? array_cdbl : array_dbl, array, n, 0);
+  jl_value_t *var = NULL;
+  JL_GC_PUSH2(&v, &var);
+  var = jl_call1(function, (jl_value_t *)v);
+  JL_CHECK_EXCEPT_POP((0))
   jl_call3(setind, refs, var, jl_box_int64(index));
   JL_GC_POP();
   return (index);
@@ -1414,59 +1452,29 @@ int64_t jl_call_wrap_1darray(int64_t cplx, int64_t index, double *array,
 char *jl_call_stringify_2dffunction(int64_t cplx, const char *function,
                                     const char *mime, float *array, int64_t m,
                                     int64_t n) {
-  jl_array_t *x;
-  jl_value_t *ret;
-  jl_value_t *mm = jl_eval_string(mime);
-  jl_value_t *io = jl_call0(jl_get_function(jl_base_module, "IOBuffer"));
-
-  char cdims[50];
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cflt, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_flt, array, dims, 0);
-
-  jl_call3(jl_get_function(jl_main_module, function), io,
-           (jl_value_t *)jl_call1(MIME, mm), (jl_value_t *)mat);
-  JL_CHECK_EXCEPT((""))
-
-  ret = jl_call1(Stringify,
-                 jl_call1(jl_get_function(jl_main_module, "take!"), io));
-  JL_CHECK_EXCEPT((""))
-  return (jl_string_data(ret));
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_flt, array2_cflt, array, m, n);
+  return stringify_mime_obj(function, mime, (jl_value_t *)mat);
 }
 
 char *jl_call_stringify_2dfunction(int64_t cplx, const char *function,
                                    const char *mime, double *array, int64_t m,
                                    int64_t n) {
-  jl_array_t *x;
-  jl_value_t *ret;
-  jl_value_t *mm = jl_eval_string(mime);
-  jl_value_t *io = jl_call0(jl_get_function(jl_base_module, "IOBuffer"));
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_dbl, array2_cdbl, array, m, n);
+  return stringify_mime_obj(function, mime, (jl_value_t *)mat);
+}
 
-  char cdims[50];
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cdbl, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_dbl, array, dims, 0);
-
-  jl_call3(jl_get_function(jl_main_module, function), io,
-           (jl_value_t *)jl_call1(MIME, mm), (jl_value_t *)mat);
-  JL_CHECK_EXCEPT((""))
-
-  ret = jl_call1(Stringify,
-                 jl_call1(jl_get_function(jl_main_module, "take!"), io));
-  JL_CHECK_EXCEPT((""))
-  return (jl_string_data(ret));
+char *jl_call_stringify_wrapped_index(const char *function, const char *mime,
+                                      int64_t varind) {
+  if (varind == 0) {
+    jl_printf(jl_stderr_stream(),
+              "ERROR: index is 0 (jl_call_stringify_wrapped_index)\n");
+    return "";
+  }
+  ensure_refs();
+  if (!refs) return "";
+  jl_value_t *obj = get_ref(varind);
+  if (!obj) return "";
+  return stringify_mime_obj(function, mime, obj);
 }
 
 GEN_JL_CALL_2D_VOID(jl_call_2dffunction, float, array2_flt, array2_cflt)
@@ -1475,20 +1483,14 @@ GEN_JL_CALL_2D_VOID(jl_call_2dfunction, double, array2_dbl, array2_cdbl)
 
 void jl_call_fsvd(int64_t cplx, const char *func, float *u, float *s, float *vt,
                   float *array, int64_t m, int64_t n) {
-  char cdims[50];
   float *uref, *svref, *vtref;
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cflt, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_flt, array, dims, 0);
-  jl_value_t *svd = jl_get_function(jl_main_module, func);
-  jl_value_t *ret = jl_call1(svd, (jl_value_t *)mat);
-  JL_CHECK_EXCEPT()
-  JL_GC_PUSH1(&ret);
+  jl_value_t *svd = lookup_jl_func(func);
+  if (!svd) return;
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_flt, array2_cflt, array, m, n);
+  jl_value_t *ret = NULL;
+  JL_GC_PUSH2(&mat, &ret);
+  ret = jl_call1(svd, (jl_value_t *)mat);
+  JL_CHECK_EXCEPT_POP()
   jl_array_t *jl_U = (jl_array_t *)(jl_fieldref(ret, 0));
   jl_array_t *jl_S = (jl_array_t *)(jl_fieldref(ret, 1));
   jl_array_t *jl_Vt = (jl_array_t *)(jl_fieldref(ret, 2));
@@ -1518,20 +1520,14 @@ void jl_call_fsvd(int64_t cplx, const char *func, float *u, float *s, float *vt,
 
 void jl_call_svd(int64_t cplx, const char *func, double *u, double *s,
                  double *vt, double *array, int64_t m, int64_t n) {
-  char cdims[50];
   double *uref, *svref, *vtref;
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cdbl, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_dbl, array, dims, 0);
-  jl_value_t *svd = jl_get_function(jl_main_module, func);
-  jl_value_t *ret = jl_call1(svd, (jl_value_t *)mat);
-  JL_CHECK_EXCEPT()
-  JL_GC_PUSH1(&ret);
+  jl_value_t *svd = lookup_jl_func(func);
+  if (!svd) return;
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_dbl, array2_cdbl, array, m, n);
+  jl_value_t *ret = NULL;
+  JL_GC_PUSH2(&mat, &ret);
+  ret = jl_call1(svd, (jl_value_t *)mat);
+  JL_CHECK_EXCEPT_POP()
   jl_array_t *jl_U = (jl_array_t *)(jl_fieldref(ret, 0));
   jl_array_t *jl_S = (jl_array_t *)(jl_fieldref(ret, 1));
   jl_array_t *jl_Vt = (jl_array_t *)(jl_fieldref(ret, 2));
@@ -1561,21 +1557,14 @@ void jl_call_svd(int64_t cplx, const char *func, double *u, double *s,
 
 void jl_call_feigen(int64_t cplx, const char *func, float *val, float *vec,
                     float *array, int64_t m, int64_t n) {
-  char cdims[50];
   float *valref, *vecref;
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cflt, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_flt, array, dims, 0);
-
-  jl_value_t *eigen = jl_get_function(jl_main_module, func);
-  jl_value_t *ret = jl_call1(eigen, (jl_value_t *)mat);
-  JL_CHECK_EXCEPT()
-  JL_GC_PUSH1(&ret);
+  jl_value_t *eigen = lookup_jl_func(func);
+  if (!eigen) return;
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_flt, array2_cflt, array, m, n);
+  jl_value_t *ret = NULL;
+  JL_GC_PUSH2(&mat, &ret);
+  ret = jl_call1(eigen, (jl_value_t *)mat);
+  JL_CHECK_EXCEPT_POP()
   jl_array_t *jl_values = (jl_array_t *)(jl_fieldref(ret, 0));
   jl_array_t *jl_vectors = (jl_array_t *)(jl_fieldref(ret, 1));
 
@@ -1605,21 +1594,14 @@ void jl_call_feigen(int64_t cplx, const char *func, float *val, float *vec,
 
 void jl_call_eigen(int64_t cplx, const char *func, double *val, double *vec,
                    double *array, int64_t m, int64_t n) {
-  char cdims[50];
   double *valref, *vecref;
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cdbl, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_dbl, array, dims, 0);
-
-  jl_value_t *eigen = jl_get_function(jl_main_module, func);
-  jl_value_t *ret = jl_call1(eigen, (jl_value_t *)mat);
-  JL_CHECK_EXCEPT()
-  JL_GC_PUSH1(&ret);
+  jl_value_t *eigen = lookup_jl_func(func);
+  if (!eigen) return;
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_dbl, array2_cdbl, array, m, n);
+  jl_value_t *ret = NULL;
+  JL_GC_PUSH2(&mat, &ret);
+  ret = jl_call1(eigen, (jl_value_t *)mat);
+  JL_CHECK_EXCEPT_POP()
   jl_array_t *jl_values = (jl_array_t *)(jl_fieldref(ret, 0));
   jl_array_t *jl_vectors = (jl_array_t *)(jl_fieldref(ret, 1));
 
@@ -1649,22 +1631,13 @@ void jl_call_eigen(int64_t cplx, const char *func, double *val, double *vec,
 
 void jl_call_feigen_system(int64_t cplx, char *func, float *val, float *lvec,
                            float *rvec, float *array, int64_t m, int64_t n) {
-  char cdims[50];
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cflt, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_flt, array, dims, 0);
-
-  jl_value_t *eigens = jl_get_function(jl_main_module, func);
-  jl_value_t *ret = jl_call3(eigens, V, V, (jl_value_t *)mat);
-  JL_CHECK_EXCEPT()
-
-  JL_GC_PUSH1(&ret);
+  jl_value_t *eigens = lookup_jl_func(func);
+  if (!eigens) return;
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_flt, array2_cflt, array, m, n);
+  jl_value_t *ret = NULL;
+  JL_GC_PUSH2(&mat, &ret);
+  ret = jl_call3(eigens, V, V, (jl_value_t *)mat);
+  JL_CHECK_EXCEPT_POP()
   if (cplx) {
     float *valref, *lvecref, *rvecref;
     jl_array_t *W = (jl_array_t *)(jl_fieldref(ret, 0));
@@ -1682,7 +1655,7 @@ void jl_call_feigen_system(int64_t cplx, char *func, float *val, float *lvec,
 #endif
     memcpy(val, valref, jl_array_len(W) * 2 * sizeof(float));
     memcpy(lvec, lvecref, jl_array_len(VL) * 2 * sizeof(float));
-    memcpy(rvec, rvecref, jl_array_len(VL) * 2 * sizeof(float));
+    memcpy(rvec, rvecref, jl_array_len(VR) * 2 * sizeof(float));
   } else {
     float *rvalref, *ivalref, *lvecref, *rvecref;
     jl_array_t *RW = (jl_array_t *)(jl_fieldref(ret, 0));
@@ -1707,7 +1680,7 @@ void jl_call_feigen_system(int64_t cplx, char *func, float *val, float *lvec,
       val[2 * i + 1] = ivalref[i];
     }
     memcpy(lvec, lvecref, jl_array_len(VL) * sizeof(float));
-    memcpy(rvec, rvecref, jl_array_len(VL) * sizeof(float));
+    memcpy(rvec, rvecref, jl_array_len(VR) * sizeof(float));
   }
 
   JL_GC_POP();
@@ -1716,22 +1689,13 @@ void jl_call_feigen_system(int64_t cplx, char *func, float *val, float *lvec,
 
 void jl_call_eigen_system(int64_t cplx, char *func, double *val, double *lvec,
                           double *rvec, double *array, int64_t m, int64_t n) {
-  char cdims[50];
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cdbl, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_dbl, array, dims, 0);
-
-  jl_value_t *eigens = jl_get_function(jl_main_module, func);
-  jl_value_t *ret = jl_call3(eigens, V, V, (jl_value_t *)mat);
-  JL_CHECK_EXCEPT()
-
-  JL_GC_PUSH1(&ret);
+  jl_value_t *eigens = lookup_jl_func(func);
+  if (!eigens) return;
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_dbl, array2_cdbl, array, m, n);
+  jl_value_t *ret = NULL;
+  JL_GC_PUSH2(&mat, &ret);
+  ret = jl_call3(eigens, V, V, (jl_value_t *)mat);
+  JL_CHECK_EXCEPT_POP()
   if (cplx) {
     double *valref, *lvecref, *rvecref;
     jl_array_t *W = (jl_array_t *)(jl_fieldref(ret, 0));
@@ -1749,7 +1713,7 @@ void jl_call_eigen_system(int64_t cplx, char *func, double *val, double *lvec,
 #endif
     memcpy(val, valref, jl_array_len(W) * 2 * sizeof(double));
     memcpy(lvec, lvecref, jl_array_len(VL) * 2 * sizeof(double));
-    memcpy(rvec, rvecref, jl_array_len(VL) * 2 * sizeof(double));
+    memcpy(rvec, rvecref, jl_array_len(VR) * 2 * sizeof(double));
   } else {
     double *rvalref, *ivalref, *lvecref, *rvecref;
     jl_array_t *RW = (jl_array_t *)(jl_fieldref(ret, 0));
@@ -1774,7 +1738,7 @@ void jl_call_eigen_system(int64_t cplx, char *func, double *val, double *lvec,
       val[2 * i + 1] = ivalref[i];
     }
     memcpy(lvec, lvecref, jl_array_len(VL) * sizeof(double));
-    memcpy(rvec, rvecref, jl_array_len(VL) * sizeof(double));
+    memcpy(rvec, rvecref, jl_array_len(VR) * sizeof(double));
   }
 
   JL_GC_POP();
@@ -1802,21 +1766,13 @@ GEN_JL_CALL_2D_RET_ARG(jl_call_dbl_2dfunction_dbl, double, double, array2_dbl,
 void jl_call_iarray_2dffunction(int64_t cplx, const char *func, int64_t *ip,
                                 float *array, int64_t m, int64_t n) {
   int64_t *iptmp;
-  char cdims[50];
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cflt, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_flt, array, dims, 0);
-
-  jl_value_t *function = jl_get_function(jl_main_module, func);
-
-  jl_value_t *ret = jl_call1(function, (jl_value_t *)mat);
-  JL_CHECK_EXCEPT()
-  JL_GC_PUSH1(&ret);
+  jl_value_t *function = lookup_jl_func(func);
+  if (!function) return;
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_flt, array2_cflt, array, m, n);
+  jl_value_t *ret = NULL;
+  JL_GC_PUSH2(&mat, &ret);
+  ret = jl_call1(function, (jl_value_t *)mat);
+  JL_CHECK_EXCEPT_POP()
   jl_array_t *ipiv = (jl_array_t *)(jl_fieldref(ret, 1));
 
 #if JULIA_VERSION_MINOR > 10
@@ -1833,21 +1789,13 @@ void jl_call_iarray_2dffunction(int64_t cplx, const char *func, int64_t *ip,
 void jl_call_iarray_2dfunction(int64_t cplx, const char *func, int64_t *ip,
                                double *array, int64_t m, int64_t n) {
   int64_t *iptmp;
-  char cdims[50];
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cdbl, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_dbl, array, dims, 0);
-
-  jl_value_t *function = jl_get_function(jl_main_module, func);
-
-  jl_value_t *ret = jl_call1(function, (jl_value_t *)mat);
-  JL_CHECK_EXCEPT()
-  JL_GC_PUSH1(&ret);
+  jl_value_t *function = lookup_jl_func(func);
+  if (!function) return;
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_dbl, array2_cdbl, array, m, n);
+  jl_value_t *ret = NULL;
+  JL_GC_PUSH2(&mat, &ret);
+  ret = jl_call1(function, (jl_value_t *)mat);
+  JL_CHECK_EXCEPT_POP()
   jl_array_t *ipiv = (jl_array_t *)(jl_fieldref(ret, 1));
 
 #if JULIA_VERSION_MINOR > 10
@@ -1867,22 +1815,14 @@ GEN_JL_CALL_2D2_VOID(jl_call_2d2function, double, array2_dbl, array2_cdbl)
 
 int64_t jl_call_wrap_2dfarray(int64_t cplx, int64_t index, float *array,
                               int64_t m, int64_t n) {
-  char cdims[50];
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cflt, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_flt, array, dims, 0);
-
+  ensure_refs();
+  if (!refs) return 0;
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_flt, array2_cflt, array, m, n);
   jl_value_t *function = jl_get_function(jl_main_module, "deepcopy");
-  jl_value_t *var = jl_call1(function, (jl_value_t *)mat);
-  JL_CHECK_EXCEPT((0))
-
-  JL_GC_PUSH1(&var);
+  jl_value_t *var = NULL;
+  JL_GC_PUSH2(&mat, &var);
+  var = jl_call1(function, (jl_value_t *)mat);
+  JL_CHECK_EXCEPT_POP((0))
   jl_call3(setind, refs, var, jl_box_int64(index));
   JL_GC_POP();
   return (index);
@@ -1890,22 +1830,14 @@ int64_t jl_call_wrap_2dfarray(int64_t cplx, int64_t index, float *array,
 
 int64_t jl_call_wrap_2darray(int64_t cplx, int64_t index, double *array,
                              int64_t m, int64_t n) {
-  char cdims[50];
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cdbl, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_dbl, array, dims, 0);
-
+  ensure_refs();
+  if (!refs) return 0;
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_dbl, array2_cdbl, array, m, n);
   jl_value_t *function = jl_get_function(jl_main_module, "deepcopy");
-  jl_value_t *var = jl_call1(function, (jl_value_t *)mat);
-  JL_CHECK_EXCEPT((0))
-
-  JL_GC_PUSH1(&var);
+  jl_value_t *var = NULL;
+  JL_GC_PUSH2(&mat, &var);
+  var = jl_call1(function, (jl_value_t *)mat);
+  JL_CHECK_EXCEPT_POP((0))
   jl_call3(setind, refs, var, jl_box_int64(index));
   JL_GC_POP();
   return (index);
@@ -1917,58 +1849,56 @@ GEN_JL_CALL_2D2_RET(jl_call_bool_2d2ffunction, int8_t, float, array2_flt,
 GEN_JL_CALL_2D2_RET(jl_call_bool_2d2function, int8_t, double, array2_dbl,
                     array2_cdbl, jl_unbox_bool, -1)
 
+GEN_JL_CALL_2D2_RET(jl_call_flt_2d2ffunction, float, float, array2_flt,
+                    array2_cflt, jl_unbox_float32, NAN)
+
+GEN_JL_CALL_2D2_RET(jl_call_dbl_2d2function, double, double, array2_dbl,
+                    array2_cdbl, jl_unbox_float64, NAN)
+
 GEN_JL_CALL_2D3_VOID(jl_call_2d3ffunction, float, array2_flt, array2_cflt)
 
 GEN_JL_CALL_2D3_VOID(jl_call_2d3function, double, array2_dbl, array2_cdbl)
 
 void jl_call_2v2dffunction(const char *func, int64_t size, float *vec1,
                            float *vec2, float *array, int64_t m, int64_t n) {
-  char cdims[50];
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-
+  jl_value_t *function = lookup_jl_func(func);
+  if (!function) return;
   jl_array_t *v1 = jl_ptr_to_array_1d(array_flt, vec1, size, 0);
-  jl_array_t *v2 = jl_ptr_to_array_1d(array_flt, vec2, size, 0);
-  jl_array_t *mat = jl_ptr_to_array(array2_flt, array, dims, 0);
-
-  jl_value_t *function = jl_get_function(jl_main_module, func);
+  jl_array_t *v2 = NULL, *mat = NULL;
+  JL_GC_PUSH3(&v1, &v2, &mat);
+  v2 = jl_ptr_to_array_1d(array_flt, vec2, size, 0);
+  mat = ptr_to_array_2d(0, array2_flt, array2_cflt, array, m, n);
   jl_call3(function, (jl_value_t *)v1, (jl_value_t *)v2, (jl_value_t *)mat);
+  JL_GC_POP();
   JL_CHECK_EXCEPT()
   return;
 }
 
 void jl_call_2v2dfunction(const char *func, int64_t size, double *vec1,
                           double *vec2, double *array, int64_t m, int64_t n) {
-  char cdims[50];
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-
+  jl_value_t *function = lookup_jl_func(func);
+  if (!function) return;
   jl_array_t *v1 = jl_ptr_to_array_1d(array_dbl, vec1, size, 0);
-  jl_array_t *v2 = jl_ptr_to_array_1d(array_dbl, vec2, size, 0);
-  jl_array_t *mat = jl_ptr_to_array(array2_dbl, array, dims, 0);
-
-  jl_value_t *function = jl_get_function(jl_main_module, func);
+  jl_array_t *v2 = NULL, *mat = NULL;
+  JL_GC_PUSH3(&v1, &v2, &mat);
+  v2 = jl_ptr_to_array_1d(array_dbl, vec2, size, 0);
+  mat = ptr_to_array_2d(0, array2_dbl, array2_cdbl, array, m, n);
   jl_call3(function, (jl_value_t *)v1, (jl_value_t *)v2, (jl_value_t *)mat);
+  JL_GC_POP();
   JL_CHECK_EXCEPT()
   return;
 }
 
 void jl_call_array_2dffunction(int64_t acplx, int64_t cplx, char *func,
                                float *arr, float *array, int64_t m, int64_t n) {
-  char cdims[50];
   float *svref;
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cflt, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_flt, array, dims, 0);
-  jl_value_t *function = jl_get_function(jl_main_module, func);
-  jl_array_t *ret = (jl_array_t *)jl_call1(function, (jl_value_t *)mat);
-  JL_CHECK_EXCEPT()
-  JL_GC_PUSH1(&ret);
+  jl_value_t *function = lookup_jl_func(func);
+  if (!function) return;
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_flt, array2_cflt, array, m, n);
+  jl_array_t *ret = NULL;
+  JL_GC_PUSH2(&mat, &ret);
+  ret = (jl_array_t *)jl_call1(function, (jl_value_t *)mat);
+  JL_CHECK_EXCEPT_POP()
 
 #if JULIA_VERSION_MINOR > 10
   svref = (float *)jl_array_data(ret, float);
@@ -1994,20 +1924,14 @@ void jl_call_array_2dffunction(int64_t acplx, int64_t cplx, char *func,
 void jl_call_array_2dfunction(int64_t acplx, int64_t cplx, char *func,
                               double *arr, double *array, int64_t m,
                               int64_t n) {
-  char cdims[50];
   double *svref;
-  jl_array_t *mat;
-
-  sprintf(cdims, "(%ld, %ld)", m, n);
-  jl_value_t *dims = (jl_value_t *)jl_eval_string(cdims);
-  if (cplx)
-    mat = jl_ptr_to_array(array2_cdbl, array, dims, 0);
-  else
-    mat = jl_ptr_to_array(array2_dbl, array, dims, 0);
-  jl_value_t *function = jl_get_function(jl_main_module, func);
-  jl_array_t *ret = (jl_array_t *)jl_call1(function, (jl_value_t *)mat);
-  JL_CHECK_EXCEPT()
-  JL_GC_PUSH1(&ret);
+  jl_value_t *function = lookup_jl_func(func);
+  if (!function) return;
+  jl_array_t *mat = ptr_to_array_2d(cplx, array2_dbl, array2_cdbl, array, m, n);
+  jl_array_t *ret = NULL;
+  JL_GC_PUSH2(&mat, &ret);
+  ret = (jl_array_t *)jl_call1(function, (jl_value_t *)mat);
+  JL_CHECK_EXCEPT_POP()
 
 #if JULIA_VERSION_MINOR > 10
   svref = (double *)jl_array_data(ret, double);
@@ -2065,6 +1989,10 @@ void jl_init_env(void) {
   MIME = jl_get_function(jl_base_module, "MIME");
   Stringify = jl_get_function(jl_base_module, "String");
   printstyle = jl_get_function(jl_base_module, "printstyled");
+  tuple_fn = jl_get_function(jl_base_module, "tuple");
+  iobuffer_fn = jl_get_function(jl_base_module, "IOBuffer");
+  takebang_fn = jl_get_function(jl_base_module, "take!");
+  deepcopy_fn = jl_get_function(jl_base_module, "deepcopy");
 
   jl_eval_str("using Random, LinearAlgebra, SpecialFunctions, Suppressor");
   jl_eval_string("import REPL; import InteractiveUtils.run");
