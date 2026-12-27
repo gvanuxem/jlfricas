@@ -91,6 +91,12 @@ JLUtilityFunctions() : Exports == Implementation where
     ZZ : Integer -> NMInteger
     ++ ZZ(i) returns i as a Nemo integer.
     ++ Convenience function.
+    QQi : (Fraction(Integer), Fraction(Integer)) -> NMGaussianRational
+    ++ QQi(r, i) returns (r + i*%i) as a Nemo Gaussian rational.
+    ++ Convenience function.
+    ZZi : (Integer, Integer) -> NMGaussianInteger
+    ++ ZZi(r, i) returns r + i*I as a Nemo Gaussian integer.
+    ++ Convenience function.
   Implementation ==> add
     import from String
     import from JLStringUtilities
@@ -152,6 +158,10 @@ JLUtilityFunctions() : Exports == Implementation where
     ZZ(i) == jlref(concat(["ZZ(",string(i),")"]))
     QQ(q) ==
       jlref(concat(["QQ(",string(numer(q)),"//",string(denom(q)),")"]))
+    ZZi(r,i) == jlref(concat(["Nemo.ZZi(", string(r), ",", string(i), ")"]))
+    QQi(r,i) ==
+      jlref(concat(["Nemo.QQi(", string(numer r), "//", string(denom r),
+        ",", string(numer i), "//", string(denom i), ")"]))
 
 )abbrev package JSTRU JLStringUtilities
 ++ Utility package for strings using Julia facilities

@@ -872,6 +872,8 @@
   (|NMAcbField| . NACB)
   (|NMComplexBall| . NCB)
   (|NMComplexField| . NCF)
+  (|NMGaussianInteger| . NGINT)
+  (|NMGaussianRational| . NGQ)
   (|None| . NONE)
   (|NonLinearFirstOrderODESolver| . NODE1)
   (|NonLinearSolvePackage| . NLINSOL)

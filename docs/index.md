@@ -285,6 +285,8 @@ For architectural details, transport modes (StdIO and TCP/Unix sockets), and pro
 |-------------|--------------|-------------|
 | [NMInteger](constructors/NMInteger.md) | `NINT` | Nemo $\mathbb{Z}$ integers via FLINT `fmpz` |
 | [NMFraction](constructors/NMFraction.md) | `NFRAC` | Nemo $\mathbb{Q}$ rationals via FLINT `fmpq` |
+| [NMGaussianInteger](constructors/NMGaussianInteger.md) | `NGINT` | Nemo Gaussian integers $\mathbb{Z}[i]$ (`Nemo.ZZi`) |
+| [NMGaussianRational](constructors/NMGaussianRational.md) | `NGQ` | Nemo Gaussian rationals $\mathbb{Q}[i]$ (`Nemo.QQi`) |
 | [NMRealField](constructors/NMRealField.md) | `NRF` | Real field backed by Arb real numbers |
 | [NMComplexField](constructors/NMComplexField.md) | `NCF` | Complex field backed by Acb complex numbers |
 | [NMRealBall](constructors/NMRealBall.md) | `NRB` | Real interval ball arithmetic with certified error radius |

@@ -2958,3 +2958,253 @@ NMTotalRingOfFractions(R : NMCommutativeRing) : Exports == Implementation where
       nprint => message(str)
       (ret := strToFPoly(str)) case "failed" => message(str)
       coerce(ret)
+
+)abbrev domain NGINT NMGaussianInteger
+++ Domain for Julia's Nemo Gaussian Integers (ZZi)
+++ Author: G. Vanuxem
+++ Date Created: Dec, 2026
+++ Description:
+++  This domain allows manipulation of Julia's Nemo Gaussian integers
+++  using the Nemo Julia package (Nemo.GaussianIntegers() / Nemo.ZZi).
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
+NMGaussianInteger() : Exports == Implementation where
+  Z          ==> Integer
+  NZ         ==> NMInteger
+  getind(a)  ==> concat(["getindex(refs,", string(jlId(a)), ")"])
+  junfunc(func, a) ==> make_jlref_wcall1(func, a)$Lisp
+  jbinfunc(func, a, b) ==> make_jlref_wcall2(func, a, b)$Lisp
+  junbfunc(bfunc, a) ==> jl_call1_bool_wrapped_index(bfunc, jlId(a))$Lisp
+  Exports ==> Join(NMCommutativeRing, IntegralDomain, EuclideanDomain,
+      UniqueFactorizationDomain, canonicalUnitNormal, CharacteristicZero,
+      ConvertibleTo(InputForm)) with
+    complex : (NZ, NZ) -> %
+    ++ complex(r, i) constructs the Gaussian integer r + i*%i.
+    complex : (Z, Z) -> %
+    ++ complex(r, i) constructs the Gaussian integer r + i*%i.
+    imaginary : () -> %
+    ++ imaginary() returns the imaginary unit %i.
+    real : % -> NZ
+    ++ real(x) returns the real part of x.
+    imag : % -> NZ
+    ++ imag(x) returns the imaginary part of x.
+    conjugate : % -> %
+    ++ conjugate(x) returns the complex conjugate of x.
+    norm : % -> NZ
+    ++ norm(x) returns the squared absolute value (norm) of x.
+    abs2 : % -> NZ
+    ++ abs2(x) returns the squared absolute value of x.
+    prime? : % -> Boolean
+    ++ prime?(x) checks whether x is a Gaussian prime.
+    factorGaussian : % -> NMFactored(%)
+    ++ factorGaussian(x) returns the factorization of x as a Nemo factored object.
+    "*" : (%, Z) -> %
+    ++ x*n is the product of x by the integer n.
+    "*" : (Z, %) -> %
+    ++ n*x is the product of the integer n by x.
+    "*" : (%, NZ) -> %
+    ++ x*n is the product of x by the Nemo integer n.
+    "*" : (NZ, %) -> %
+    ++ n*x is the product of the Nemo integer n by x.
+    coerce : NZ -> %
+    ++ coerce(n) coerces a Nemo integer to a Nemo Gaussian integer.
+    coerce : Complex(Z) -> %
+    ++ coerce(c) coerces a FriCAS Gaussian integer to a Nemo Gaussian integer.
+    convert : % -> Complex(Z)
+    ++ convert(x) converts a Nemo Gaussian integer to a FriCAS Gaussian integer.
+    coerce : Complex(NZ) -> %
+    ++ coerce(c) coerces a Complex(NMInteger) to a Nemo Gaussian integer.
+    convert : % -> Complex(NZ)
+    ++ convert(x) converts a Nemo Gaussian integer to a Complex(NMInteger).
+    jnginteger : (Z, Z) -> %
+    ++ jnginteger(r, i) returns r + i*%i as an NMGaussianInteger.
+  Implementation ==> add
+    import from JLUtilityFunctions
+    import from String
+    jlInitialize(true)
+
+    jlNMRing() == "Nemo.ZZi"
+    jlObject() == jlEvalString("string(Nemo.ZZi)")@String
+    0 == jlref("zero(Nemo.ZZi)")
+    1 == jlref("one(Nemo.ZZi)")
+    characteristic() == 0
+
+    imaginary() == jlref("Nemo.ZZi(0,1)")
+    complex(r : NZ, i : NZ) ==
+      jlref(concat(["Nemo.ZZi(", getind(r), ",", getind(i), ")"]))
+    complex(r : Z, i : Z) ==
+      jlref(concat(["Nemo.ZZi(", string(r), ",", string(i), ")"]))
+    real(x) == junfunc("real", x)
+    imag(x) == junfunc("imag", x)
+    conjugate(x) == junfunc("conj", x)
+    abs2(x) == junfunc("abs2", x)
+    norm(x) == junfunc("abs2", x)
+    prime?(x) == junbfunc("is_irreducible", x)
+
+    x * y : Z == make_jlref_wcall2_integer("*", x, y)$Lisp
+    y : Z * x : % == make_jlref_wcall2_integer("*", x, y)$Lisp
+    x * y : NZ == jbinfunc("*", x, y)
+    y : NZ * x : % == jbinfunc("*", y, x)
+
+    x quo y == jbinfunc("div", x, y)
+    x rem y == jbinfunc("rem", x, y)
+    divide(a, b) : Record(quotient : %, remainder : %) ==
+      [jbinfunc("div", a, b), jbinfunc("rem", a, b)]
+    euclideanSize(x) ==
+      zero? x => error "euclideanSize called on zero"
+      convert(abs2(x))@Z pretend NonNegativeInteger
+
+    gcd(a, b) == jbinfunc("gcd", a, b)
+    lcm(a, b) == jbinfunc("lcm", a, b)
+
+    (p1 : % exquo p2 : %) : Union(%, "failed") ==
+      ret : JLObjTuple := jbinfunc("divides", p1, p2)
+      not junbfunc("first", ret) => "failed"
+      junfunc("last", ret)@%
+
+    unitNormal x ==
+      zero? x => [1, x, 1]
+      one? x => [1, 1, 1]
+      re := real(x); im := imag(x)
+      zero? re and positive? im => [imaginary(), complex(im, 0), -imaginary()]
+      positive? re =>
+        not negative? im => [1, x, 1]
+        [-imaginary(), complex(-im, re), imaginary()]
+      negative? im => [-1, complex(-re, -im), -1]
+      [imaginary(), complex(im, -re), -imaginary()]
+
+    unitCanonical x == (unitNormal x).canonical
+
+    factor(a : %) : Factored(%) == factor(a)$NMFactored(%)
+    factorGaussian(a : %) : NMFactored(%) == factor(a)$NMFactored(%)
+    squareFree(a : %) : Factored(%) ==
+      zero? a => 0
+      f := factor(a)$NMFactored(%)
+      makeFR(unit f, [["sqfr", r.factor, r.exponent] for r in factorList f])$Factored(%)
+
+    coerce(i : Z) == jlref(concat(["Nemo.ZZi(", string(i), ")"]))
+    coerce(n : NZ) == jlref(concat(["Nemo.ZZi(", getind(n), ")"]))
+    coerce(c : Complex(Z)) == complex(real c, imag c)
+    convert(x : %) : Complex(Z) ==
+      complex(convert(real x)@Z, convert(imag x)@Z)$Complex(Z)
+    coerce(c : Complex(NZ)) == complex(real c, imag c)
+    convert(x : %) : Complex(NZ) ==
+      complex(real x, imag x)$Complex(NZ)
+    convert(x : %) : InputForm ==
+      convert([convert('complex)@InputForm,
+        convert(convert(real x)@Z)@InputForm,
+        convert(convert(imag x)@Z)@InputForm]$List(InputForm))@InputForm
+    coerce(x : %) : OutputForm == coerce(convert(x)@Complex(Z))$Complex(Z)
+    jnginteger(r : Z, i : Z) == complex(r, i)
+
+)abbrev domain NGQ NMGaussianRational
+++ Domain for Julia's Nemo Gaussian Rationals (QQi)
+++ Author: G. Vanuxem
+++ Date Created: Dec, 2026
+++ Description:
+++  This domain allows manipulation of Julia's Nemo Gaussian rationals
+++  using the Nemo Julia package (Nemo.GaussianRationals() / Nemo.QQi).
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
+NMGaussianRational() : Exports == Implementation where
+  Z          ==> Integer
+  Q          ==> Fraction(Z)
+  NZ         ==> NMInteger
+  NQ         ==> NMFraction(NZ)
+  NGZ        ==> NMGaussianInteger
+  getind(a)  ==> concat(["getindex(refs,", string(jlId(a)), ")"])
+  junfunc(func, a) ==> make_jlref_wcall1(func, a)$Lisp
+  jbinfunc(func, a, b) ==> make_jlref_wcall2(func, a, b)$Lisp
+  Exports ==> Join(NMField, QuotientFieldCategory(NGZ),
+      ConvertibleTo(InputForm)) with
+    complex : (NQ, NQ) -> %
+    ++ complex(r, i) constructs the Gaussian rational r + i*%i.
+    complex : (Q, Q) -> %
+    ++ complex(r, i) constructs the Gaussian rational r + i*%i.
+    complex : (Z, Z) -> %
+    ++ complex(r, i) constructs the Gaussian rational r + i*%i.
+    imaginary : () -> %
+    ++ imaginary() returns the imaginary unit %i.
+    real : % -> NQ
+    ++ real(x) returns the real part of x.
+    imag : % -> NQ
+    ++ imag(x) returns the imaginary part of x.
+    conjugate : % -> %
+    ++ conjugate(x) returns the complex conjugate of x.
+    norm : % -> NQ
+    ++ norm(x) returns the squared absolute value (norm) of x.
+    abs2 : % -> NQ
+    ++ abs2(x) returns the squared absolute value of x.
+    "/" : (NGZ, NGZ) -> %
+    ++ a / b divides two Nemo Gaussian integers in NMGaussianRational.
+    "*" : (%, NZ) -> %
+    ++ x*n is the product of x by the Nemo integer n.
+    "*" : (NZ, %) -> %
+    ++ n*x is the product of the Nemo integer n by x.
+    coerce : NQ -> %
+    ++ coerce(q) coerces a Nemo rational to a Nemo Gaussian rational.
+    coerce : Complex(Q) -> %
+    ++ coerce(c) coerces a FriCAS Gaussian rational to a Nemo Gaussian rational.
+    convert : % -> Complex(Q)
+    ++ convert(x) converts a Nemo Gaussian rational to a FriCAS Gaussian rational.
+    coerce : Complex(NQ) -> %
+    ++ coerce(c) coerces a Complex(NMFraction(NMInteger)) to a Nemo Gaussian rational.
+    convert : % -> Complex(NQ)
+    ++ convert(x) converts a Nemo Gaussian rational to a Complex(NMFraction(NMInteger)).
+    jngrational : (Q, Q) -> %
+    ++ jngrational(r, i) returns r + i*%i as an NMGaussianRational.
+  Implementation ==> add
+    import from JLUtilityFunctions
+    import from String
+    jlInitialize(true)
+
+    jlNMRing() == "Nemo.QQi"
+    jlObject() == jlEvalString("string(Nemo.QQi)")@String
+    0 == jlref("zero(Nemo.QQi)")
+    1 == jlref("one(Nemo.QQi)")
+    characteristic() == 0
+
+    imaginary() == jlref("Nemo.QQi(0,1)")
+    complex(r : NQ, i : NQ) ==
+      jlref(concat(["Nemo.QQi(", getind(r), ",", getind(i), ")"]))
+    complex(r : Q, i : Q) ==
+      jlref(concat(["Nemo.QQi(", string(numer r), "//", string(denom r),
+        ",", string(numer i), "//", string(denom i), ")"]))
+    complex(r : Z, i : Z) ==
+      jlref(concat(["Nemo.QQi(", string(r), ",", string(i), ")"]))
+    real(x) == junfunc("real", x)
+    imag(x) == junfunc("imag", x)
+    conjugate(x) == complex(real x, -imag x)
+    abs2(x) == junfunc("abs2", x)
+    norm(x) == junfunc("abs2", x)
+
+    numer(x) ==
+      re := real x; im := imag x
+      dr := denom re; di := denom im
+      d := lcm(dr, di)
+      nr := numer re * (d quo dr)
+      ni := numer im * (d quo di)
+      complex(nr, ni)$NGZ
+    denom(x) ==
+      d := lcm(denom real x, denom imag x)
+      complex(d, 0$NZ)$NGZ
+
+    a : NGZ / b : NGZ == jbinfunc("/", coerce(a)@%, coerce(b)@%)
+    x : % / y : % == jbinfunc("/", x, y)
+    inv(x) == junfunc("inv", x)
+    x * y : NZ == jbinfunc("*", x, y)
+    y : NZ * x : % == jbinfunc("*", y, x)
+
+    coerce(i : Z) == jlref(concat(["Nemo.QQi(", string(i), ")"]))
+    coerce(a : NGZ) == jlref(concat(["Nemo.QQi(", getind(a), ")"]))
+    coerce(q : NQ) == jlref(concat(["Nemo.QQi(", getind(q), ")"]))
+    coerce(c : Complex(Q)) == complex(real c, imag c)
+    convert(x : %) : Complex(Q) ==
+      complex(retract(real x)@Q, retract(imag x)@Q)$Complex(Q)
+    coerce(c : Complex(NQ)) == complex(real c, imag c)
+    convert(x : %) : Complex(NQ) ==
+      complex(real x, imag x)$Complex(NQ)
+    convert(x : %) : InputForm ==
+      convert([convert('complex)@InputForm,
+        convert(retract(real x)@Q)@InputForm,
+        convert(retract(imag x)@Q)@InputForm]$List(InputForm))@InputForm
+    coerce(x : %) : OutputForm == coerce(convert(x)@Complex(Q))$Complex(Q)
+    jngrational(r : Q, i : Q) == complex(r, i)
