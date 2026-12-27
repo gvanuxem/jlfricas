@@ -134,7 +134,7 @@ b : NMRealBall := jnball(jnrb "3.14159", jnrb "1.0e-5")
 ### 4. Wolfram WS Symbolic Manipulation
 ```fricas
 -- Define a symbolic WS variable
-w := jWSExpr 'w
+w := jWSExpression 'w
 
 -- Exact symbolic integration via the Wolfram Engine
 integrate(1 / (1 + w^3), w)

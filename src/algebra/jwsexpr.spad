@@ -2223,7 +2223,7 @@ WSExpression() : Exports == Implementation where
       pagew := string(_$LINELENGTH$Lisp pretend Integer - 2)
       sexpr := toString(expr, jWSExpression concat("PageWidth -> ", pagew))
       str : String := jlEvalString(concat(["replace(raw_"", sexpr,
-        "_", '[' => '(', ']' => ')', r_"\bI\b_" => _"%i_" , r_"\b[A-Z][a-z]{2}_" => x -> lowercase(x))"]))
+        "_", '[' => '(', ']' => ')', r_"\bI\b_" => _"%i_" , r_"\bArc([A-Z])_" => s -> _"a_" * lowercase(s[4:4]), r_"\b([A-Z][a-z]+)\b_" => lowercase)"]))
       l := split(str, newline())
       #l > 1 => pile(append([""],l) pretend List(OutputForm))
       message(str)

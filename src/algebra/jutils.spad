@@ -95,7 +95,7 @@ JLUtilityFunctions() : Exports == Implementation where
     ++ QQi(r, i) returns (r + i*%i) as a Nemo Gaussian rational.
     ++ Convenience function.
     ZZi : (Integer, Integer) -> NMGaussianInteger
-    ++ ZZi(r, i) returns r + i*I as a Nemo Gaussian integer.
+    ++ ZZi(r, i) returns r + i*%i as a Nemo Gaussian integer.
     ++ Convenience function.
   Implementation ==> add
     import from String
