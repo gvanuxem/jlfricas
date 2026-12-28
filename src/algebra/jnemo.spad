@@ -122,11 +122,11 @@ NMInteger() : Exports == Implementation where
      ++ of the square root of n and the remainder r, i.e. such that n = s^2 + r.
      ++ n >= 0.
     nthRoot : (%, PositiveInteger) -> %
-    ++ nthRoot(x,n) returns the n n-the root of x (x ≥ 0 if n is even).
+    ++ nthRoot(x,n) returns the n-th root of x (x ≥ 0 if n is even).
     ++ By default the function tests whether the input was a perfect
     ++ n-th power and if not raises an exception.
     integerRoot : (%, PositiveInteger) -> %
-    ++ integerRoot(x,n) returns the integer truncation of the n-the root of x
+    ++ integerRoot(x,n) returns the integer truncation of the n-th root of x
     ++ (round towards zero and x ≥ 0 if n is even).
     eulerPhi : % -> %
     ++ eulerPhi(n) returns Euler phi function of n.
@@ -341,11 +341,11 @@ NMAlgebraicNumber() : Exports == Implementation where
     "^" : (%, %) -> %
     ++ a^b returns the value of a raised to power b.
     "*" : (%, NMInteger) -> %
-    ++ x*i is the multiplication by an integer.
+    ++ x*i is the multiplication by a Nemo integer.
     "*" : (%, Integer) -> %
     ++ x*n is the product of x by the integer n.
     "*" : (%, NMFraction NMInteger) -> %
-    ++ x*i is the multiplication by an rational number.
+    ++ x*i is the multiplication by a Nemo rational number.
     integer? : % -> Boolean
     ++ integer?(x) tests whether or not x is an integer.
     rational? : % -> Boolean
@@ -505,11 +505,10 @@ NMAlgebraicNumber() : Exports == Implementation where
     x : % * y : NMInteger == jbinfunc("*", x, y)
     x : % * y : NMFraction(NMInteger) == jbinfunc("*", x, y)
     x * y : Fraction Integer ==
-      jlref(concat [getind(x), "*(", string(numer(y)),
-        "//", string(denom(y)),")"])
+      jbinfunc("*", x, coerce(y)@NMFraction(NMInteger))
     x ^ y : Integer == make_jlref_wcall2_integer("^", x, y)$Lisp
     x ^ y : Fraction(Integer) ==
-      jlref(concat [ getind(x), "^(", string(numer(y)),"//", string(denom(y)),")"])
+      jbinfunc("^", x, coerce(y)@NMFraction(NMInteger))
     recip(x) ==
       zero?(x) => "failed"
       junfunc("inv",x) pretend %
@@ -529,8 +528,7 @@ NMAlgebraicNumber() : Exports == Implementation where
       ret : NMInteger := junfunc("height", an)
       convert(ret)@Integer pretend NNI
     heightBits(an) ==
-      ret : NMInteger := junfunc("height", an)
-      convert(ret)@Integer pretend NNI
+      jl_call1_int64_wrapped_index("height_bits", jlId(an))$Lisp pretend NNI
     abs(an) == junfunc("abs", an)
     abs2(an) == junfunc("abs2", an)
     floor(an) == junfunc("floor", an)
@@ -738,8 +736,8 @@ NMResidueRing(R, P, poly) : Exports == Implementation where
     modulus() == poly
     characteristic() == characteristic()$R
 
-    x : % * i : Integer == jlref(concat([getind(x), "*", string(i)]))
-    i : Integer * x : % == jlref(concat([string(i), "*", getind(x)]))
+    x : % * i : Integer == make_jlref_wcall2_integer("*", x, i)$Lisp
+    i : Integer * x : % == make_jlref_integer_wcall2("*", i, x)$Lisp
     x : % * y : NMInteger == jbinfunc("*", x, y)
     y : NMInteger * x : % == jbinfunc("*", y, x)
     x : % * r : R == jbinfunc("*", x, r)
@@ -858,8 +856,8 @@ NMResidueField(R, P, poly) : Exports == Implementation where
     modulus() == poly
     characteristic() == characteristic()$R
 
-    x : % * i : Integer == jlref(concat([getind(x), "*", string(i)]))
-    i : Integer * x : % == jlref(concat([string(i), "*", getind(x)]))
+    x : % * i : Integer == make_jlref_wcall2_integer("*", x, i)$Lisp
+    i : Integer * x : % == make_jlref_integer_wcall2("*", i, x)$Lisp
     x : % * y : NMInteger == jbinfunc("*", x, y)
     y : NMInteger * x : % == jbinfunc("*", y, x)
     x : % * r : R == jbinfunc("*", x, r)
@@ -949,7 +947,7 @@ NMIntegerMod(p : PositiveInteger) : Exports == Implementation where
         m
 
     x : % * y : NMInteger == jbinfunc("*", x, y)
-    x : % * y : Integer == jlref(concat [getind(x), "*", string(y)])
+    x : % * y : Integer == make_jlref_wcall2_integer("*", x, y)$Lisp
     recip(x) ==
       ret : JLObjTuple := jlref(concat(["divides(one(", NZMOD, "),", getind(x), ")"]))
       not jl_call1_bool_wrapped_index("first", jlId(ret))$Lisp => "failed"
@@ -1055,12 +1053,12 @@ NMPrimeField(p : PositiveInteger) : Exports == Implementation where
     random() == coerce(random(p)$Integer)
 
     x : % * y : NMInteger == jbinfunc("*", x, y)
-    x : % * y : Integer == jlref(concat [getind(x), "*", string(y)])
+    x : % * y : Integer == make_jlref_wcall2_integer("*", x, y)$Lisp
     x : % / y : % == jbinfunc("/", x, y)
     x * y : Fraction Integer ==
       jlref(concat [getind(x), "*(", string(numer(y)),
         "//", string(denom(y)),")"])
-    x ^ y : Integer == jlref(concat [getind(x), "^", string(y)])
+    x ^ y : Integer == make_jlref_wcall2_integer("^", x, y)$Lisp
     recip(x) ==
       zero?(x) => "failed"
       junfunc("inv",x)@%
@@ -1195,7 +1193,7 @@ NMFiniteField(p : PositiveInteger, n: PositiveInteger) : Exports == Implementati
 
     -- initialize
     not prime?(p) => error "NMFiniteField(p, n): argument p must be a prime"
-    NFINF := concat(["NFINF",string(p^n)])
+    NFINF := concat(["NFINF", string(p), "__", string(n)])
     jlEvalString(concat([NFINF, "=GF(", string(p),",", string(n),")"]))@Void
     NFFP := concat(NFINF,"(")
 
@@ -1209,7 +1207,7 @@ NMFiniteField(p : PositiveInteger, n: PositiveInteger) : Exports == Implementati
       jlEvalString(concat(["is_absolute(", NFINF,")"]))@Boolean
 
     x : % * y : NMInteger == jbinfunc("*", x, y)
-    x : % * y : Integer == jlref(concat [getind(x), "*", string(y)])
+    x : % * y : Integer == make_jlref_wcall2_integer("*", x, y)$Lisp
     x : % / y : % == jbinfunc("/", x, y)
 
     x quo y == jbinfunc("÷", x, y)
@@ -1264,34 +1262,24 @@ NMFiniteField(p : PositiveInteger, n: PositiveInteger) : Exports == Implementati
     jnff(ji : NMInteger) == coerce(ji)
     coerce(i : %) : OutputForm == message(string(i))
 
-)abbrev domain INECF InnerNMExactCalciumField
-++ Domain for Nemo exact real/complex field based on the Calcium
-++ library.
+)abbrev category NECFC NMExactCalciumFieldCategory
+++ Category for Nemo exact real/complex Calcium fields.
 ++ Author: G. Vanuxem
-++ Date Created: April, 2024
-++ Last Modified: Jul. 2025
-++ Keywords: float, floating point, number, complex
+++ Date Created: Dec, 2026
+++ Keywords: float, floating point, number, complex, calcium
 ++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
 ++ Description:
-++  \spadtype{InnerNMExactCalciumField} implements exact real/complex field
-++  arithmetic using the Nemo Julia package. Inner domain using options,
-++  see \url{https://fredrikj.net/calcium/ca.html#context-options} for hints.
-++ \example{InnerNMExactCalciumField(jdict("Dict{Symbol,Int64}(:verbose=>0,:print_flags=>3)"))}
-++ \example{InnerNMExactCalciumField(jdict("Dict{Symbol,Int64}(:verbose=>0,:print_flags=>643)"))}
-InnerNMExactCalciumField(Options : JLObjDict) : Exports ==
-      Implementation where
-  JI64      ==> JLInt64
-  PI        ==> PositiveInteger
-  NNI       ==> NonNegativeInteger
-  JF64      ==> JLFloat64
-  getind(a) ==> concat(["getindex(refs,", string(jlId(a)),")"])
-  junfunc(func, a) ==> make_jlref_wcall1(func, a)$Lisp
-  jbinfunc(func,a,b) ==> make_jlref_wcall2(func, a, b)$Lisp
-  junbfunc(bfunc, a) ==> jl_call1_bool_wrapped_index(bfunc, jlId(a))$Lisp
-  jbinbfunc(op,a,b) ==>
-    jl_call2_bool_wrapped_index(op, jlId(a), jlId(b))$Lisp
-  Exports ==> Join(NMField, OrderedSet, RadicalCategory,
-            ComplexCategory(%), TranscendentalFunctionCategory) with
+++  Category and default implementations for exact real/complex
+++  fields backed by Nemo's Calcium library.
+NMExactCalciumFieldCategory() : Category == Join(NMField, OrderedSet, RadicalCategory, TranscendentalFunctionCategory) with
+    real : % -> %
+    ++ real(x) returns the real part of x.
+    imag : % -> %
+    ++ imag(x) returns the imaginary part of x.
+    conjugate : % -> %
+    ++ conjugate(x) returns the complex conjugate of x.
+    argument : % -> %
+    ++ argument(x) returns the argument (angle) of x.
     real? : % -> Boolean
     ++ real?(z) checks whether or not z is a real number.
     integer? : % -> Boolean
@@ -1316,13 +1304,13 @@ InnerNMExactCalciumField(Options : JLObjDict) : Exports ==
     unsignedInfinity? : % -> Boolean
     ++ unsignedInfinity?(x) checks whether or not x is an unsigned infinity.
     exp : () -> %
-    ++ exp() returns ℯ (exp(1)).
+    ++ exp() returns e (exp(1)).
     exp1 : () -> %
-    ++ exp1() returns ℯ (exp(1)).
+    ++ exp1() returns e (exp(1)).
     eulerGamma : () -> %
-    ++ eulerGamma() returns the Euler's constant gamma (γ).
+    ++ eulerGamma() returns Euler's constant gamma.
     pi : () -> %
-    ++ pi() returns π.
+    ++ pi() returns pi.
     infinity : () -> %
     ++ infinity() returns unsigned infinity.
     positiveInfinity : () -> %
@@ -1336,10 +1324,7 @@ InnerNMExactCalciumField(Options : JLObjDict) : Exports ==
     undefined : () -> %
     ++ undefined() returns the undefined special value.
     conjugate : (%, JLSymbol) -> %
-    ++ conjugate(x, repr) returns conjugate(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it),
-    ++ :deep (recursively),
-    ++ :shallow (a new extension, ā, is used if there is no express simplification).
+    ++ conjugate(x, repr) returns conjugate(x) using representation repr.
     abs : % -> %
     ++ abs(x) returns the absolute value of x.
     abs2 : % -> %
@@ -1347,52 +1332,25 @@ InnerNMExactCalciumField(Options : JLObjDict) : Exports ==
     sign : % -> %
     ++ sign(x) returns sign of x.
     csign : % -> %
-    ++ csign(x) is an extension of the real sign function, x/sqrt(x^2) unless x is 0
-    ++ (0 in this case).
+    ++ csign(x) is an extension of the real sign function, x/sqrt(x^2) unless x is 0.
     floor : % -> %
     ++ floor(z) returns the largest integer below or equal to z.
     ceiling : % -> %
     ++ ceiling(z) returns the smallest integer above or equal to z.
     pow : (%, Integer, JLSymbol) -> %
-    ++ pow(x, i, repr) x raised to power i using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :arithmetic
-    ++ See the Nemo documentation for more information,
-    ++ and InnerNMExactCalciumField for more options.
+    ++ pow(x, i, repr) raises x to power i using representation repr.
     sin : (%, JLSymbol) -> %
-    ++ sin(x, repr) returns sin(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :exponential
-    ++ :tangent
-    ++ :direct
-    ++ Example: sin(x,"exponential") -- automatically coerced.
+    ++ sin(x, repr) returns sin(x) using representation repr.
     cos : (%, JLSymbol) -> %
-    ++ cos(x, repr) returns cos(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :exponential
-    ++ :tangent
-    ++ :direct or :sine_cosine
+    ++ cos(x, repr) returns cos(x) using representation repr.
     tan : (%, JLSymbol) -> %
-    ++ tan(x, repr) returns tan(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :exponential
-    ++ :direct or :tangent
-    ++ :sine_cosine
+    ++ tan(x, repr) returns tan(x) using representation repr.
     atan : (%, JLSymbol) -> %
-    ++ atan(x, repr) returns atan(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :logarithm
-    ++ :direct or :arctangent
+    ++ atan(x, repr) returns atan(x) using representation repr.
     asin : (%, JLSymbol) -> %
-    ++ asin(x, repr) returns asin(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :logarithm
-    ++ :direct
+    ++ asin(x, repr) returns asin(x) using representation repr.
     acos : (%, JLSymbol) -> %
-    ++ acos(x,repr) returns acos(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :logarithm
-    ++ :direct
+    ++ acos(x, repr) returns acos(x) using representation repr.
     Gamma : % -> %
     ++ Gamma(x) is the Euler Gamma function evaluated at x.
     erf : % -> %
@@ -1403,179 +1361,128 @@ InnerNMExactCalciumField(Options : JLObjDict) : Exports ==
     ++ erfc(x) is the complementary error function evaluated at x.
     complexNormalForm : % -> %
     ++ complexNormalForm(x) returns x rewritten using standard transformations.
-    ++ See the Nemo.jl documentation for more information.
     random : (Integer, Integer) -> %
-    ++ random(depth, bits) returns a random number with size of
-    ++ coefficients up to bits. If depth is nonzero, apply a random arithmetic
-    ++ operation/function to operands produced using recursive calls
-    ++ with depth - 1.
+    ++ random(depth, bits) returns a random Calcium number.
     random : (Integer, Integer, JLSymbol) -> %
-    ++ random(depth, bits, type) returns a random number with size of
-    ++ coefficients up to bits. If depth is nonzero, apply a random arithmetic
-    ++ operation/function to operands produced using recursive calls
-    ++ with depth - 1. depth is not used for rationals. type can be one of:
-    ++ :rational (returns a rational)
-    ++ :null (returns value with default settings)
-    ++ :special (returns a special value of a number - can
-    ++ throw an error if it isn't a number).
-    "*"  : (%, Integer) -> %
+    ++ random(depth, bits, type) returns a random Calcium number of given type.
+    "*" : (%, Integer) -> %
     ++ x*n is the product of x by the integer n.
     "/" : (Integer, %) -> %
     ++ i/x is the division of an integer by x.
     "/" : (%, Integer) -> %
     ++ x/i is the division by an integer.
+    "^" : (%, %) -> %
+    ++ x^y is exponentiation.
+    "^" : (%, Fraction(Integer)) -> %
+    ++ x^q is rational exponentiation.
     jlOptions : % -> JLObjDict
-    ++ jlOptions(x) returns the options set at instantiation time
-    ++ that affect different aspects of computations. See Nemo
-    ++ documentation.
+    ++ jlOptions(x) returns the options set at instantiation time.
     retractIfCan : % -> Union(NMInteger, "failed")
-    ++ retractIfCan(z) retracts if possible z to a Integer.
+    ++ retractIfCan(z) retracts z to a NMInteger if possible.
     retractIfCan : % -> Union(NMFraction(NMInteger), "failed")
-    ++ retractIfCan(z) retracts if possible z to a NMFraction(NMInteger).
-    --retractIfCan  : % -> Union(NMAlgebraicNumber, "failed")
-    --++ retractIfCan(z) retracts if possible z to a NMAlgebraicNumber.
-    retractIfCan : % -> Union(NMRealBall,"failed")
-    ++ retractIfCan(x) retracts x if possible or returns "failed".
+    ++ retractIfCan(z) retracts z to a NMFraction(NMInteger) if possible.
+    retractIfCan : % -> Union(NMRealBall, "failed")
+    ++ retractIfCan(x) retracts x to a NMRealBall if possible.
     retract : % -> NMComplexBall
-    ++ retract(x) retracts x. Error if x is not retractable.
+    ++ retract(x) retracts x to a NMComplexBall.
     coerce : Fraction(Integer) -> %
-    ++ coerce(q) coerces q. Convenience function.
+    ++ coerce(q) coerces q.
     coerce : NMFraction(NMInteger) -> %
-    ++ coerce(q) coerces q. Convenience function.
+    ++ coerce(q) coerces q.
     coerce : NMAlgebraicNumber -> %
-    ++ coerce(qbar) coerces qbar. Convenience function.
+    ++ coerce(qbar) coerces qbar.
     coerce : PositiveInteger -> %
-    ++ coerce(pi) coerces pi. Convenience function.
-    coerce : Complex(Integer) -> % -- for %i operations
-    ++ coerce(z) coerces z. Convenience function.
-    jinecf : NMAlgebraicNumber -> %
-    ++ jinecf(qbar) coerces qbar to a Nemo exact real or complex number.
-    jinecf : Fraction(Integer) -> %
-    ++ jinecf(fi) coerces fi to a Nemo real exact number.
-    jinecf : (Fraction(Integer), Fraction(Integer)) -> %
-    ++ jinecf(real,cplx) coerces real and cplx to a Nemo exact complex number
-    ++ where real is the real part and cplx the complex part.
-    jinecf : NMFraction(NMInteger) -> %
-    ++ jinecf(nr) coerces nr to a Nemo exact real number.
-    jinecf : (NMFraction(NMInteger), NMFraction(NMInteger)) -> %
-    ++ jinecf(real, cplx) coerces real and cplx to a Nemo exact complex number
-    ++ where real is the real part and cplx the complex part.
-  Implementation ==> add
+    ++ coerce(pi) coerces pi.
+    coerce : Complex(Integer) -> %
+    ++ coerce(z) coerces z.
+  add
     import from JLUtilityFunctions
     import from String
-    jlInitialize(true)
+    getind(a) ==> concat(["getindex(refs,", string(jlId(a)), ")"])
+    junfunc(func, a) ==> make_jlref_wcall1(func, a)$Lisp
+    jbinfunc(func, a, b) ==> make_jlref_wcall2(func, a, b)$Lisp
+    junbfunc(bfunc, a) ==> jl_call1_bool_wrapped_index(bfunc, jlId(a))$Lisp
+    jbinbfunc(op, a, b) ==>
+      jl_call2_bool_wrapped_index(op, jlId(a), jlId(b))$Lisp
 
-    -- initialize (see Calcium constructor options)
-    INECF := concat(["INECF",
-      jlEvalString(concat ["string(hash(", getind(Options),"))"])@String])
-    jlEvalString(concat([INECF,
-      "=CalciumField(extended=true,options=",getind(Options),")"]))@Void
-    INECFP := concat([INECF,"("])
-
-    jlOptions(x) == jlref(concat ["options(",INECF,")"])$JLObjDict
-
-    jlNMRing() == INECF
-    jlObject() == jlEvalString(concat(["string(", INECF,")"]))@String
-    0    == jlref(concat ["zero(", INECF,")"])
-    1    == jlref(concat ["one(", INECF,")"])
-    -- Why this redundancy here? Cf. jnemo.input checks
-    -- TODO (and check other inner domains - jnball)
-    x = y == jbinbfunc("==",x,y)
-    x ~= y == jbinbfunc("~=",x,y)
-    imaginary() == jlref(concat ["onei(", INECF,")"])
+    x = y == jbinbfunc("==", x, y)
+    x ~= y == jbinbfunc("!=", x, y)
     real(x) == junfunc("real", x)
     imag(x) == junfunc("imag", x)
-    pi() == jlref(concat ["const_pi(",INECF,")"])
-    exp1() == jlref(concat ["exp(",INECF,"(1))"])
-    exp() == jlref(concat ["exp(",INECF,"(1))"])
-    eulerGamma() == jlref(concat ["const_euler(",INECF,")"])
-    infinity() == jlref(concat ["unsigned_infinity(", INECF,")"])
     infinity(x) == junfunc("infinity", x)
-    positiveInfinity() == jlref(concat ["infinity(", INECF,")"])
-    negativeInfinity() == - jlref(concat ["infinity(", INECF,")"])
-    undefined() == jlref(concat ["undefined(", INECF,")"])
-    unknown() == jlref(concat ["unknown(", INECF,")"])
 
-    integer? x == junbfunc("isinteger",x)
-    rational? x == junbfunc("is_rational",x)
-    algebraic? x == junbfunc("is_algebraic",x)
-    real? x == junbfunc("isreal",x)
-    imaginary? x == junbfunc("is_imaginary",x)
-    number? x == junbfunc("is_number",x)
-    undefined? x == junbfunc("is_undefined",x)
-    unknown? x == junbfunc("is_unknown",x)
-    infinity? x == junbfunc("isinf",x)
-    unsignedInfinity? x == junbfunc("is_uinf",x)
-    signedInfinity? x == junbfunc("is_signed_inf",x)
+    integer? x == junbfunc("isinteger", x)
+    rational? x == junbfunc("is_rational", x)
+    algebraic? x == junbfunc("is_algebraic", x)
+    real? x == junbfunc("isreal", x)
+    imaginary? x == junbfunc("is_imaginary", x)
+    number? x == junbfunc("is_number", x)
+    undefined? x == junbfunc("is_undefined", x)
+    unknown? x == junbfunc("is_unknown", x)
+    infinity? x == junbfunc("isinf", x)
+    unsignedInfinity? x == junbfunc("is_uinf", x)
+    signedInfinity? x == junbfunc("is_signed_inf", x)
 
-    x < y  == jbinbfunc("<",x,y)
-    x > y  == jbinbfunc(">",x,y)
-    x >= y == jbinbfunc(">=",x,y)
-    x <= y == jbinbfunc("<=",x,y)
-    smaller?(x, y)  == jbinbfunc("<",x,y)
-    sign x == junfunc("sign",x)
-    csign x == junfunc("csgn",x)
-    abs x == junfunc("abs",x)
-    abs2 x == junfunc("abs2",x)
-    argument x == junfunc("angle",x)
-    conjugate(x) == junfunc("conj",x)
-    conjugate(x,repr) ==
-      jlref(concat ["conj(",getind(x), ",form=", string(repr),")"])
-    floor x == junfunc("floor",x)
-    ceiling x == junfunc("ceil",x)
+    x < y == jbinbfunc("<", x, y)
+    x > y == jbinbfunc(">", x, y)
+    x >= y == jbinbfunc(">=", x, y)
+    x <= y == jbinbfunc("<=", x, y)
+    smaller?(x, y) == jbinbfunc("<", x, y)
+    sign x == junfunc("sign", x)
+    csign x == junfunc("csgn", x)
+    abs x == junfunc("abs", x)
+    abs2 x == junfunc("abs2", x)
+    argument x == junfunc("angle", x)
+    conjugate(x) == junfunc("conj", x)
+    conjugate(x, repr) ==
+      jlref(concat(["conj(", getind(x), ",form=", string(repr), ")"]))
+    floor x == junfunc("floor", x)
+    ceiling x == junfunc("ceil", x)
 
     zero?(x) == junbfunc("iszero", x)
     one?(x) == junbfunc("isone", x)
     x + y == jbinfunc("+", x, y)
     x - y == jbinfunc("-", x, y)
-    - x   == junfunc("-", x)
+    - x == junfunc("-", x)
     x : % * y : % == jbinfunc("*", x, y)
     x : NMInteger * y : % == jbinfunc("*", x, y)
-    x : Integer * y : % == jlref(concat([string(x), "*", getind(y)]))
-    x : PositiveInteger * y : % == jlref(concat([string(x), "*", getind(y)]))
-    x : NonNegativeInteger * y : % == jlref(concat([string(x), "*", getind(y)]))
-    x ^ y : PositiveInteger == jlref(concat [getind(x), "^", string(y)])
-    x ^ y : NonNegativeInteger == jlref(concat [getind(x), "^", string(y)])
-    x : % / y : % == jbinfunc("//", x, y)
-    x : % ^ y : % == jbinfunc("^", x, y)
-    x : % * y : Integer == jlref(concat([getind(x), "*", string(y)]))
+    x : Integer * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
+    x : PositiveInteger * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
+    x : NonNegativeInteger * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
+    x : % * y : Integer == make_jlref_wcall2_integer("*", x, y)$Lisp
     x : % * y : Fraction(Integer) ==
-      jlref(concat [getind(x), "*(",
-        string(numer(y)),"//", string(denom(y)), ")"])
-    x : Integer / y : % == jlref(concat([string(x), "//", getind(y)]))
-    x : % / y : Integer == jlref(concat([getind(x), "//", string(y)]))
-
-    x ^ y : Integer ==
-      jlref(concat [getind(x),"^" string(y)])
-    x ^ y : Fraction(Integer) ==
-      jlref(concat [getind(x), "^(",
-        string(numer(y)),"//", string(denom(y)), ")"])
+      jbinfunc("*", x, coerce(y)@NMFraction(NMInteger))
+    x : % / y : % == jbinfunc("//", x, y)
+    x : Integer / y : % == make_jlref_integer_wcall2("//", x, y)$Lisp
+    x : % / y : Integer == make_jlref_wcall2_integer("//", x, y)$Lisp
+    x : % ^ y : % == jbinfunc("^", x, y)
+    x : % ^ y : PositiveInteger == make_jlref_wcall2_integer("^", x, y)$Lisp
+    x : % ^ y : NonNegativeInteger == make_jlref_wcall2_integer("^", x, y)$Lisp
+    x : % ^ y : Integer == make_jlref_wcall2_integer("^", x, y)$Lisp
+    x : % ^ y : Fraction(Integer) ==
+      jbinfunc("^", x, coerce(y)@NMFraction(NMInteger))
     pow(x, i, repr) ==
-      jlref(concat ["pow(", getind(x),",", string(i),
-        ",form=", string(repr),")"])
+      jlref(concat(["pow(", getind(x), ",", string(i),
+        ",form=", string(repr), ")"]))
 
-    -- x quo y == jbinfunc("div", x, y)
     x quo y == jbinfunc("÷", x, y)
     x rem y ==
-      zero? y => error "rem$INECF: Division by 0"
+      zero? y => error "rem: Division by 0"
       0
     recip(x) ==
       zero? x => "failed"
       junfunc("inv", x) pretend %
 
-    sqrt(x)  == junfunc("√",x)
-    exp(x)   == junfunc("exp",x)
-    log(x)   == junfunc("log",x)
-    recip(x) ==
-      zero? x => "failed"
-      junfunc("inv",x) pretend %
+    sqrt(x) == junfunc("√", x)
+    exp(x) == junfunc("exp", x)
+    log(x) == junfunc("log", x)
 
-    sin(x)  == junfunc("sin",x)
-    sin(x,repr)  == jlref(concat ["sin(",getind(x), ",form=", string(repr),")"])
-    cos(x)  == junfunc("cos",x)
-    cos(x,repr)  == jlref(concat ["cos(",getind(x), ",form=", string(repr),")"])
-    tan(x)  == junfunc("tan",x)
-    tan(x,repr)  == jlref(concat ["tan(",getind(x), ",form=", string(repr),")"])
+    sin(x) == junfunc("sin", x)
+    sin(x, repr) == jlref(concat(["sin(", getind(x), ",form=", string(repr), ")"]))
+    cos(x) == junfunc("cos", x)
+    cos(x, repr) == jlref(concat(["cos(", getind(x), ",form=", string(repr), ")"]))
+    tan(x) == junfunc("tan", x)
+    tan(x, repr) == jlref(concat(["tan(", getind(x), ",form=", string(repr), ")"]))
 
     cot x == cos x * csc x
     csc x ==
@@ -1585,12 +1492,12 @@ InnerNMExactCalciumField(Options : JLObjDict) : Exports ==
       (a := recip(cos x)) case "failed" => error "sec: no reciprocal"
       a@%
 
-    asin(x)  == junfunc("asin",x)
-    asin(x,repr)  == jlref(concat ["asin(",getind(x), ",form=", string(repr),")"])
-    acos(x)  == junfunc("acos",x)
-    acos(x,repr)  == jlref(concat ["acos(",getind(x), ",form=", string(repr),")"])
-    atan(x)  == junfunc("atan",x)
-    atan(x,repr)  == jlref(concat ["atan(",getind(x), ",form=", string(repr),")"])
+    asin(x) == junfunc("asin", x)
+    asin(x, repr) == jlref(concat(["asin(", getind(x), ",form=", string(repr), ")"]))
+    acos(x) == junfunc("acos", x)
+    acos(x, repr) == jlref(concat(["acos(", getind(x), ",form=", string(repr), ")"]))
+    atan(x) == junfunc("atan", x)
+    atan(x, repr) == jlref(concat(["atan(", getind(x), ",form=", string(repr), ")"]))
 
     sinh x : % ==
       e := exp x
@@ -1620,57 +1527,135 @@ InnerNMExactCalciumField(Options : JLObjDict) : Exports ==
       (a := recip x) case "failed" => error "acoth: no reciprocal"
       atanh(a@%)
 
-    -- TODO: improve
-    Gamma(x) == jlref(concat(["Nemo.gamma(", getind(x),")"]))
-    erf(x)   == jlref(concat(["Nemo.erf(", getind(x),")"]))
-    erfi(x)  == jlref(concat(["Nemo.erfi(", getind(x),")"]))
-    erfc(x)  == jlref(concat(["Nemo.erfc(", getind(x),")"]))
+    Gamma(x) == jlref(concat(["Nemo.gamma(", getind(x), ")"]))
+    erf(x) == jlref(concat(["Nemo.erf(", getind(x), ")"]))
+    erfi(x) == jlref(concat(["Nemo.erfi(", getind(x), ")"]))
+    erfc(x) == jlref(concat(["Nemo.erfc(", getind(x), ")"]))
 
     complexNormalForm(x) == junfunc("complex_normal_form", x)
 
-    random(depth, bits) ==
-      jlref(concat ["rand(",INECF,",depth=", string(depth), ",bits=", string(bits),")"])
-    random(depth, bits, type) ==
-      jlref(concat ["rand(",INECF,",depth=", string(depth), ",bits=",
-        string(bits),",randtype=", string(type), ")"])
-
     retractIfCan(x : %) : Union(NMInteger, "failed") ==
-      integer?(x) =>
-        jlref(concat ["ZZ(", getind(x),")"])$NMInteger
+      integer?(x) => jlref(concat(["ZZ(", getind(x), ")"]))$NMInteger
       "failed"
     retractIfCan(x : %) : Union(NMFraction(NMInteger), "failed") ==
-      rational?(x) =>
-        jlref(concat ["QQ(", getind(x),")"])$NMFraction(NMInteger)
+      rational?(x) => jlref(concat(["QQ(", getind(x), ")"]))$NMFraction(NMInteger)
       "failed"
-    --retractIfCan(x : %) : Union(NMAlgebraicNumber, "failed") ==
-    --  algebraic?(x) =>
-    --    jlref(concat ["QQBar(", getind(x),")"])$NMAlgebraicNumber
-    --  "failed"
     retractIfCan(x) : Union(NMRealBall, "failed") ==
-      real?(x) =>
-        junfunc(jlNMRing()$NMRealBall(), x) pretend NMRealBall
+      real?(x) => junfunc(jlNMRing()$NMRealBall(), x) pretend NMRealBall
       "failed"
     retract(x) : NMComplexBall ==
       junfunc(jlNMRing()$NMComplexBall(), x)
+
+)abbrev domain INECF InnerNMExactCalciumField
+++ Domain for Nemo exact real/complex field based on the Calcium
+++ library.
+++ Author: G. Vanuxem
+++ Date Created: April, 2024
+++ Keywords: float, floating point, number, complex
+++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
+++ Description:
+++  \spadtype{InnerNMExactCalciumField} implements exact real/complex field
+++  arithmetic using the Nemo Julia package. Inner domain using options,
+++  see \url{https://fredrikj.net/calcium/ca.html#context-options} for hints.
+++ \example{InnerNMExactCalciumField(jdict("Dict{Symbol,Int64}(:verbose=>0,:print_flags=>3)"))}
+++ \example{InnerNMExactCalciumField(jdict("Dict{Symbol,Int64}(:verbose=>0,:print_flags=>643)"))}
+InnerNMExactCalciumField(Options : JLObjDict) : Exports == Implementation where
+  getind(a) ==> concat(["getindex(refs,", string(jlId(a)), ")"])
+  junfunc(func, a) ==> make_jlref_wcall1(func, a)$Lisp
+  Exports ==> Join(ComplexCategory(%), NMExactCalciumFieldCategory()) with
+    jinecf : NMAlgebraicNumber -> %
+    ++ jinecf(qbar) coerces qbar to a Nemo exact real or complex number.
+    jinecf : Fraction(Integer) -> %
+    ++ jinecf(fi) coerces fi to a Nemo real exact number.
+    jinecf : (Fraction(Integer), Fraction(Integer)) -> %
+    ++ jinecf(real,cplx) coerces real and cplx to a Nemo exact complex number.
+    jinecf : NMFraction(NMInteger) -> %
+    ++ jinecf(nr) coerces nr to a Nemo exact real number.
+    jinecf : (NMFraction(NMInteger), NMFraction(NMInteger)) -> %
+    ++ jinecf(real, cplx) coerces real and cplx to a Nemo exact complex number.
+  Implementation ==> add
+    import from JLUtilityFunctions
+    import from String
+    jbinfunc(func, a, b) ==> make_jlref_wcall2(func, a, b)$Lisp
+    junbfunc(bfunc, a) ==> jl_call1_bool_wrapped_index(bfunc, jlId(a))$Lisp
+    jbinbfunc(op, a, b) ==>
+      jl_call2_bool_wrapped_index(op, jlId(a), jlId(b))$Lisp
+    jlInitialize(true)
+
+    INECF := concat(["INECF",
+      jlEvalString(concat(["string(hash(", getind(Options), "))"]))@String])
+    jlEvalString(concat([INECF,
+      "=CalciumField(extended=true,options=", getind(Options), ")"]))@Void
+    INECFP := concat([INECF, "("])
+
+    jlOptions(x) == jlref(concat(["options(", INECF, ")"]))$JLObjDict
+    jlNMRing() == INECF
+    jlObject() == jlEvalString(concat(["string(", INECF, ")"]))@String
+    0 == jlref(concat(["zero(", INECF, ")"]))
+    1 == jlref(concat(["one(", INECF, ")"]))
+    x = y == jbinbfunc("==", x, y)
+    x ~= y == jbinbfunc("!=", x, y)
+    zero?(x) == junbfunc("iszero", x)
+    one?(x) == junbfunc("isone", x)
+    x + y == jbinfunc("+", x, y)
+    x - y == jbinfunc("-", x, y)
+    - x == junfunc("-", x)
+    x : % * y : % == jbinfunc("*", x, y)
+    x : % / y : % == jbinfunc("//", x, y)
+    x : Integer * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
+    x : PositiveInteger * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
+    x : NonNegativeInteger * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
+    x : % * y : Integer == make_jlref_wcall2_integer("*", x, y)$Lisp
+    x : % ^ y : PositiveInteger == make_jlref_wcall2_integer("^", x, y)$Lisp
+    x : % ^ y : NonNegativeInteger == make_jlref_wcall2_integer("^", x, y)$Lisp
+    x : % ^ y : Integer == make_jlref_wcall2_integer("^", x, y)$Lisp
+    sin(x) == junfunc("sin", x)
+    cos(x) == junfunc("cos", x)
+    tan(x) == junfunc("tan", x)
+    asin(x) == junfunc("asin", x)
+    acos(x) == junfunc("acos", x)
+    atan(x) == junfunc("atan", x)
+    real(x) == junfunc("real", x)
+    imag(x) == junfunc("imag", x)
+    conjugate(x) == junfunc("conj", x)
+    argument(x) == junfunc("angle", x)
+    abs(x) == junfunc("abs", x)
+    sqrt(x) == junfunc("√", x)
+    exp(x) == junfunc("exp", x)
+    log(x) == junfunc("log", x)
+    imaginary() == jlref(concat(["onei(", INECF, ")"]))
+    pi() == jlref(concat(["const_pi(", INECF, ")"]))
+    exp1() == jlref(concat(["exp(", INECF, "(1))"]))
+    exp() == jlref(concat(["exp(", INECF, "(1))"]))
+    eulerGamma() == jlref(concat(["const_euler(", INECF, ")"]))
+    infinity() == jlref(concat(["unsigned_infinity(", INECF, ")"]))
+    positiveInfinity() == jlref(concat(["infinity(", INECF, ")"]))
+    negativeInfinity() == - jlref(concat(["infinity(", INECF, ")"]))
+    undefined() == jlref(concat(["undefined(", INECF, ")"]))
+    unknown() == jlref(concat(["unknown(", INECF, ")"]))
+    random(depth, bits) ==
+      jlref(concat(["rand(", INECF, ",depth=", string(depth), ",bits=", string(bits), ")"]))
+    random(depth, bits, type) ==
+      jlref(concat(["rand(", INECF, ",depth=", string(depth), ",bits=",
+        string(bits), ",randtype=", string(type), ")"]))
     complex(r, i) ==
-      jlref(concat([INECFP, getind(r),"+onei(",INECF,")*", getind(i), ")"]))
-    coerce(i : Integer) == jlref(concat([INECFP, string(i),")"]))
+      jlref(concat([INECFP, getind(r), "+onei(", INECF, ")*", getind(i), ")"]))
+    coerce(i : Integer) == jlref(concat([INECFP, string(i), ")"]))
     coerce(z : Complex(Integer)) ==
-      jlref(concat([INECFP, string(real(z)),"+im*", string(imag(z)), ")"]))
-    coerce(i : PositiveInteger) == jlref(concat([INECFP, string(i),")"]))
+      jlref(concat([INECFP, string(real(z)), "+im*", string(imag(z)), ")"]))
+    coerce(i : PositiveInteger) == jlref(concat([INECFP, string(i), ")"]))
     coerce(fi : Fraction(Integer)) ==
-      jlref(concat([INECF,"(QQ(", string(numer(fi)), "//", string(denom(fi)), "))"]))
+      jlref(concat([INECF, "(QQ(", string(numer(fi)), "//", string(denom(fi)), "))"]))
     coerce(nfi : NMFraction(NMInteger)) == junfunc(INECF, nfi)
     coerce(an : NMAlgebraicNumber) == junfunc(INECF, an)
     jinecf(an : NMAlgebraicNumber) == junfunc(INECF, an)
-    jinecf(fi : Fraction(Integer)) ==
-      jlref(concat([INECF,"(QQ(", string(numer(fi)), "//", string(denom(fi)), "))"]))
+    jinecf(fi : Fraction(Integer)) == coerce(fi)
     jinecf(r : Fraction Integer, i : Fraction Integer) ==
-      jlref(concat([INECF,"(QQ(", string(numer(r)), "//", string(denom(r)), ")",
-        "+onei(",INECF,")*", "QQ(", string(numer(i)), "//", string(denom(i)), "))"]))
+      jlref(concat([INECF, "(QQ(", string(numer(r)), "//", string(denom(r)), ")",
+        "+onei(", INECF, ")*", "QQ(", string(numer(i)), "//", string(denom(i)), "))"]))
     jinecf(nfi : NMFraction(NMInteger)) == junfunc(INECF, nfi)
     jinecf(r : NMFraction(NMInteger), i : NMFraction(NMInteger)) ==
-      jlref(concat([INECFP, getind(r),"+onei(", INECF,")*", getind(i), ")"]))
+      jlref(concat([INECFP, getind(r), "+onei(", INECF, ")*", getind(i), ")"]))
     coerce(i : %) : OutputForm == message(string(i))
 
 )abbrev domain NECF NMExactCalciumField
@@ -1684,390 +1669,106 @@ InnerNMExactCalciumField(Options : JLObjDict) : Exports ==
 ++  arithmetic using the Nemo Julia package.
 ++ References: \url{https://flintlib.org/}; \url{https://nemocas.github.io/Nemo.jl/stable/}
 NMExactCalciumField() : Exports == Implementation where
-  JI64      ==> JLInt64
-  PI        ==> PositiveInteger
-  NNI       ==> NonNegativeInteger
-  JF64      ==> JLFloat64
   getind(a) ==> concat(["getindex(refs,", string(jlId(a)), ")"])
   junfunc(func, a) ==> make_jlref_wcall1(func, a)$Lisp
-  jbinfunc(func,a,b) ==> make_jlref_wcall2(func, a, b)$Lisp
-  junbfunc(bfunc, a) ==> jl_call1_bool_wrapped_index(bfunc, jlId(a))$Lisp
-  jbinbfunc(op,a,b) ==>
-    jl_call2_bool_wrapped_index(op, jlId(a), jlId(b))$Lisp
-  Exports ==> Join(NMField, OrderedSet, RadicalCategory,
-            ComplexCategory(%), TranscendentalFunctionCategory) with
-    real? : % -> Boolean
-    ++ real?(z) checks whether or not z is a real number.
-    integer? : % -> Boolean
-    ++ integer?(z) checks whether or not z is an integer.
-    algebraic? : % -> Boolean
-    ++ algebraic?(x) checks whether or not x is algebraic.
-    imaginary? : % -> Boolean
-    ++ imaginary?(x) checks whether or not x is imaginary.
-    rational? : % -> Boolean
-    ++ rational?(x) checks whether or not x is a rational number.
-    number? : % -> Boolean
-    ++ number?(x) checks whether or not x is a number, i.e.
-    ++ not an infinity or an undefined value.
-    unknown? : % -> Boolean
-    ++ unknown?(x) checks whether or not x is unknown.
-    undefined? : % -> Boolean
-    ++ undefined?(x) checks whether or not x is undefined.
-    infinity? : % -> Boolean
-    ++ infinity?(x) checks whether or not x is an infinity.
-    signedInfinity? : % -> Boolean
-    ++ signedInfinity?(x) checks whether or not x is a signed infinity.
-    unsignedInfinity? : % -> Boolean
-    ++ unsignedInfinity?(x) checks whether or not x is an unsigned infinity.
-    exp : () -> %
-    ++ exp() returns ℯ (exp(1)).
-    exp1 : () -> %
-    ++ exp1() returns ℯ (exp(1)).
-    eulerGamma : () -> %
-    ++ eulerGamma() returns the Euler's constant gamma (γ).
-    pi : () -> %
-    ++ pi() returns π.
-    infinity : () -> %
-    ++ infinity() returns unsigned infinity.
-    positiveInfinity : () -> %
-    ++ positiveInfinity() returns positive infinity.
-    negativeInfinity : () -> %
-    ++ negativeInfinity() returns negative infinity.
-    infinity : % -> %
-    ++ infinity(x) returns signed infinity depending on x sign.
-    unknown : () -> %
-    ++ unknown() returns the unknown special value.
-    undefined : () -> %
-    ++ undefined() returns the undefined special value.
-    conjugate : (%, JLSymbol) -> %
-    ++ conjugate(x, repr) returns conjugate(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it),
-    ++ :deep (recursively),
-    ++ :shallow (a new extension, ā, is used if there is no express simplification).
-    abs : % -> %
-    ++ abs(x) returns the absolute value of x.
-    abs2 : % -> %
-    ++ abs2(x) returns the square of the absolute value of x.
-    sign : % -> %
-    ++ sign(x) returns sign of x.
-    csign : % -> %
-    ++ csign(x) is an extension of the real sign function, x/sqrt(x^2) unless x is 0
-    ++ (0 in this case).
-    floor : % -> %
-    ++ floor(z) returns the largest integer below or equal to z.
-    ceiling : % -> %
-    ++ ceiling(z) returns the smallest integer above or equal to z.
-    pow : (%, Integer, JLSymbol) -> %
-    ++ pow(x, i, repr) x raised to power i using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :arithmetic
-    ++ See the Nemo documentation for more information.
-    sin : (%, JLSymbol) -> %
-    ++ sin(x, repr) returns sin(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :exponential
-    ++ :tangent
-    ++ :direct
-    cos : (%, JLSymbol) -> %
-    ++ cos(x, repr) returns cos(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :exponential
-    ++ :tangent
-    ++ :direct or :sine_cosine
-    tan : (%, JLSymbol) -> %
-    ++ tan(x, repr) returns tan(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :exponential
-    ++ :direct or :tangent
-    ++ :sine_cosine
-    atan : (%, JLSymbol) -> %
-    ++ atan(x, repr) returns atan(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :logarithm
-    ++ :direct or :arctangent
-    asin : (%, JLSymbol) -> %
-    ++ asin(x, repr) returns asin(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :logarithm
-    ++ :direct
-    acos : (%, JLSymbol) -> %
-    ++ acos(x,repr) returns acos(x) using one of the repr representations:
-    ++ :default (since 'default' is a FriCAS keyword use jsym(String) to coerce it)
-    ++ :logarithm
-    ++ :direct
-
-    Gamma : % -> %
-    ++ Gamma(x) is the Euler Gamma function evaluated at x.
-    erf : % -> %
-    ++ erf(x) is the error function evaluated at x.
-    erfi : % -> %
-    ++ erfi(x) is the imaginary error function evaluated at x.
-    erfc : % -> %
-    ++ erfc(x) is the complementary error function evaluated at x.
-    complexNormalForm : % -> %
-    ++ complexNormalForm(x) returns x rewritten using standard transformations.
-    ++ See the Nemo.jl documentation for more information.
-    random : (Integer, Integer) -> %
-    ++ random(depth, bits) returns a random number with size of
-    ++ coefficients up to bits. If depth is nonzero, apply a random arithmetic
-    ++ operation/function to operands produced using recursive calls
-    ++ with depth - 1.
-    random : (Integer, Integer, JLSymbol) -> %
-    ++ random(depth, bits, type) returns a random number with size of
-    ++ coefficients up to bits. If depth is nonzero, apply a random arithmetic
-    ++ operation/function to operands produced using recursive calls
-    ++ with depth - 1. depth is not used for rationals. type can be one of:
-    ++ :rational (returns a rational)
-    ++ :null (returns value with default settings)
-    ++ :special (returns a special value of a number - can
-    ++ throw an error if it isn't a number).
-
-    "*" : (%, Integer) -> %
-    ++ x*n is the product of x by the integer n.
-    "/" : (Integer, %) -> %
-    ++ i/x is the division of an integer by x.
-    "/" : (%, Integer) -> %
-    ++ x/i is the division by an integer.
-    jlOptions : % -> JLObjDict
-    ++ jlOptions(x) returns the options used during computations.
-    retractIfCan : % -> Union(NMInteger, "failed")
-    ++ retractIfCan(z) retracts if possible z to a Integer.
-    retractIfCan : % -> Union(NMFraction(NMInteger), "failed")
-    ++ retractIfCan(z) retracts if possible z to a NMFraction(NMInteger).
+  Exports ==> Join(ComplexCategory(%), NMExactCalciumFieldCategory()) with
     retractIfCan : % -> Union(NMAlgebraicNumber, "failed")
-    ++ retractIfCan(z) retracts if possible z to a NMAlgebraicNumber.
-    retractIfCan : % -> Union(NMRealBall,"failed")
-    ++ retractIfCan(x) retracts x.
-    retract : % -> NMComplexBall
-    ++ retract(x) retracts x.
-    coerce : Fraction(Integer) -> %
-    ++ coerce(q) coerces q. Convenience function.
-    coerce : NMFraction(NMInteger) -> %
-    ++ coerce(q) coerces q. Convenience function.
-    coerce : NMAlgebraicNumber -> %
-    ++ coerce(qbar) coerces qbar. Convenience function.
-    coerce : PositiveInteger -> %
-    ++ coerce(pi) coerces pi. Convenience function.
-    coerce : Complex(Integer) -> % -- for %i operations
-    ++ coerce(z) coerces z. Convenience function.
+    ++ retractIfCan(z) retracts z to a NMAlgebraicNumber if possible.
     jnecf : NMAlgebraicNumber -> %
     ++ jnecf(qbar) coerces qbar to a Nemo exact real or complex number.
     jnecf : Fraction(Integer) -> %
     ++ jnecf(fi) coerces fi to a Nemo real exact number.
     jnecf : (Fraction(Integer), Fraction(Integer)) -> %
-    ++ jnecf(real,cplx) coerces real and cplx to a Nemo exact complex number
-    ++ where real is the real part and cplx the complex part.
+    ++ jnecf(real,cplx) coerces real and cplx to a Nemo exact complex number.
     jnecf : NMFraction(NMInteger) -> %
     ++ jnecf(nr) coerces nr to a Nemo exact real number.
     jnecf : (NMFraction(NMInteger), NMFraction(NMInteger)) -> %
-    ++ jnecf(real,cplx) coerces real and cplx to a Nemo exact
-    ++ where real is the real part and cplx the complex part.
+    ++ jnecf(real,cplx) coerces real and cplx to a Nemo exact complex number.
   Implementation ==> add
     import from JLUtilityFunctions
     import from JLStringUtilities
     import from String
+    jbinfunc(func, a, b) ==> make_jlref_wcall2(func, a, b)$Lisp
+    junbfunc(bfunc, a) ==> jl_call1_bool_wrapped_index(bfunc, jlId(a))$Lisp
+    jbinbfunc(op, a, b) ==>
+      jl_call2_bool_wrapped_index(op, jlId(a), jlId(b))$Lisp
     jlInitialize(true)
 
     NECF := "NECF"
     jlEvalString("NECF=CalciumField(extended=true)")
     NECFP := "NECF("
 
-    jlOptions(x) == jlref(concat ["options(",NECF,")"])$JLObjDict
-
+    jlOptions(x) == jlref(concat(["options(", NECF, ")"]))$JLObjDict
     jlNMRing() == NECF
-    jlObject() == jlEvalString(concat(["string(", NECF,")"]))@String
-    0    == jlref(concat ["zero(", NECF,")"])
-    1    == jlref(concat ["one(", NECF,")"])
-    -- Why this redundancy here? Cf. jnemo.input checks
-    -- TODO (and check other inner domains - jnball)
-    x = y == jbinbfunc("==",x,y)
-    x ~= y == jbinbfunc("!=",x,y)
-    imaginary() == jlref(concat ["onei(", NECF,")"])
-    real(x) == junfunc("real", x)
-    imag(x) == junfunc("imag", x)
-    pi() == jlref(concat ["const_pi(",NECF,")"])
-    exp1() == jlref(concat ["exp(",NECF,"(1))"])
-    exp() == jlref(concat ["exp(",NECF,"(1))"])
-    eulerGamma() == jlref(concat ["const_euler(",NECF,")"])
-    infinity() == jlref(concat ["unsigned_infinity(", NECF,")"])
-    infinity(x) == junfunc("infinity", x)
-    positiveInfinity() == jlref(concat ["infinity(", NECF,")"])
-    negativeInfinity() == - jlref(concat ["infinity(", NECF,")"])
-    undefined() == jlref(concat ["undefined(", NECF,")"])
-    unknown() == jlref(concat ["unknown(", NECF,")"])
-
-    integer? x == junbfunc("isinteger",x)
-    rational? x == junbfunc("is_rational",x)
-    algebraic? x == junbfunc("is_algebraic",x)
-    real? x == junbfunc("isreal",x)
-    imaginary? x == junbfunc("is_imaginary",x)
-    number? x == junbfunc("is_number",x)
-    undefined? x == junbfunc("is_undefined",x)
-    unknown? x == junbfunc("is_unknown",x)
-    infinity? x == junbfunc("isinf",x)
-    unsignedInfinity? x == junbfunc("is_uinf",x)
-    signedInfinity? x == junbfunc("is_signed_inf",x)
-
-    x < y  == jbinbfunc("<",x,y)
-    x > y  == jbinbfunc(">",x,y)
-    x >= y == jbinbfunc(">=",x,y)
-    x <= y == jbinbfunc("<=",x,y)
-    smaller?(x, y)  == jbinbfunc("<",x,y)
-    sign x == junfunc("sign",x)
-    csign x == junfunc("csgn",x)
-    abs x == junfunc("abs",x)
-    abs2 x == junfunc("abs2",x)
-    argument x == junfunc("angle",x)
-    conjugate(x) == junfunc("conj",x)
-    conjugate(x,repr) ==
-      jlref(concat ["conj(",getind(x), ",form=", string(repr),")"])
-    floor x == junfunc("floor",x)
-    ceiling x == junfunc("ceil",x)
-
+    jlObject() == jlEvalString(concat(["string(", NECF, ")"]))@String
+    0 == jlref(concat(["zero(", NECF, ")"]))
+    1 == jlref(concat(["one(", NECF, ")"]))
+    x = y == jbinbfunc("==", x, y)
+    x ~= y == jbinbfunc("!=", x, y)
     zero?(x) == junbfunc("iszero", x)
     one?(x) == junbfunc("isone", x)
     x + y == jbinfunc("+", x, y)
     x - y == jbinfunc("-", x, y)
-    - x   == junfunc("-", x)
+    - x == junfunc("-", x)
     x : % * y : % == jbinfunc("*", x, y)
-    x : NMInteger * y : % == jbinfunc("*", x, y)
-    x : Integer * y : % == jlref(concat([string(x), "*", getind(y)]))
-    x : PositiveInteger * y : % == jlref(concat([string(x), "*", getind(y)]))
-    x : NonNegativeInteger * y : % == jlref(concat([string(x), "*", getind(y)]))
-    x ^ y : PositiveInteger == jlref(concat [getind(x), "^", string(y)])
-    x ^ y : NonNegativeInteger == jlref(concat [getind(x), "^", string(y)])
     x : % / y : % == jbinfunc("//", x, y)
-    x : % ^ y : % == jbinfunc("^", x, y)
-    x : % * y : Integer == jlref(concat([getind(x), "*", string(y)]))
-    x : % * y : Fraction(Integer) ==
-      jlref(concat [getind(x), "*(",
-        string(numer(y)),"//", string(denom(y)), ")"])
-    x : Integer / y : % == jlref(concat([string(x), "//", getind(y)]))
-    x : % / y : Integer == jlref(concat([getind(x), "//", string(y)]))
-
-    x ^ y : Integer ==
-      jlref(concat [getind(x),"^" string(y)])
-    x ^ y : Fraction(Integer) ==
-      jlref(concat [getind(x), "^(",
-        string(numer(y)),"//", string(denom(y)), ")"])
-    pow(x, i, repr) ==
-      jlref(concat ["pow(", getind(x),",", string(i),
-        ",form=", string(repr),")"])
-
-    -- x quo y == jbinfunc("div", x, y)
-    x quo y == jbinfunc("÷", x, y)
-    x rem y ==
-      zero? y => error "rem$NECF: Division by 0"
-      0
-
-    sqrt(x)  == junfunc("√",x)
-    exp(x)   == junfunc("exp",x)
-    log(x)   == junfunc("log",x)
-    recip(x) ==
-      zero? x => "failed"
-      junfunc("inv",x) pretend %
-
-    sin(x)  == junfunc("sin",x)
-    sin(x,repr)  == jlref(concat ["sin(",getind(x), ",form=", string(repr),")"])
-    cos(x)  == junfunc("cos",x)
-    cos(x,repr)  == jlref(concat ["cos(",getind(x), ",form=", string(repr),")"])
-    tan(x)  == junfunc("tan",x)
-    tan(x,repr)  == jlref(concat ["tan(",getind(x), ",form=", string(repr),")"])
-
-    cot x == cos x * csc x
-    csc x ==
-      (a := recip(sin x)) case "failed" => error "csc: no reciprocal"
-      a@%
-    sec x ==
-      (a := recip(cos x)) case "failed" => error "sec: no reciprocal"
-      a@%
-
-    asin(x)  == junfunc("asin",x)
-    asin(x,repr)  == jlref(concat ["asin(",getind(x), ",form=", string(repr),")"])
-    acos(x)  == junfunc("acos",x)
-    acos(x,repr)  == jlref(concat ["acos(",getind(x), ",form=", string(repr),")"])
-    atan(x)  == junfunc("atan",x)
-    atan(x,repr)  == jlref(concat ["atan(",getind(x), ",form=", string(repr),")"])
-
-    sinh x : % ==
-      e := exp x
-      (e - recip(e)::%) * recip(2::%)::%
-    cosh x ==
-      e := exp x
-      (e + recip(e)::%) * recip(2::%)::%
-    tanh x == sinh x * sech x
-    csch x ==
-      (a := recip(sinh x)) case "failed" => error "csch: no reciprocal"
-      a@%
-    sech x ==
-      (a := recip(cosh x)) case "failed" => error "sech: no reciprocal"
-      a@%
-    coth x == cosh x * csch x
-
-    asinh x == log(x + sqrt(x^2 + 1))
-    acosh x == 2*log(sqrt((x+1)/2) + sqrt((x-1)/2))
-    atanh x == (log(1+x)-log(1-x))/2
-    acsch x ==
-      (a := recip x) case "failed" => error "acsch: no reciprocal"
-      asinh(a@%)
-    asech x ==
-      (a := recip x) case "failed" => error "asech: no reciprocal"
-      acosh(a@%)
-    acoth x ==
-      (a := recip x) case "failed" => error "acoth: no reciprocal"
-      atanh(a@%)
-
-    -- TODO: improve
-    Gamma(x) == jlref(concat(["Nemo.gamma(", getind(x),")"]))
-    erf(x)   == jlref(concat(["Nemo.erf(", getind(x),")"]))
-    erfi(x)  == jlref(concat(["Nemo.erfi(", getind(x),")"]))
-    erfc(x)  == jlref(concat(["Nemo.erfc(", getind(x),")"]))
-
-    complexNormalForm(x) == junfunc("complex_normal_form", x)
-
+    x : Integer * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
+    x : PositiveInteger * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
+    x : NonNegativeInteger * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
+    x : % * y : Integer == make_jlref_wcall2_integer("*", x, y)$Lisp
+    x : % ^ y : PositiveInteger == make_jlref_wcall2_integer("^", x, y)$Lisp
+    x : % ^ y : NonNegativeInteger == make_jlref_wcall2_integer("^", x, y)$Lisp
+    x : % ^ y : Integer == make_jlref_wcall2_integer("^", x, y)$Lisp
+    sin(x) == junfunc("sin", x)
+    cos(x) == junfunc("cos", x)
+    tan(x) == junfunc("tan", x)
+    asin(x) == junfunc("asin", x)
+    acos(x) == junfunc("acos", x)
+    atan(x) == junfunc("atan", x)
+    real(x) == junfunc("real", x)
+    imag(x) == junfunc("imag", x)
+    conjugate(x) == junfunc("conj", x)
+    argument(x) == junfunc("angle", x)
+    abs(x) == junfunc("abs", x)
+    sqrt(x) == junfunc("√", x)
+    exp(x) == junfunc("exp", x)
+    log(x) == junfunc("log", x)
+    imaginary() == jlref(concat(["onei(", NECF, ")"]))
+    pi() == jlref(concat(["const_pi(", NECF, ")"]))
+    exp1() == jlref(concat(["exp(", NECF, "(1))"]))
+    exp() == jlref(concat(["exp(", NECF, "(1))"]))
+    eulerGamma() == jlref(concat(["const_euler(", NECF, ")"]))
+    infinity() == jlref(concat(["unsigned_infinity(", NECF, ")"]))
+    positiveInfinity() == jlref(concat(["infinity(", NECF, ")"]))
+    negativeInfinity() == - jlref(concat(["infinity(", NECF, ")"]))
+    undefined() == jlref(concat(["undefined(", NECF, ")"]))
+    unknown() == jlref(concat(["unknown(", NECF, ")"]))
     random(depth, bits) ==
-      jlref(concat ["rand(",NECF,",depth=", string(depth), ",bits=", string(bits),")"])
+      jlref(concat(["rand(", NECF, ",depth=", string(depth), ",bits=", string(bits), ")"]))
     random(depth, bits, type) ==
-      jlref(concat ["rand(",NECF,",depth=", string(depth), ",bits=",
-        string(bits),",randtype=", string(type), ")"])
-
-    retractIfCan(x : %) : Union(NMInteger, "failed") ==
-      integer?(x) =>
-        jlref(concat ["ZZ(", getind(x),")"])$NMInteger
-      "failed"
-    retractIfCan(x : %) : Union(NMFraction(NMInteger), "failed") ==
-      rational?(x) =>
-        jlref(concat ["QQ(", getind(x),")"])$NMFraction(NMInteger)
-      "failed"
+      jlref(concat(["rand(", NECF, ",depth=", string(depth), ",bits=",
+        string(bits), ",randtype=", string(type), ")"]))
     retractIfCan(x : %) : Union(NMAlgebraicNumber, "failed") ==
-      algebraic?(x) =>
-        jlref(concat ["QQBar(", getind(x),")"])$NMAlgebraicNumber
+      algebraic?(x) => jlref(concat(["QQBar(", getind(x), ")"]))$NMAlgebraicNumber
       "failed"
-    retractIfCan(x) : Union(NMRealBall, "failed") ==
-      real?(x) =>
-        junfunc(jlNMRing()$NMRealBall(), x) pretend NMRealBall
-      "failed"
-    retract(x) : NMComplexBall ==
-      junfunc(jlNMRing()$NMComplexBall(), x)
     complex(r, i) ==
-      jlref(concat([NECFP, getind(r),"+onei(",NECF,")*", getind(i), ")"]))
-    coerce(i : Integer) == jlref(concat([NECFP, string(i),")"]))
+      jlref(concat([NECFP, getind(r), "+onei(", NECF, ")*", getind(i), ")"]))
+    coerce(i : Integer) == jlref(concat([NECFP, string(i), ")"]))
     coerce(z : Complex(Integer)) ==
-      jlref(concat([NECFP, string(real(z)),"+im*", string(imag(z)), ")"]))
-    coerce(i : PositiveInteger) == jlref(concat([NECFP, string(i),")"]))
+      jlref(concat([NECFP, string(real(z)), "+im*", string(imag(z)), ")"]))
+    coerce(i : PositiveInteger) == jlref(concat([NECFP, string(i), ")"]))
     coerce(fi : Fraction(Integer)) ==
-      jlref(concat([NECF,"(QQ(", string(numer(fi)), "//", string(denom(fi)), "))"]))
+      jlref(concat([NECF, "(QQ(", string(numer(fi)), "//", string(denom(fi)), "))"]))
     coerce(nfi : NMFraction(NMInteger)) == junfunc(NECF, nfi)
     coerce(an : NMAlgebraicNumber) == junfunc(NECF, an)
     jnecf(an : NMAlgebraicNumber) == junfunc(NECF, an)
-    jnecf(fi : Fraction(Integer)) ==
-      jlref(concat([NECF,"(QQ(", string(numer(fi)), "//", string(denom(fi)), "))"]))
+    jnecf(fi : Fraction(Integer)) == coerce(fi)
     jnecf(r : Fraction Integer, i : Fraction Integer) ==
-      jlref(concat([NECF,"(QQ(", string(numer(r)), "//", string(denom(r)), ")",
-        "+onei(",NECF,")*", "QQ(", string(numer(i)), "//", string(denom(i)), "))"]))
+      jlref(concat([NECF, "(QQ(", string(numer(r)), "//", string(denom(r)), ")",
+        "+onei(", NECF, ")*", "QQ(", string(numer(i)), "//", string(denom(i)), "))"]))
     jnecf(nfi : NMFraction(NMInteger)) == junfunc(NECF, nfi)
     jnecf(r : NMFraction(NMInteger), i : NMFraction(NMInteger)) ==
-      jlref(concat([NECFP, getind(r),"+onei(", NECF,")*", getind(i), ")"]))
+      jlref(concat([NECFP, getind(r), "+onei(", NECF, ")*", getind(i), ")"]))
     coerce(i : %) : OutputForm == message(string(i))
 
 )abbrev domain NFRAC NMFraction
@@ -2158,13 +1859,13 @@ NMFraction(R : Join(NMCommutativeRing, IntegralDomain)) :
     a : % * b : % == jbinfunc("*",a,b)
     x : % * y : NMInteger == jbinfunc("*", x, y)
     x : NMInteger * y : % == jbinfunc("*", x, y)
-    a : % * b : Integer == jlref(concat [getind(a), "*" , string(b)])
-    a : Integer * b : % == jlref(concat [string(a), "*" , getind(b)])
+    a : % * b : Integer == make_jlref_wcall2_integer("*", a, b)$Lisp
+    a : Integer * b : % == make_jlref_integer_wcall2("*", a, b)$Lisp
     a : R / b : R == jbinfunc("//",a,b)
     a : R / b : % == jbinfunc("//",a,b)
     a : % / b : % == jbinfunc("//",a,b)
-    x ^ y : NNI == jlref(concat [getind(x), "^", string(y)])
-    x ^ y : Integer == jlref(concat [getind(x), "^", string(y)])
+    x ^ y : NNI == make_jlref_wcall2_integer("^", x, y)$Lisp
+    x ^ y : Integer == make_jlref_wcall2_integer("^", x, y)$Lisp
     inv(q) == junfunc("inv",q)
     recip(x) ==
       zero?(x) => "failed"
@@ -2212,12 +1913,11 @@ NMFraction(R : Join(NMCommutativeRing, IntegralDomain)) :
         string(high(seg)),")"]))
     random(seg1 : Segment(Integer), seg2 : Segment(Integer)) ==
       jlref(concat(["rand(",NFR,",", string(low(seg1)),":",string(high(seg1)),
-        ",", string(low(seg2)) ":",string(high(seg2)),")"]))
+        ",", string(low(seg2)), ":",string(high(seg2)),")"]))
     factorFraction(p) == factor(numer(p)) / factor(denom(p))
     coerce(x : Fraction(Integer)) ==
       jlref(concat([getind(coerce(numer(x))@R),
         "//", getind(coerce(denom x)@R)]))
-    coerce(x : R) : % == jlref(concat [NFRP, getind(x),")"])
     retractIfCan(a : %) : Union(R,"failed") ==
       one?(denom(a)) => numer(a)
       "failed"
@@ -2269,7 +1969,6 @@ NMFactored(R : Join(NMRing, IntegralDomain)) :
     unit(fac) == junfunc("unit", fac)
     factor(intd : R) : % == junfunc("factor", intd)
     factorSquareFree(intd : R) : % == junfunc("factor_squarefree", intd)
-    unit(fr) == junfunc("unit",fr)
 
     -- TODO: not as an integer factorization (OutputForm)
     mkFF : (R, List FFE) -> Record(unt : R, fct : List FFE)
@@ -2286,11 +1985,11 @@ NMFactored(R : Join(NMRing, IntegralDomain)) :
           make_jlref_wcall1("collect", fr)$Lisp
       sz := jl_length_wrapped_index(jlId(coll))$Lisp
       sz = 0 => mkFF(junfunc("unit", fr), ret) pretend Factored(R)
-      for i in 1..sz repeat
+      for i in sz..1 by -1 repeat
         pair : JLObject := make_jlref_wgetindex_int64(coll, i)$Lisp
         c : R := make_jlref_wcall1("first", pair)$Lisp
         e : NNI := jl_call1_int64_wrapped_index("last", jlId(pair))$Lisp
-        ret := concat(ret, ["prime", c, e]$FFE)
+        ret := cons(["prime", c, e]$FFE, ret)
       mkFF(junfunc("unit", fr), ret) pretend Factored(R)
 
     factorSquareFree(intd : R) : Factored(R) ==
@@ -2305,11 +2004,11 @@ NMFactored(R : Join(NMRing, IntegralDomain)) :
           make_jlref_wcall1("collect", fr)$Lisp
       sz := jl_length_wrapped_index(jlId(coll))$Lisp
       sz = 0 => mkFF(junfunc("unit", fr), ret) pretend Factored(R)
-      for i in 1..sz repeat
+      for i in sz..1 by -1 repeat
         pair : JLObject := make_jlref_wgetindex_int64(coll, i)$Lisp
         c : R := make_jlref_wcall1("first", pair)$Lisp
         e : NNI := jl_call1_int64_wrapped_index("last", jlId(pair))$Lisp
-        ret := concat(ret, ["sqfr", c, e]$FFE)
+        ret := cons(["sqfr", c, e]$FFE, ret)
       mkFF(junfunc("unit", fr), ret) pretend Factored(R)
     coerce(ob : %) : OutputForm ==
       message jlRegexReplace(string(ob), reSlash, subSlash)
@@ -2395,8 +2094,8 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
     basis() == jlref(concat(["basis(", jlNMRing(), ")"]))
     norm(x) == jlref(concat(["QQ(norm(", getind(x), "))"]))
     trace(x) == jlref(concat(["QQ(tr(", getind(x), "))"]))
-    x : % * y : Integer == jlref(concat([getind(x), "*", string(y)]))
-    y : Integer * x : % == jlref(concat([string(y), "*", getind(x)]))
+    x : % * y : Integer == make_jlref_wcall2_integer("*", x, y)$Lisp
+    y : Integer * x : % == make_jlref_integer_wcall2("*", y, x)$Lisp
     x : % * y : NMInteger == jbinfunc("*", x, y)
     y : NMInteger * x : % == jbinfunc("*", y, x)
     x : % * y : NMFraction(NMInteger) == jbinfunc("*", x, y)
@@ -2412,8 +2111,7 @@ NMNumberFieldCategory() : Category == Join(NMField, CharacteristicZero) with
     coerce(q : Fraction(Integer)) ==
       jlref(concat([jlNMRing(), "(", string(numer(q)), "//", string(denom(q)), ")"]))
     coerce(x : %) : OutputForm ==
-      str : String := jlEvalString(concat(["replace(raw_"",
-        string(x), "_",", jlString("//"),"=>" , jlString("/"), ")"]))
+      str : String := jlRegexReplace(string(x), reSlash, subSlash)
       nprint => message str
       (ret := strToFPoly(str)) case "failed" => message str
       coerce(ret)
@@ -2435,7 +2133,7 @@ NMNumberField(R : NMField, P : Join(NMUnivariatePolynomialCategory(R), GcdDomain
     import from String
     jlInitialize(true)
 
-    NFD := concat(["NNF", string(jlApply("hash", poly)), string(s)])
+    NFD := concat(["NNF", string(jlApply("hash", poly)), "__", string(s)])
     jlEvalString(concat([NFD, "=number_field(", getind(poly), ",_"", string(s), "_")"]))@Void
     NFRING := concat(NFD, "[1]")
     jlNMRing() == NFRING
@@ -2457,7 +2155,7 @@ NMCyclotomicField(n : PositiveInteger, s : Symbol) : Exports == Implementation w
     import from String
     jlInitialize(true)
 
-    CYCFD := concat(["NCYCF", string(n), string(s)])
+    CYCFD := concat(["NCYCF", string(n), "__", string(s)])
     jlEvalString(concat([CYCFD, "=cyclotomic_field(", string(n), ",_"", string(s), "_")"]))@Void
     CYCFRING := concat(CYCFD, "[1]")
     jlNMRing() == CYCFRING
@@ -2479,7 +2177,7 @@ NMCyclotomicRealSubfield(n : PositiveInteger, s : Symbol) : Exports == Implement
     import from String
     jlInitialize(true)
 
-    CYCRSFD := concat(["NCYCRSF", string(n), string(s)])
+    CYCRSFD := concat(["NCYCRSF", string(n), "__", string(s)])
     jlEvalString(concat([CYCRSFD, "=cyclotomic_real_subfield(", string(n), ",_"", string(s), "_")"]))@Void
     CYCRSFRING := concat(CYCRSFD, "[1]")
     jlNMRing() == CYCRSFRING
@@ -2563,8 +2261,8 @@ NMRationalFunctionField(R : NMField, x : Symbol) : Exports == Implementation whe
     characteristic() == characteristic()$R
     generator() == jlref(concat([RFF, "[2]"]))
     differentiate(f) == junfunc("derivative", f)
-    f : % * i : Integer == jlref(concat([getind(f), "*", string(i)]))
-    i : Integer * f : % == jlref(concat([string(i), "*", getind(f)]))
+    f : % * i : Integer == make_jlref_wcall2_integer("*", f, i)$Lisp
+    i : Integer * f : % == make_jlref_integer_wcall2("*", i, f)$Lisp
     f : % * r : R == jbinfunc("*", f, r)
     r : R * f : % == jbinfunc("*", r, f)
     f : % / g : % == jbinfunc("/", f, g)
@@ -2646,7 +2344,10 @@ NMMultivariateRationalFunctionField(R : NMField, VarSet : List Symbol) :
     tmp : SExpression := devaluate(R)$Lisp
     lvars := map(v +-> string(v), VarSet)$ListFunctions2(Symbol, String)
     jvars := first lines formatExpression(lvars::OutputForm)$Format1D
-    MRFF := jlRegexReplace(concat(["NMRFF", FORMAT(false, "~a", tmp)$Lisp, concat(lvars)]),
+    varKey : String := ""
+    for vn in lvars repeat
+      varKey := concat([varKey, "__", vn])
+    MRFF := jlRegexReplace(concat(["NMRFF", FORMAT(false, "~a", tmp)$Lisp, varKey]),
       jlRegex("[(|)|\s]"), jlSubstitute(""))
     tuple : Boolean := jbinbfunc("isa", jobject(jlNMRing()$R)$JLObject,
       jobject("Tuple")$JLObject)
@@ -2664,8 +2365,8 @@ NMMultivariateRationalFunctionField(R : NMField, VarSet : List Symbol) :
     gens() == jlref(concat([MRFF, "[2]"]))
     differentiate(f : %, v : OVL) : % ==
       jlref(concat(["derivative(", getind(f), ",numerator(", getind(v::%), "))"]))
-    f : % * i : Integer == jlref(concat([getind(f), "*", string(i)]))
-    i : Integer * f : % == jlref(concat([string(i), "*", getind(f)]))
+    f : % * i : Integer == make_jlref_wcall2_integer("*", f, i)$Lisp
+    i : Integer * f : % == make_jlref_integer_wcall2("*", i, f)$Lisp
     f : % * r : R == jbinfunc("*", f, r)
     r : R * f : % == jbinfunc("*", r, f)
     f : % / g : % == jbinfunc("/", f, g)
@@ -2758,7 +2459,7 @@ NMFunctionField(R : NMField, P : NMUnivariatePolynomialCategory(R),
       oldnp
 
     PRingName := jlRegexReplace(jlNMRing()$P, jlRegex("[\[|\]|\s]"), jlSubstitute(""))
-    FFD := jlRegexReplace(concat(["NFUNFLD", PRingName, string(jlApply("hash", poly)), string(s)]),
+    FFD := jlRegexReplace(concat(["NFUNFLD", PRingName, string(jlApply("hash", poly)), "__", string(s)]),
       jlRegex("[(|)|\s]"), jlSubstitute(""))
     jlEvalString(concat([FFD, "=function_field(", getind(poly), ",_"", string(s), "_")"]))@Void
     FFRING := concat(FFD, "[1]")
@@ -2773,8 +2474,8 @@ NMFunctionField(R : NMField, P : NMUnivariatePolynomialCategory(R),
     definingPolynomial() == poly
     norm(x) == junfunc("norm", x)
     trace(x) == junfunc("tr", x)
-    x : % * y : Integer == jlref(concat([getind(x), "*", string(y)]))
-    y : Integer * x : % == jlref(concat([string(y), "*", getind(x)]))
+    x : % * y : Integer == make_jlref_wcall2_integer("*", x, y)$Lisp
+    y : Integer * x : % == make_jlref_integer_wcall2("*", y, x)$Lisp
     x : % * y : NMInteger == jbinfunc("*", x, y)
     y : NMInteger * x : % == jbinfunc("*", y, x)
     x : % * y : R == jbinfunc("*", x, y)
@@ -2874,8 +2575,8 @@ NMFactoredFractionField(R : Join(NMCommutativeRing, IntegralDomain)) :
     a : R / b : R == jlref(concat([FFR, "(", getind(a), ")/", FFR, "(", getind(b), ")"]))
     r : R / x : % == jlref(concat([FFR, "(", getind(r), ")/", getind(x)]))
     x : % / y : % == jbinfunc("/", x, y)
-    x : % * i : Integer == jlref(concat([getind(x), "*", string(i)]))
-    i : Integer * x : % == jlref(concat([string(i), "*", getind(x)]))
+    x : % * i : Integer == make_jlref_wcall2_integer("*", x, i)$Lisp
+    i : Integer * x : % == make_jlref_integer_wcall2("*", i, x)$Lisp
     inv(x) == junfunc("inv", x)
     recip(x) ==
       zero?(x) => "failed"
@@ -2963,8 +2664,8 @@ NMTotalRingOfFractions(R : NMCommutativeRing) : Exports == Implementation where
     denom(x) == junfunc("denominator", x)
     a : R / b : R == jlref(concat([TFR, "(", getind(a), ",", getind(b), ")"]))
     x : % / y : % == jbinfunc("*", x, junfunc("inv", y))
-    x : % * i : Integer == jlref(concat([getind(x), "*", string(i)]))
-    i : Integer * x : % == jlref(concat([string(i), "*", getind(x)]))
+    x : % * i : Integer == make_jlref_wcall2_integer("*", x, i)$Lisp
+    i : Integer * x : % == make_jlref_integer_wcall2("*", i, x)$Lisp
     inv(x) == junfunc("inv", x)
     recip(x) ==
       ret : JLObjTuple := jlref(concat(["divides(one(", TFR, "),", getind(x), ")"]))

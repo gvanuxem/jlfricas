@@ -554,6 +554,7 @@
   (|NMField| . NFIELD)
   (|NMBallFieldCategory| . NBALLC)
   (|NMComplexBallCategory| . NCBALLC)
+  (|NMExactCalciumFieldCategory| . NECFC)
   (|NMGeneralizedPolynomialCategory| . NGPCAT)
   (|NMNumberFieldCategory| . NNFCAT)
   (|NMRealBallCategory| . NRBALLC)
