@@ -104,8 +104,8 @@ JLObjFloat32() : Exports == Implementation where
     import from JLUtilityFunctions
     jlInitialize(true)
 
-    0 == jlref("0.0")
-    1 == jlref("1.0")
+    0 == jlref("0.0f0")
+    1 == jlref("1.0f0")
     jnan32() == jlref("NaN32")
     jinf32() == jlref("Inf32")
     x < y  == jbinbfunc("<",x,y)
@@ -113,16 +113,16 @@ JLObjFloat32() : Exports == Implementation where
     x >= y == jbinbfunc(">=",x,y)
     x <= y == jbinbfunc("<=",x,y)
     characteristic() == 0
-    x : % * a : Integer == jlref(concat [getind(x),"*",string(a)])
+    x : % * a : Integer == make_jlref_wcall2_integer("*", x, a)$Lisp
     x : Fraction(Integer) * y : % ==
-      jlref(concat ["(",string(numer x), "//" , string(denom(x)) ")*", getind(y)])
+      jlref(concat ["(",string(numer x), "//" , string(denom(x)), ")*", getind(y)])
     x : % * y : Fraction(Integer) ==
       jlref(concat [getind(x), "*(", string(numer(y)),"//", string(denom(y)), ")"])
     x : % ^ y : Fraction(Integer) ==
       jlref(concat [getind(x), "^(", string(numer(y)),"//", string(denom(y)), ")"])
     x : % / y : % == jbinfunc("/",x,y)
-    x : % / i : Integer == jlref(concat [getind(x) , "/", string(i)])
-    i : Integer / x : % == jlref(concat [string(i), "/", getind(x)])
+    x : % / i : Integer == make_jlref_wcall2_integer("/", x, i)$Lisp
+    i : Integer / x : % == make_jlref_integer_wcall2("/", i, x)$Lisp
 
     jlApprox?(x, y) == jbinbfunc("isapprox",x,y)
     jlApprox?(x, y, atol) ==
@@ -248,16 +248,16 @@ JLObjFloat64() : Exports == Implementation where
     x >= y == jbinbfunc(">=",x,y)
     x <= y == jbinbfunc("<=",x,y)
     characteristic() == 0
-    x : % * a : Integer == jlref(concat [getind(x),"*",string(a)])
+    x : % * a : Integer == make_jlref_wcall2_integer("*", x, a)$Lisp
     x : Fraction(Integer) * y : % ==
-      jlref(concat ["(",string(numer x), "//" , string(denom(x)) ")*", getind(y)])
+      jlref(concat ["(",string(numer x), "//" , string(denom(x)), ")*", getind(y)])
     x : % * y : Fraction(Integer) ==
       jlref(concat [getind(x), "*(", string(numer(y)),"//", string(denom(y)), ")"])
     x : % ^ y : Fraction(Integer) ==
       jlref(concat [getind(x), "^(", string(numer(y)),"//", string(denom(y)), ")"])
     x : % / y : % == jbinfunc("/",x,y)
-    x : % / i : Integer == jlref(concat [getind(x) , "/", string(i)])
-    i : Integer / x : % == jlref(concat [string(i), "/", getind(x)])
+    x : % / i : Integer == make_jlref_wcall2_integer("/", x, i)$Lisp
+    i : Integer / x : % == make_jlref_integer_wcall2("/", i, x)$Lisp
 
     jlApprox?(x, y) == jbinbfunc("isapprox",x,y)
     jlApprox?(x, y, atol) ==
@@ -344,17 +344,17 @@ JLObjComplexF32() : Exports == Implementation where
     import from JLUtilityFunctions
     jlInitialize(true)
 
-    0 == jlref("0.0+0im")
-    1 == jlref("1.0+0im")
+    0 == jlref("0.0f0+0.0f0im")
+    1 == jlref("1.0f0+0.0f0im")
 
-    x : % * a : Integer == jlref(concat [getind(x),"*",string(a)])
+    x : % * a : Integer == make_jlref_wcall2_integer("*", x, a)$Lisp
     x : Fraction(Integer) * y : % ==
-      jlref(concat ["(",string(numer x), "//" , string(denom(x)) ")*", getind(y)])
+      jlref(concat ["(",string(numer x), "//" , string(denom(x)), ")*", getind(y)])
     x : % * y : Fraction(Integer) ==
       jlref(concat [getind(x), "*(", string(numer(y)),"//", string(denom(y)), ")"])
     x :% / y : % == jbinfunc("/",x,y)
-    x : % / i : Integer == jlref(concat [getind(x) , "/", string(i)])
-    i : Integer / x : % == jlref(concat [string(i), "/", getind(x)])
+    x : % / i : Integer == make_jlref_wcall2_integer("/", x, i)$Lisp
+    i : Integer / x : % == make_jlref_integer_wcall2("/", i, x)$Lisp
     cis(x)   == junfunc("cis",x)
     cispi(x) == junfunc("cispi",x)
     jlApprox?(x, y) == jbinbfunc("isapprox",x,y)
@@ -388,7 +388,7 @@ JLObjComplexF64() : Exports == Implementation where
     "/" : (%, Integer) -> %
     ++ x/i is the division by an integer.
     "/" : (Integer, %) -> %
-    ++ i/x is the division of an integer by c.
+    ++ i/x is the division of an integer by x.
     jlApprox?: (%, %) -> Boolean
     ++ jlApprox?(x,y) computes inexact equality comparison
     ++ with default parameters.
@@ -422,14 +422,14 @@ JLObjComplexF64() : Exports == Implementation where
     0 == jlref("0.0+0im")
     1 == jlref("1.0+0im")
 
-    x : % * a : Integer == jlref(concat [getind(x),"*",string(a)])
+    x : % * a : Integer == make_jlref_wcall2_integer("*", x, a)$Lisp
     x : Fraction(Integer) * y : % ==
-      jlref(concat ["(",string(numer x), "//" , string(denom(x)) ")*", getind(y)])
+      jlref(concat ["(",string(numer x), "//" , string(denom(x)), ")*", getind(y)])
     x : % * y : Fraction(Integer) ==
       jlref(concat [getind(x), "*(", string(numer(y)),"//", string(denom(y)), ")"])
     x :% / y : % == jbinfunc("/",x,y)
-    x : % / i : Integer == jlref(concat [getind(x) , "/", string(i)])
-    i : Integer / x : % == jlref(concat [string(i), "/", getind(x)])
+    x : % / i : Integer == make_jlref_wcall2_integer("/", x, i)$Lisp
+    i : Integer / x : % == make_jlref_integer_wcall2("/", i, x)$Lisp
     cis(x)   == junfunc("cis",x)
     cispi(x) == junfunc("cispi",x)
     jlApprox?(x, y) == jbinbfunc("isapprox",x,y)
@@ -504,26 +504,27 @@ JLObjUInt64() : Exports == Implementation where
     x quo y == jbinfunc("checked_div",x,y)
     x ^ y == jbinfunc("checked_pow", x, y)
     x ^ y : PositiveInteger ==
-      jlref(concat["checked_pow(", getind(x),",", string(y),")"])
+      make_jlref_wcall2_integer("checked_pow", x, y)$Lisp
     x ^ y : NonNegativeInteger ==
-      jlref(concat["checked_pow(", getind(x),",", string(y),")"])
+      make_jlref_wcall2_integer("checked_pow", x, y)$Lisp
     abs(x) == junfunc("checked_abs",x)
     characteristic() == 0
     euclideanSize(x) ==
       x = 0 => error "euclideanSize called on zero"
-      x < 0 => (- (parsei(string x) pretend Integer))::NonNegativeInteger
-      parsei(string x)
+      parsei(string junfunc("BigInt", x)) pretend NonNegativeInteger
     divide(a,b) ==
       ret : JLObjTuple := jbinfunc("divrem",a,b)
       [ret.1 pretend %, ret.2 pretend %]
-    coerce(i) : NonNegativeInteger == parsei(string(i))
+    coerce(i) : NonNegativeInteger ==
+      parsei(string junfunc("BigInt", i)) pretend NonNegativeInteger
     coerce(z : Integer) ==
-      a := jlref(concat(["UInt64(",string(z),")"]))
-      a < 0 => error "coerce$JLObjUInt64: negative number"
-      a
+      z < 0 => error "coerce$JLObjUInt64: negative number"
+      jlref(concat(["UInt64(",string(z),")"]))
     coerce(z : NonNegativeInteger) == jlref(concat(["UInt64(",string(z),")"]))
     juint64(z : NonNegativeInteger) == jlref(concat(["UInt64(",string(z),")"]))
-    juint64(z : Integer) == jlref(concat(["UInt64(",string(z),")"]))
+    juint64(z : Integer) ==
+      z < 0 => error "juint64: negative number"
+      jlref(concat(["UInt64(",string(z),")"]))
     juint64(str : String) == jlref(concat(["UInt64(",str,")"]))
     coerce(z) : OutputForm ==
       jprint => coerce(z pretend JLObject)
@@ -565,8 +566,7 @@ JLObjInt64() : Exports == Implementation where
     characteristic() == 0
     euclideanSize(x) ==
       x = 0 => error "euclideanSize called on zero"
-      x < 0 => (- (parsei(string x) pretend Integer))::NonNegativeInteger
-      parsei(string x)
+      abs(parsei(string x) pretend Integer)::NonNegativeInteger
     divide(a,b) ==
       ret : JLObjTuple := jbinfunc("divrem",a,b)
       [ret.1 pretend %, ret.2 pretend %]
@@ -657,23 +657,25 @@ JLObjRational() : Exports == Implementation where
     - x   == junfunc("-", x)
     x * y == jbinfunc("*", x, y)
     x / y == jbinfunc("//", x, y)
-    inv(x) == jlref(concat ["inv(", getind(x), ")"])
-    recip(x) == jlref(concat ["inv(", getind(x), ")"])
-    x ^ i : Integer == jlref(concat [getind(x), "^", string(i)])
+    inv(x) == junfunc("inv", x)
+    recip(x) ==
+      zero?(x) => "failed"
+      inv(x)
+    x ^ i : Integer == make_jlref_wcall2_integer("^", x, i)$Lisp
 
-    x : % + a : Integer == jlref(concat [getind(x),"+",string(a)])
-    a : Integer + x : % == jlref(concat [string(a),"+",getind(x)])
-    x : % - a : Integer == jlref(concat [getind(x),"-",string(a)])
-    a : Integer - x : % == jlref(concat [string(a),"-",getind(x)])
-    x : % * a : Integer == jlref(concat [getind(x),"*",string(a)])
-    a : Integer * x : % == jlref(concat [string(a),"*",getind(x)])
-    x : % / i : Integer == jlref(concat [getind(x) , "//", string(i)])
-    i : Integer / x : % == jlref(concat [string(i), "//", getind(x)])
+    x : % + a : Integer == make_jlref_wcall2_integer("+", x, a)$Lisp
+    a : Integer + x : % == make_jlref_integer_wcall2("+", a, x)$Lisp
+    x : % - a : Integer == make_jlref_wcall2_integer("-", x, a)$Lisp
+    a : Integer - x : % == make_jlref_integer_wcall2("-", a, x)$Lisp
+    x : % * a : Integer == make_jlref_wcall2_integer("*", x, a)$Lisp
+    a : Integer * x : % == make_jlref_integer_wcall2("*", a, x)$Lisp
+    x : % / i : Integer == make_jlref_wcall2_integer("//", x, i)$Lisp
+    i : Integer / x : % == make_jlref_integer_wcall2("//", i, x)$Lisp
 
     numerator(p : %) : Integer ==
-      parsei(string(jlref(concat ["numerator(", getind(p), ")"])))
+      parsei(string(junfunc("numerator", p)))
     denominator(p : %) : Integer ==
-      parsei(string(jlref(concat ["denominator(", getind(p), ")"])))
+      parsei(string(junfunc("denominator", p)))
     coerce(a : JLObject) : % == a pretend %
     coerce(p : Fraction(Integer)) : % ==
       jlref(concat ["(BigInt(", string(numer p), ") // BigInt(",
@@ -747,16 +749,18 @@ JLObjTuple() : Exports == Implementation where
     import from JLUtilityFunctions
     jlInitialize(true)
 
-    #tuple == jlEvalString(concat(["length(", getind(tuple), ")"]))
+    tTuple := jlref("Tuple")
+
+    #tuple == jl_length_wrapped_index(jlId(tuple))$Lisp
     jtuple(l : List(Any)) ==
       res := jlref(concat ["Tuple(",
         first lines formatExpression(l::OutputForm)$Format1D,")"])
-      not (jlEvalString(concat ["isa(", getind(res), ", Tuple)"])) =>
+      not jl_call2_bool_wrapped_index("isa", jlId(res), jlId(tTuple))$Lisp =>
         error "jtuple: not a Julia Tuple"
       res
     jtuple(str : String) ==
       res := jlref str
-      not (jlEvalString(concat ["isa(", getind(res), ", Tuple)"])) =>
+      not jl_call2_bool_wrapped_index("isa", jlId(res), jlId(tTuple))$Lisp =>
         error "jtuple: not a Julia Tuple"
       res
     coerce(t : %) : OutputForm == coerce(t pretend JLObject)
@@ -785,16 +789,18 @@ JLObjNamedTuple() : Exports == Implementation where
     import from JLUtilityFunctions
     jlInitialize(true)
 
-    #tuple == jlEvalString(concat(["length(", getind(tuple), ")"]))
+    tNamedTuple := jlref("NamedTuple")
+
+    #tuple == jl_length_wrapped_index(jlId(tuple))$Lisp
     jntuple(l : Tuple(Any)) ==
       res := jlref(concat ["NamedTuple(",
         first lines formatExpression(l::OutputForm)$Format1D,")"])
-      not (jlEvalString(concat ["isa(", getind(res), ", NamedTuple)"]))
+      not jl_call2_bool_wrapped_index("isa", jlId(res), jlId(tNamedTuple))$Lisp
         => error "jntuple: not a Julia NamedTuple"
       res
     jnamedtuple(str : String) : % ==
       res := jlref(str)
-      not (jlEvalString(concat ["isa(", getind(res), ", NamedTuple)"]))
+      not jl_call2_bool_wrapped_index("isa", jlId(res), jlId(tNamedTuple))$Lisp
         => error "jnamedtuple: not a Julia NamedTuple"
       res
     coerce(nt : %) : OutputForm == coerce(nt pretend JLObject)
@@ -840,6 +846,14 @@ JLObjAnonymousFunction() : Exports == Implementation where
     import from JLStringUtilities
     jlInitialize(true)
 
+    tFunction := jlref("Function")
+    reArrow := jlRegex("\+->")
+    subArrow := jlSubstitute("->")
+    reSlash := jlRegex("/")
+    subDoubleSlash := jlSubstitute("//")
+    reI := jlRegex("%i")
+    subI := jlSubstitute("im")
+
     elt(jaf : %, arg : JLObject) : JLObject ==
       jlref(concat [getind(jaf), "(", getind(arg), ")"])
     elt(jaf : %, arg1 : JLObject, arg2 : JLObject) : JLObject ==
@@ -848,28 +862,30 @@ JLObjAnonymousFunction() : Exports == Implementation where
       jlref(concat [getind(jaf), "(", getind(arg1), ", ", getind(arg2), ", ", getind(arg3), ")"])
     elt(jaf : %, args : List(JLObject)) : JLObject ==
       empty? args => jlref(concat [getind(jaf), "()"])
-      jargs : String := getind(first args)
+      parts : List String := [getind(first args)]
       for a in rest args repeat
-        jargs := concat [jargs, ", ", getind(a)]
-      jlref(concat [getind(jaf), "(", jargs, ")"])
+        parts := cons(getind(a), cons(", ", parts))
+      jlref(concat(cons(getind(jaf), cons("(", reverse!(cons(")", parts))))))
 
     coerce(af : AnonymousFunction) : % == jafunction(af)
     jafunction(af : AnonymousFunction) : % ==
       p: String := first(lines formatExpression(af::OutputForm)$Format1D)
-      ret : String := jlEvalString(concat(["replace(_"", p,
-        "_", _"+->_" => _"->_", _"/_" => _"//_", _"%i_" => _"im_")"]))
+      ret : String := jlRegexReplace(p, reArrow, subArrow)
+      ret := jlRegexReplace(ret, reSlash, subDoubleSlash)
+      ret := jlRegexReplace(ret, reI, subI)
       afunc := jlref(ret)
-      not (jlEvalString(concat ["isa(", getind(afunc), ", Function)"])) =>
+      not jl_call2_bool_wrapped_index("isa", jlId(afunc), jlId(tFunction))$Lisp =>
         error "jafunction: not a Julia Function"
       afunc
     jafunction(str : String) : % ==
       afunc := jlref(str)
-      not (jlEvalString(concat ["isa(", getind(afunc), ", Function)"])) =>
+      not jl_call2_bool_wrapped_index("isa", jlId(afunc), jlId(tFunction))$Lisp =>
         error "jafunction: not a Julia Function"
       afunc
     coerce(jaf : %) : OutputForm ==
       ret : List String := jl_stringify_wrapped_index("show",
         "_"text/plain_"", jlId(jaf))$Lisp
+      empty? ret => empty()$OutputForm
       more?(elt(ret,1), _$LINELENGTH$Lisp)
         => pile(append(["" pretend OutputForm], ret pretend List OutputForm))
       vconcat(ret pretend List OutputForm)
@@ -886,7 +902,7 @@ JLObjAnonymousFunction() : Exports == Implementation where
 ++ version. For example: `f:=jfunction("f(x)=x+1")` and then `f(1)`.
 JLObjFunction(f : Symbol) : Exports == Implementation where
   getind(a) ==> concat(["getindex(refs,", string(jlId(a)), ")"])
-  Exports ==> Join(JLObjectType, ConvertibleTo InputForm) with
+  Exports ==> JLObjectType with
     elt  : (%, JLObject) -> JLObject
     ++ elt(jfunction, arg) returns result of applying the Julia Function
     ++ jfunction to the argument arg. Use it as: `jfunction(arg)`.
@@ -901,7 +917,7 @@ JLObjFunction(f : Symbol) : Exports == Implementation where
     ++ elt(jfunction, args) returns result of applying the Julia Function
     ++ jfunction to the arguments in the list args.
     coerce : FunctionCalled(f) -> %
-    ++ coerce(func) returns a Julia Function from the FriCASfunction func.
+    ++ coerce(func) returns a Julia Function from the FriCAS function func.
     ++ func must be compatible with 1D format.
     jfunction : FunctionCalled(f) -> %
     ++ jfunction(func) returns a Julia Function from the FriCAS function func.
@@ -920,6 +936,14 @@ JLObjFunction(f : Symbol) : Exports == Implementation where
     import from JLStringUtilities
     jlInitialize(true)
 
+    tFunction := jlref("Function")
+    reEq := jlRegex("==")
+    subEq := jlSubstitute("=")
+    reSlash := jlRegex("/")
+    subDoubleSlash := jlSubstitute("//")
+    reI := jlRegex("%i")
+    subI := jlSubstitute("im")
+
     elt(jfunction, arg : JLObject) : JLObject ==
       jlref(concat [getind(jfunction), "(", getind(arg), ")"])
     elt(jfunction, arg1 : JLObject, arg2 : JLObject) : JLObject ==
@@ -928,28 +952,30 @@ JLObjFunction(f : Symbol) : Exports == Implementation where
       jlref(concat [getind(jfunction), "(", getind(arg1), ", ", getind(arg2), ", ", getind(arg3), ")"])
     elt(jfunction : %, args : List(JLObject)) : JLObject ==
       empty? args => jlref(concat [getind(jfunction), "()"])
-      jargs : String := getind(first args)
+      parts : List String := [getind(first args)]
       for a in rest args repeat
-        jargs := concat [jargs, ", ", getind(a)]
-      jlref(concat [getind(jfunction), "(", jargs, ")"])
+        parts := cons(getind(a), cons(", ", parts))
+      jlref(concat(cons(getind(jfunction), cons("(", reverse!(cons(")", parts))))))
 
     coerce(af : FunctionCalled(f)) : % == jfunction(af)
     jfunction(af : FunctionCalled(f)) : % ==
       p: String := first(lines formatExpression(af::OutputForm)$Format1D)
-      ret : String := jlEvalString(concat(["replace(_"", p,
-        "_", _"==_" => _"=_", _"/_" => _"//_", _"%i_" => _"im_")"]))
+      ret : String := jlRegexReplace(p, reEq, subEq)
+      ret := jlRegexReplace(ret, reSlash, subDoubleSlash)
+      ret := jlRegexReplace(ret, reI, subI)
       afunc := jlref(ret)
-      not (jlEvalString(concat ["isa(", getind(afunc), ", Function)"])) =>
+      not jl_call2_bool_wrapped_index("isa", jlId(afunc), jlId(tFunction))$Lisp =>
         error "jfunction: not a Julia Function"
       afunc
     jfunction(str : String) : % ==
       afunc := jlref(str)
-      not (jlEvalString(concat ["isa(", getind(afunc), ", Function)"])) =>
+      not jl_call2_bool_wrapped_index("isa", jlId(afunc), jlId(tFunction))$Lisp =>
         error "jfunction: not a Julia Function"
       afunc
     coerce(jfun : %) : OutputForm ==
       ret : List String := jl_stringify_wrapped_index("show",
         "_"text/plain_"", jlId(jfun))$Lisp
+      empty? ret => empty()$OutputForm
       more?(elt(ret,1), _$LINELENGTH$Lisp)
         => pile(append(["" pretend OutputForm], ret pretend List OutputForm))
       vconcat(ret pretend List OutputForm)

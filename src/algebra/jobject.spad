@@ -28,7 +28,7 @@ JLObjectType() : Category == JLType() with
     ++ Julia indexed dictionary index referencing the object obj.
     ++ Convenience function for use in the interpreter (jlref).
     ++ For example: jlGetJuliaIndex(df) => "getindex(refs,10)"
-    jlDump : JLObject -> Void
+    jlDump : % -> Void
     ++ jlDump(obj) dumps (shows) the Julia object (internal structure with types).
     mutable? : % -> Boolean
     ++ mutable?(obj) checks whether or not obj is mutable.
@@ -176,14 +176,6 @@ JLObjectType() : Category == JLType() with
     coerce(obj : %) : OutputForm ==
       ret : List String := jl_stringify_wrapped_index("show",
         "_"text/plain_"", jlId(obj))$Lisp
-      --if #ret ~= 0 then
-      --  for i in 1..#ret repeat
-      --    if not jlRegexMatch?(string(jlType(obj)), jlRegex "String") then
-      --      -- Direct call to replace since $ has to be escaped in Nemo
-      --      -- residue field
-      --      ret.i := jlEvalString(concat(["replace(raw_"",
-      --        ret.i, "_",", jlString("//"),"=>" ,jlString("/"), ")"]))
-      --      --jlRegexReplace(concat(["raw_"",ret.i,"_""]), jlString("//"), jlString("/"))
       -- first line length only
       #ret ~= 1 or more?(elt(ret,1), _$LINELENGTH$Lisp)
         => pile(append(["" pretend OutputForm], ret pretend List OutputForm))
@@ -328,6 +320,10 @@ JLObject() : Exports == Implementation where
     import from JLStringUtilities
     jlInitialize(true)
 
+    reSkip := jlRegex "String"
+    reSlash := jlRegex "//"
+    subSlash := jlSubstitute "/"
+
     #obj == jl_length_wrapped_index(jlId(obj))$Lisp
     jlCollect(obj) == make_jlref_wcall1("collect", obj)$Lisp
     coerce(jsy : JLSymbol ) == jlref(convert(jsy))
@@ -336,9 +332,11 @@ JLObject() : Exports == Implementation where
     jany() == jobject("Any")
     junion(l : List(%)) ==
       empty? l => jobject("Union{}")
-      un : String := ""
-      for i in 1..#l repeat un := concat([un, string(l.i), ","])
-      jlref(concat ["Union{", un, "}"])
+      r := reverse l
+      res : List String := [string(first r), "}"]
+      for x in rest r repeat
+        res := cons(string(x), cons(",", res))
+      jlref(concat(cons("Union{", res)))
     jmissing() == jlref("missing")
     jnothing() == jlref("nothing")
     jstring(str : String) : % == jlref(concat ["_"", str,"_""])
@@ -349,17 +347,13 @@ JLObject() : Exports == Implementation where
     coerce(obj) : OutputForm ==
       ret : List String := jl_stringify_wrapped_index("show",
         "_"text/plain_"", jlId(obj))$Lisp
-      if #ret ~= 0 and not jlRegexMatch?(string(jlType(obj)), jlRegex "String") then
-        for i in 1..#ret  repeat
-            -- Direct call to replace since $ has to be escaped for Nemo
-            -- number fields
-            setelt!(ret, i, jlEvalString(concat(["replace(raw_"",
-              ret.i, "_",", jlString("//"),"=>" ,jlString("/"), ")"])))
+      if #ret ~= 0 and not jlRegexMatch?(string(jlType(obj)), reSkip) then
+        for i in 1..#ret repeat
+          setelt!(ret, i, jlRegexReplace(ret.i, reSlash, subSlash))
       -- first line length only
       #ret ~= 1 or more?(elt(ret,1), _$LINELENGTH$Lisp)
         => pile(append(["" pretend OutputForm], ret pretend List OutputForm))
-      #ret = 1 => message qelt(ret, 1)
-      vconcat(ret pretend List OutputForm)
+      message qelt(ret, 1)
 
 )abbrev domain JOBBINT JLObjBigInt
 ++ Convenience domain for Julia BigInt
@@ -412,8 +406,8 @@ JLObjBigInt() : Exports == Implementation where
 
     euclideanSize(x) ==
       x = 0 => error "euclideanSize called on zero"
-      x < 0 => (- parsei(string x) pretend Integer)::NonNegativeInteger
-      (parsei(string x) pretend Integer)::NonNegativeInteger
+      n : Integer := parsei(string x) pretend Integer
+      abs(n)::NonNegativeInteger
     characteristic() == 0
     divide(a,b) ==
       ret : JLObjTuple := jbinfunc("divrem",a,b)
@@ -432,7 +426,7 @@ JLObjBigInt() : Exports == Implementation where
     jlBICApply(func, x, y, z) ==
       ret := jlref("BigInt()")
       jlref(concat ["ccall(", getind(func),
-        ", Int32, (Ref{BigInt}, Ref{BigInt}, Ref{BigInt}),", getind(ret),",",
+        ", Int32, (Ref{BigInt}, Ref{BigInt}, Ref{BigInt}, Ref{BigInt}),", getind(ret),",",
           getind(x), ",", getind(y), ",", getind(z),")"])
       ret
     coerce(z : Integer) == jlref(concat ["BigInt(",string(z),")"])
@@ -452,6 +446,8 @@ JLObjDict() : Exports == Implementation where
   junfunc(func, a) ==> make_jlref_wcall1(func, a)$Lisp
   jbinfunc(func, a, b) ==> make_jlref_wcall2(func, a, b)$Lisp
   jterfunc(func, a, b, c) ==> make_jlref_wcall3(func, a, b, c)$Lisp
+  jbinbfunc(op, a, b) ==>
+    jl_call2_bool_wrapped_index(op, jlId(a), jlId(b))$Lisp
   getind(a) ==> concat(["getindex(refs,", string(jlId(a)), ")"])
   Exports ==> JLObjectAggregate() with
     elt : (%, Any) -> JLObject
@@ -512,12 +508,11 @@ JLObjDict() : Exports == Implementation where
       key : String := first lines formatExpression(jany::OutputForm)$Format1D
       jlref(concat(["get(", getind(obj), ",", key, ", missing)"]))
     elt(obj : %, jobj : JLObject) ==
-      defined := concat(["haskey(", getind(obj), ",", getind(jobj), ")"])
-      not jlEvalString(defined)@Boolean =>
-        error concat("elt: undefined symbol ", getind(jobj))
-      jlref(concat(["get(", getind(obj), ",", getind(jobj), ", missing)"]))
+      not jbinbfunc("haskey", obj, jobj) =>
+        error concat("elt: undefined symbol ", string(jobj))
+      jterfunc("get", obj, jobj, jmissing()$JLObject)
     qelt(obj : %, jobj : JLObject) ==
-      jlref(concat(["get(", getind(obj), ",", getind(jobj), ", missing)"]))
+      jterfunc("get", obj, jobj, jmissing()$JLObject)
     setelt!(obj : %, jobj : JLObject, val : JLObject) ==
       jterfunc("setindex!", obj, val, jobj)
     delete!(obj : %, jobj : JLObject) ==
@@ -529,7 +524,7 @@ JLObjDict() : Exports == Implementation where
         error concat("elt: undefined symbol ", str)
       jlref(concat(["get(", getind(obj), ",", string(jsy), ", missing)"]))
     qelt(obj : %, jsy : JLSymbol) ==
-      jlref(concat(["get(", getind(obj), ",", string(jsy), ", missing)"]))
+      jlref(concat(["getproperty(", getind(obj), ",", string(jsy), ")"]))
     setelt!(obj : %, jany : Any, val : JLObject) ==
       key : String := first lines formatExpression(jany::OutputForm)$Format1D
       jlref(concat(["setindex!(", getind(obj), ",",
@@ -658,7 +653,7 @@ JLObjR() : Exports == Implementation where
         error concat("elt: undefined symbol ", str)
       jlref(concat(["getproperty(", getind(obj), ",", string(jsy), ")"]))
     qelt(obj : %, jsy : JLSymbol) ==
-      jlref(concat(["get(", getind(obj), ",", string(jsy), ", missing)"]))
+      jlref(concat(["getproperty(", getind(obj), ",", string(jsy), ")"]))
     elt(obj : %, ind : Integer) ==
       jlref(concat([getind(obj), "[", string(ind), "]"]))
     qelt(obj : %, ind : Integer) ==
@@ -780,7 +775,7 @@ JLFloat() : Exports == Implementation where
     ++ for the returned value (provided by FriCAS and returned here) and
     ++ and as a last parameter, the rounding mode. See MPFR.
     ++ Uses Julia rounding mode, default to nearest.
-    ++ \example{mpfr:=j lDlOpen "libmpfr"}
+    ++ \example{mpfr:=jlDlOpen "libmpfr"}
     ++ \example{sym:= jlDlSym(mpfr,jsym(mpfr_pow))}
     ++ \example{val:=jfloat("0.7");}
     ++ \example{jlMPFRApply(sym,val, jfloat(2))}
@@ -792,7 +787,7 @@ JLFloat() : Exports == Implementation where
     ++ as a last parameter, the rounding mode (the default mode is used here).
     ++ See MPFR.
     ++ Uses Julia rounding mode, default to nearest.
-    ++ \example{mpfr:=j lDlOpen "libmpfr"}
+    ++ \example{mpfr:=jlDlOpen "libmpfr"}
     ++ \example{sym:= jlDlSym(mpfr,jsym(mpfr_fma))}
     ++ \example{val:=jfloat("0.7");}
     ++ \example{jlMPFRApply(sym,val, jfloat(2), jfloat(5))}
@@ -894,21 +889,20 @@ JLFloat() : Exports == Implementation where
 
     x : % / y : % == jbinfunc("/", x, y)
     x : % ^ y : % == jbinfunc("^", x, y)
-    x : % * y : Integer == jbinfunc("*", x, coerce(y)@JLObjBigInt)
+    x : % * y : Integer == make_jlref_wcall2_integer("*", x, y)$Lisp
     x : Fraction(Integer) * y : % ==
-      jlref(concat ["(",string(numer x), "//" , string(denom(x)) ")*", getind(y)])
+      jlref(concat ["(",string(numer x), "//" , string(denom(x)), ")*", getind(y)])
     x : % * y : Fraction(Integer) ==
       jlref(concat [getind(x), "*(", string(numer(y)),"//", string(denom(y)), ")"])
-    x : Integer / y : % == jbinfunc("/", coerce(x)@JLObjBigInt, y)
-    x : % / y : Integer == jbinfunc("/", x, coerce(y)@JLObjBigInt)
-    x ^ y : PI == jbinfunc("^", x, coerce(y)@JLObjBigInt)
-    x ^ y : NNI == jbinfunc("^", x, coerce(y)@JLObjBigInt)
-    x ^ y : Integer == jbinfunc("^", x, coerce(y)@JLObjBigInt)
+    x : Integer / y : % == make_jlref_integer_wcall2("/", x, y)$Lisp
+    x : % / y : Integer == make_jlref_wcall2_integer("/", x, y)$Lisp
+    x ^ y : PI == make_jlref_wcall2_integer("^", x, y)$Lisp
+    x ^ y : NNI == make_jlref_wcall2_integer("^", x, y)$Lisp
+    x ^ y : Integer == make_jlref_wcall2_integer("^", x, y)$Lisp
     x : % ^ y : Fraction(Integer) ==
       jlref(concat [getind(x),"^(", string(numer(y)), "//",
         string(denom(y)),")"])
 
-    -- x quo y == jbinfunc("div", x, y)
     x quo y == jbinfunc("÷", x, y)
     x rem y == jbinfunc("%", x, y)
     fractionPart(x) ==
@@ -1013,7 +1007,7 @@ JLFloat() : Exports == Implementation where
     retractIfCan(x) : Union (Fraction(Integer), "failed") ==
       tmp := jlref(concat(["QQ(rationalize(BigInt,",
         getind(x),"))"]))$NMFraction(NMInteger)
-      coerce(retract(tmp)@Fraction(Integer))
+      retract(tmp)@Fraction(Integer)
 
     coerce(jf : JF64) : % == jfloat(convert(jf)@String)
     coerce(i : Integer) : % == jlref(concat(["BigFloat(", string(i),")"]))
@@ -1152,6 +1146,10 @@ JLComplexFloat() : Exports == Implementation where
     real(x)     == make_jlref_wcall1("real",x)$Lisp
     imag(x)     == make_jlref_wcall1("imag",x)$Lisp
 
+    precision(x : %) == precision(real(x))$JLFloat
+    precision(x : %, p : PI) ==
+      complex(precision(real(x), p)$JLFloat, precision(imag(x), p)$JLFloat)
+
     complex(r, i) ==
       jlref(concat(["Complex{BigFloat}(", getind(r), ",", getind(i), ")"]))
     jlApprox?(x, y) == jbinbfunc("isapprox",x,y)
@@ -1170,23 +1168,21 @@ JLComplexFloat() : Exports == Implementation where
     - x   == junfunc("-", x)
     x : % * y : % == jbinfunc("*", x, y)
     x : NMInteger * y : % == jbinfunc("*", x, y)
-    x : Integer * y : % == jlref(concat([string(x), "*", getind(y)]))
-    x : PositiveInteger * y : % == jlref(concat([string(x), "*", getind(y)]))
-    x : NonNegativeInteger * y : % == jlref(concat([string(x), "*", getind(y)]))
-    x ^ y : PositiveInteger == jlref(concat [getind(x), "^", string(y)])
-    x ^ y : NonNegativeInteger == jlref(concat [getind(x), "^", string(y)])
+    x : Integer * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
+    x : PositiveInteger * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
+    x : NonNegativeInteger * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
+    x ^ y : PositiveInteger == make_jlref_wcall2_integer("^", x, y)$Lisp
+    x ^ y : NonNegativeInteger == make_jlref_wcall2_integer("^", x, y)$Lisp
     x : % / y : % == jbinfunc("/", x, y)
     x : % ^ y : % == jbinfunc("^", x, y)
-    x : % * y : Integer == jbinfunc("*", x, coerce(y)@JLObjBigInt)
+    x : % * y : Integer == make_jlref_wcall2_integer("*", x, y)$Lisp
     x : Fraction(Integer) * y : % ==
-      jlref(concat ["(",string(numer x), "//" , string(denom(x)) ")*", getind(y)])
+      jlref(concat ["(",string(numer x), "//" , string(denom(x)), ")*", getind(y)])
     x : % * y : Fraction(Integer) ==
       jlref(concat [getind(x), "*(", string(numer(y)),"//", string(denom(y)), ")"])
-    x : Integer / y : % == jlref(concat([getind(coerce(x)), "/", getind(y)]))
-    x : % / y : Integer == jlref(concat([getind(x), "/", getind(coerce(y))]))
-    x ^ y : PI == jbinfunc("^", x, coerce(y)@JLObjBigInt)
-    x ^ y : NNI == jbinfunc("^", x, coerce(y)@JLObjBigInt)
-    x ^ y : Integer == jbinfunc("^", x, coerce(y)@JLObjBigInt)
+    x : Integer / y : % == make_jlref_integer_wcall2("/", x, y)$Lisp
+    x : % / y : Integer == make_jlref_wcall2_integer("/", x, y)$Lisp
+    x ^ y : Integer == make_jlref_wcall2_integer("^", x, y)$Lisp
     x : % ^ y : Fraction(Integer) ==
       jlref(concat [getind(x),"^(", string(numer(y)), "//",
         string(denom(y)),")"])
@@ -1195,7 +1191,6 @@ JLComplexFloat() : Exports == Implementation where
     jlApply(func, x, y) : % == make_jlref_wcall2(func, x, y)$Lisp
     jlApply(func, x, y, z) : % == make_jlref_wcall3(func, x, y, z)$Lisp
 
-    -- x quo y == jbinfunc("div", x, y)
     x quo y == jbinfunc("÷", x, y)
     x rem y == jbinfunc("%", x, y)
 
@@ -1245,11 +1240,12 @@ JLComplexFloat() : Exports == Implementation where
       integer?(x) => convert jlref(concat(["ZZ(", getind(x),")"]))$NMInteger
       "failed"
     retractIfCan(x) : Union (Fraction(Integer), "failed") ==
+      not real?(x) => "failed"
       tmp := jlref(concat(["QQ(rationalize(BigInt,",
-        getind(x),"))"]))$NMFraction(NMInteger)
-      coerce(retract(tmp)@Fraction(Integer))
+        getind(real(x)),"))"]))$NMFraction(NMInteger)
+      retract(tmp)@Fraction(Integer)
 
-    coerce(jf : JF64) : % == jlref(concat(["Complex{BigFloat}(", convert(jf),")"]))
+    coerce(jf : JF64) : % == jlref(concat(["Complex{BigFloat}(", convert(jf)@String,")"]))
     coerce(i : Integer) : % == jlref(concat(["Complex{BigFloat}(", string(i),")"]))
     coerce(x : Float) : % ==
       jlref(concat(["Complex{BigFloat}(", getind(coerce(x)@JLFloat), ")"]))
@@ -1304,8 +1300,8 @@ JLDataFrame() : Exports == Implementation where
     ++ jdframe(a, ls) returns a data frame from data a and column names
     ++ ls.
     ++ For example:
-    ++ example{df:=jdframe(nrand(7,3),[a,b,jsym c])}
-    ++ example{df.b}
+    ++ \example{df:=jdframe(nrand(7,3),[a,b,jsym c])}
+    ++ \example{df.b}
     nrows : % -> NonNegativeInteger
     ++ nrows(df) returns the number of rows.
     ncols : % -> NonNegativeInteger
@@ -1334,9 +1330,9 @@ JLDataFrame() : Exports == Implementation where
     ncols(df) == jl_call1_int64_wrapped_index("ncol", jlId(df))$Lisp
 
     names(df) ==
-      ns := jlref(concat(["names(", getind(df), ")"]))
-      n : NNI := jl_length_wrapped_index(jlId(ns))$Lisp
-      [jlEvalString(concat(["string(", getind(ns), "[", string(i), "])"]))@String for i in 1..n]
+      ns : JLVector(JLObject) := junfunc("names", df)
+      n : NNI := #ns
+      [string qelt(ns, i) for i in 1..n]
 
     head(df, n) == jbinfunc("first", df, coerce(n)@JI64)
     tail(df, n) == jbinfunc("last", df, coerce(n)@JI64)
@@ -1457,6 +1453,8 @@ JLVector(R : JLObjectType) : Exports == Implementation where
         jlref(concat(["rand(BigFloat,", string(n), ")"]))
       nrand(n) : JLVector(JLFloat) ==
         jlref(concat(["randn(BigFloat,", string(n), ")"]))
+      exprand(n) : JLVector(JLFloat) ==
+        jlref(concat(["randexp(BigFloat,", string(n), ")"]))
     if R is JLComplexFloat then
       urand01(n) : JLVector(JLComplexFloat) ==
         jlref(concat(["rand(Complex{BigFloat},", string(n), ")"]))
@@ -1843,9 +1841,9 @@ JLMatrix(R : JLObjectRing) : Exports == Implementation where
     m : % / a : R == jbinfunc("/", m, a)
     x : Integer * y : % == make_jlref_integer_wcall2("*", x, y)$Lisp
 
-    symmetric?(m) == junbfunc("issymmetric",m)
-
     if not R has NMRing then
+      diagonal?(m) == junbfunc("isdiag", m)
+      symmetric?(m) == junbfunc("issymmetric", m)
       kroneckerProduct(m1,m2) == jbinfunc("kron",m1,m2)
       jlApprox?(x, y) == jbinbfunc("isapprox",x,y)
       if R is JLFloat then
@@ -1863,12 +1861,14 @@ JLMatrix(R : JLObjectRing) : Exports == Implementation where
           jlref(concat(["randn(Complex{BigFloat},", string(rows), ",",
             string(cols),")"]))
     else
+      diagonal?(m) == junbfunc("is_diagonal", m)
+      symmetric?(m) == junbfunc("is_symmetric", m)
       hessenberg(m) == junfunc("hessenberg", m)
       if R is NINT or R is NMFraction(NINT) then
         radicalEigenvalues(m) == jlref(concat ["eigenvalues(QQBar,",
           getind(m), ")"])$JLVector(NMAlgebraicNumber)
         radicalEigenvaluesWithMultiplicities(m) ==
-          jlref(concat ["eigenvaluesWithMultiplicities(QQBar,",
+          jlref(concat ["eigenvalues_with_multiplicities(QQBar,",
             getind(m), ")"])$JLVector(JLObjTuple)
       if R has NMField then
         eigenSpaces(m, side) ==
@@ -1904,10 +1904,6 @@ JLMatrix(R : JLObjectRing) : Exports == Implementation where
 
     square?(m) == nrows(m) = ncols(m)
     zero?(m) == junbfunc("iszero", m)
-    diagonal?(m) == junbfunc("is_diagonal", m)
-    symmetric?(m) == junbfunc("is_symmetric", m)
-    --positiveDefinite?(m : %) : Boolean =
-    --   jl_bool_2dfunction(0$NNI,"isposdef", m.elts, m.ncols)$Lisp
 
     copy(m) == junfunc("deepcopy", m)
     transpose(m) == junfunc("transpose", m)
@@ -1931,7 +1927,7 @@ JLMatrix(R : JLObjectRing) : Exports == Implementation where
     else if R is JLObjBigInt then
       determinant(m) == jlref(concat(["BigInt(det(", getind(m),"))"]))$R
     else
-      determinant(m) == jlref(concat(["det(", getind(m),")"]))$R
+      determinant(m) == junfunc("det", m)
     minordet(m) == minordet(m)$MLAF
     trace(m) == make_jlref_wcall1("tr", m)$Lisp
 
@@ -1981,20 +1977,20 @@ JLMatrix(R : JLObjectRing) : Exports == Implementation where
       make_jlref_from_mat(1$NNI, jlVector(m), nrows m)$Lisp
     coerce(m : JLMatrix(JLObjFloat32)) : JLFloat32Matrix ==
       mat := qnew(nrows(m), ncols(m))$JLFloat32Matrix
-      for i in 1..ncols(m) repeat
-        for j in 1..nrows(m) repeat
+      for i in 1..nrows(m) repeat
+        for j in 1..ncols(m) repeat
           qsetelt!(mat, i, j, jlEvalString(jlGetJuliaIndex(qelt(m, i, j)))@JLFloat32)
       mat
     coerce(m : JLMatrix(JLObjFloat64)) : JLFloat64Matrix ==
       mat := qnew(nrows(m), ncols(m))$JLFloat64Matrix
-      for i in 1..ncols(m) repeat
-        for j in 1..nrows(m) repeat
+      for i in 1..nrows(m) repeat
+        for j in 1..ncols(m) repeat
           qsetelt!(mat, i, j, jlEvalString(jlGetJuliaIndex(qelt(m, i, j)))@JLFloat64)
       mat
     coerce(m : JLMatrix(JLObjFloat64)) : Matrix(DoubleFloat) ==
       mat := qnew(nrows(m), ncols(m))$Matrix(DoubleFloat)
-      for i in 1..ncols(m) repeat
-        for j in 1..nrows(m) repeat
+      for i in 1..nrows(m) repeat
+        for j in 1..ncols(m) repeat
           qsetelt!(mat, i, j,
             jlEvalString(jlGetJuliaIndex(qelt(m, i, j)))@JLFloat64 pretend DoubleFloat)
       mat
