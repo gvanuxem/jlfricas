@@ -2970,43 +2970,23 @@ NMTotalRingOfFractions(R : NMCommutativeRing) : Exports == Implementation where
 NMGaussianInteger() : Exports == Implementation where
   Z          ==> Integer
   NZ         ==> NMInteger
+  SUP        ==> SparseUnivariatePolynomial(NZ)
   getind(a)  ==> concat(["getindex(refs,", string(jlId(a)), ")"])
   junfunc(func, a) ==> make_jlref_wcall1(func, a)$Lisp
   jbinfunc(func, a, b) ==> make_jlref_wcall2(func, a, b)$Lisp
   junbfunc(bfunc, a) ==> jl_call1_bool_wrapped_index(bfunc, jlId(a))$Lisp
-  Exports ==> Join(NMCommutativeRing, IntegralDomain, EuclideanDomain,
-      UniqueFactorizationDomain, canonicalUnitNormal, CharacteristicZero,
-      ConvertibleTo(InputForm)) with
-    complex : (NZ, NZ) -> %
-    ++ complex(r, i) constructs the Gaussian integer r + i*%i.
+  Exports ==> Join(NMCommutativeRing, ComplexCategory(NZ),
+      CharacteristicZero, ConvertibleTo(InputForm)) with
     complex : (Z, Z) -> %
     ++ complex(r, i) constructs the Gaussian integer r + i*%i.
-    imaginary : () -> %
-    ++ imaginary() returns the imaginary unit %i.
-    real : % -> NZ
-    ++ real(x) returns the real part of x.
-    imag : % -> NZ
-    ++ imag(x) returns the imaginary part of x.
-    conjugate : % -> %
-    ++ conjugate(x) returns the complex conjugate of x.
-    norm : % -> NZ
-    ++ norm(x) returns the squared absolute value (norm) of x.
     abs2 : % -> NZ
     ++ abs2(x) returns the squared absolute value of x.
-    prime? : % -> Boolean
-    ++ prime?(x) checks whether x is a Gaussian prime.
     factorGaussian : % -> NMFactored(%)
     ++ factorGaussian(x) returns the factorization of x as a Nemo factored object.
     "*" : (%, Z) -> %
     ++ x*n is the product of x by the integer n.
     "*" : (Z, %) -> %
     ++ n*x is the product of the integer n by x.
-    "*" : (%, NZ) -> %
-    ++ x*n is the product of x by the Nemo integer n.
-    "*" : (NZ, %) -> %
-    ++ n*x is the product of the Nemo integer n by x.
-    coerce : NZ -> %
-    ++ coerce(n) coerces a Nemo integer to a Nemo Gaussian integer.
     coerce : Complex(Z) -> %
     ++ coerce(c) coerces a FriCAS Gaussian integer to a Nemo Gaussian integer.
     convert : % -> Complex(Z)
@@ -3029,6 +3009,9 @@ NMGaussianInteger() : Exports == Implementation where
     characteristic() == 0
 
     imaginary() == jlref("Nemo.ZZi(0,1)")
+    generator() == imaginary()
+    definingPolynomial() == monomial(1$NZ, 2)$SUP + 1$SUP
+    rank() == 2
     complex(r : NZ, i : NZ) ==
       jlref(concat(["Nemo.ZZi(", getind(r), ",", getind(i), ")"]))
     complex(r : Z, i : Z) ==
@@ -3110,27 +3093,16 @@ NMGaussianRational() : Exports == Implementation where
   NZ         ==> NMInteger
   NQ         ==> NMFraction(NZ)
   NGZ        ==> NMGaussianInteger
+  SUP        ==> SparseUnivariatePolynomial(NQ)
   getind(a)  ==> concat(["getindex(refs,", string(jlId(a)), ")"])
   junfunc(func, a) ==> make_jlref_wcall1(func, a)$Lisp
   jbinfunc(func, a, b) ==> make_jlref_wcall2(func, a, b)$Lisp
-  Exports ==> Join(NMField, QuotientFieldCategory(NGZ),
-      ConvertibleTo(InputForm)) with
-    complex : (NQ, NQ) -> %
-    ++ complex(r, i) constructs the Gaussian rational r + i*%i.
+  Exports ==> Join(NMField, ComplexCategory(NQ), QuotientFieldCategory(NGZ),
+      CharacteristicZero, ConvertibleTo(InputForm)) with
     complex : (Q, Q) -> %
     ++ complex(r, i) constructs the Gaussian rational r + i*%i.
     complex : (Z, Z) -> %
     ++ complex(r, i) constructs the Gaussian rational r + i*%i.
-    imaginary : () -> %
-    ++ imaginary() returns the imaginary unit %i.
-    real : % -> NQ
-    ++ real(x) returns the real part of x.
-    imag : % -> NQ
-    ++ imag(x) returns the imaginary part of x.
-    conjugate : % -> %
-    ++ conjugate(x) returns the complex conjugate of x.
-    norm : % -> NQ
-    ++ norm(x) returns the squared absolute value (norm) of x.
     abs2 : % -> NQ
     ++ abs2(x) returns the squared absolute value of x.
     "/" : (NGZ, NGZ) -> %
@@ -3139,8 +3111,6 @@ NMGaussianRational() : Exports == Implementation where
     ++ x*n is the product of x by the Nemo integer n.
     "*" : (NZ, %) -> %
     ++ n*x is the product of the Nemo integer n by x.
-    coerce : NQ -> %
-    ++ coerce(q) coerces a Nemo rational to a Nemo Gaussian rational.
     coerce : Complex(Q) -> %
     ++ coerce(c) coerces a FriCAS Gaussian rational to a Nemo Gaussian rational.
     convert : % -> Complex(Q)
@@ -3163,6 +3133,9 @@ NMGaussianRational() : Exports == Implementation where
     characteristic() == 0
 
     imaginary() == jlref("Nemo.QQi(0,1)")
+    generator() == imaginary()
+    definingPolynomial() == monomial(1$NQ, 2)$SUP + 1$SUP
+    rank() == 2
     complex(r : NQ, i : NQ) ==
       jlref(concat(["Nemo.QQi(", getind(r), ",", getind(i), ")"]))
     complex(r : Q, i : Q) ==

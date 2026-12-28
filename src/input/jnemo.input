@@ -264,6 +264,7 @@ testEquals("trace(fa + 1)", "2::RFB")
 testEquals("norm(fa + 1)", "1 - rx")
 
 testcase "NMGaussianInteger"
+testTrue("NGINT has ComplexCategory(NINT)")
 za := complex(3, 4)$NGINT
 zb := complex(1, 2)$NGINT
 testEquals("za + zb", "complex(4, 6)$NGINT")
@@ -286,6 +287,7 @@ testEquals("convert(za)@Complex(Integer)", "complex(3, 4)$Complex(Integer)")
 testEquals("coerce(complex(5, -6)$Complex(Integer))$NGINT", "complex(5, -6)$NGINT")
 
 testcase "NMGaussianRational"
+testTrue("NGQ has ComplexCategory(NFRAC(NINT))")
 qa := complex(3/2, 4/5)$NGQ
 qb := complex(1, 2)$NGQ
 testEquals("qa + qb", "complex(5/2, 14/5)$NGQ")
