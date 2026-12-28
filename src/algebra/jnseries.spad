@@ -48,8 +48,6 @@ NMUnivariatePowerSeries(R, x, prec, abs) : Exports == Implementation where
     sqrt : % -> %
     ++ sqrt(f) returns the square root of f if it exists, a Julia error
     ++ is thrown if f has no square root.
-    monomial? : % -> Boolean
-    ++ monomial?(f) tests if f is a single monomial.
     if R has PartialDifferentialRing Symbol then
       PartialDifferentialRing Symbol
     integrate : % -> %
@@ -75,56 +73,62 @@ NMUnivariatePowerSeries(R, x, prec, abs) : Exports == Implementation where
       "+" : (%, Fraction(INT)) -> %
       ++ x + n is the addition operation.
       "-" : (%, Fraction(INT)) -> %
-      ++ x - n is the addition operation.
+      ++ x - n is the subtraction operation.
     coerce   : Variable(x) -> %
-    ++ coerce(x) converts the variable x to a Nemo univariate power series.
+    ++ coerce(x) converts the variable x to a Nemo univariate Laurent series.
   Implementation ==> add
     import from JLUtilityFunctions
     import from JLStringUtilities
     jlInitialize(true)
 
     tmp : SExpression := devaluate(R)$Lisp
-    op_of_Ring : Symbol := CAR(tmp)$Lisp
 
-    NRing : String := string(op_of_Ring)
-    NUPSRing := concat(["NUPS", FORMAT(false, "~a", tmp)$Lisp,
-        string(prec) , string(x), string(abs)])
+    rstr : String := FORMAT(false, "~a", tmp)$Lisp
+    NUPSRing := concat(["NUPS", rstr,
+        "__", string(prec), "__", string(x), "__", string(abs)])
     NUPSRing := jlRegexReplace(NUPSRing,jlRegex("[(|)|\s\:]"),
       jlSubstitute(""))
 
     -- Set up the ring
-    -- Use a tuple to do not define x in the Julia main namespace
-    ++ to avoid reusing previous Ring when redefining x,
-    ++ FriCAS will not always reconstruct the new Ring in Julia.
-    jlEvalString(concat([NUPSRing, "=power_series_ring(",
-      jlNMRing()$R, ",", string(prec), ",_"", string(x), "_";model=",
-        string(abs), ")"]))
+    -- Use a tuple to avoid defining x in the Julia main namespace
+    -- to avoid reusing previous Ring when redefining x,
+    -- FriCAS will not always reconstruct the new Ring in Julia.
+    tuple : Boolean := jbinbfunc("isa", jobject(jlNMRing()$R)$JLObject,
+      jobject("Tuple")$JLObject)
+    if tuple then
+      jlEvalString(concat([NUPSRing, "=power_series_ring(",
+        jlNMRing()$R, "[1],", string(prec), ",_"", string(x), "_";model=",
+          string(abs), ")"]))
+    else
+      jlEvalString(concat([NUPSRing, "=power_series_ring(",
+        jlNMRing()$R, ",", string(prec), ",_"", string(x), "_";model=",
+          string(abs), ")"]))
 
     0 == jlref(concat(["zero(", NUPSRing, "[1])"]))
     1 == jlref(concat(["one(", NUPSRing, "[1])"]))
+    monomial?(s) == junbfunc("is_monomial", s)
 
     a : R * b : % == jbinfunc("*",a,b)
     a : % * b : R == jbinfunc("*",a,b)
-    i : INT  * b : % == jlref(concat [string(i),"*" ,getind(b)])
-    a : % * i : INT  == jlref(concat [getind(a),"*" , string(i)])
-    i : NNI  * b : % == jlref(concat [string(i),"*" ,getind(b)])
-    a : % * i : NNI  == jlref(concat [getind(a),"*" , string(i)])
-    i : PI  * b : % == jlref(concat [string(i),"*" ,getind(b)])
-    a : % * i : PI == jlref(concat [getind(a),"*" , string(i)])
-    a : % ^ i : PI  == jlref(concat [getind(a),"^", string(i)])
-    a : % ^ i : NNI  == jlref(concat [getind(a),"^", string(i)])
+    i : INT  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : INT  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    i : NNI  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : NNI  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    i : PI  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : PI == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % ^ i : PI  == make_jlref_wcall2_integer("^", a, i)$Lisp
+    a : % ^ i : NNI  == make_jlref_wcall2_integer("^", a, i)$Lisp
     exactDivide(p,q) == jbinfunc("divexact", p, q)
     (p1:% exquo p2:%) ==
       ret : JLObjTuple := jbinfunc("divides", p1, p2)
       not junbfunc("first", ret) => "failed"
       junfunc("last", ret)@%
 
-    characteristic() ==
-      jlEvalString(concat(["characteristic(", NUPSRing, "[1])"]))
+    characteristic() == characteristic()$R
     variable(s : %) == x
     coefficient(s : %, n : NNI) ==
-      jlref(concat ["coeff(", getind(s),",", string(n) ")"])$R
-    valuation(s) == jlEvalString(concat ["valuation(", getind(s),")"])
+      make_jlref_wcall2_integer("coeff", s, n)$Lisp
+    valuation(s) == jl_call1_int64_wrapped_index("valuation", jlId(s))$Lisp
 
     reSlash := jlRegex("//")
     subSlash := jlSubstitute("/")
@@ -137,16 +141,13 @@ NMUnivariatePowerSeries(R, x, prec, abs) : Exports == Implementation where
       s1 : % / s2 : R == jbinfunc("/", s1, s2)
       s1 : % * s2 : R == jbinfunc("*", s1, s2)
       s1 : % * s2 : Fraction(INT) ==
-        jlref(concat [getind(s1), "*",
-          string(numer s2) "//", string(denom(s2))])
+        jbinfunc("*", s1, coerce(coerce(s2)@NMFraction(NMInteger))@R)
       s1 : % + s2 : Fraction(INT) ==
-        jlref(concat [getind(s1), "+",
-          string(numer s2) "//", string(denom(s2))])
+        jbinfunc("+", s1, coerce(coerce(s2)@NMFraction(NMInteger))@R)
       s1 : % - s2 : Fraction(INT) ==
-        jlref(concat [getind(s1), "-",
-          string(numer s2) "//", string(denom(s2))])
+        jbinfunc("-", s1, coerce(coerce(s2)@NMFraction(NMInteger))@R)
       s1 : % / s2 : NMInteger == jbinfunc("/", s1, s2)
-      s1 : % / s2 : INT == jlref(concat [getind(s1), "/", string(s2)])
+      s1 : % / s2 : INT == make_jlref_wcall2_integer("/", s1, s2)$Lisp
 
       sin(s) == junfunc("sin", s)
       cos(s) == junfunc("cos", s)
@@ -243,7 +244,7 @@ NMUnivariateLaurentSeries(R, x, prec) : Exports == Implementation where
       "+" : (%, Fraction(INT)) -> %
       ++ x + n is the addition operation.
       "-" : (%, Fraction(INT)) -> %
-      ++ x - n is the addition operation.
+      ++ x - n is the subtraction operation.
     variable : % -> Symbol
     ++ variable(f) returns the (unique) Laurent series variable of
     ++ the power series f.
@@ -256,78 +257,78 @@ NMUnivariateLaurentSeries(R, x, prec) : Exports == Implementation where
     sqrt : % -> %
     ++ sqrt(f) returns the square root of f if it exists, a Julia error
     ++ is thrown if f has no square root.
-    monomial? : % -> Boolean
-    ++ monomial?(f) tests if f is a single monomial.
     if R has PartialDifferentialRing Symbol then
       PartialDifferentialRing Symbol
     integrate : % -> %
     ++ integrate(f(x)) returns an anti-derivative of the power series
     ++ \spad{f(x)} with constant coefficient 0.
     coerce   : Variable(x) -> %
-    ++ coerce(x) converts the variable x to a Nemo univariate power series.
+    ++ coerce(x) converts the variable x to a Nemo univariate Laurent series.
   Implementation ==> add
     import from JLUtilityFunctions
     import from JLStringUtilities
     jlInitialize(true)
 
     tmp : SExpression := devaluate(R)$Lisp
-    op_of_Ring : Symbol := CAR(tmp)$Lisp
 
-    NRing : String := string(op_of_Ring)
-    NULSRing := concat(["NULS", FORMAT(false, "~a", tmp)$Lisp,
-        string(prec) , string(x)])
+    rstr : String := FORMAT(false, "~a", tmp)$Lisp
+    NULSRing := concat(["NULS", rstr,
+        "__", string(prec), "__", string(x)])
     NULSRing := jlRegexReplace(NULSRing,jlRegex("[(|)|\s\:]"),
       jlSubstitute(""))
 
     -- Set up the ring
-    -- Use a tuple to do not define x in the Julia main namespace
-    ++ to avoid reusing previous Ring when redefining x,
-    ++ FriCAS will not always reconstruct the new Ring in Julia.
-    jlEvalString(concat([NULSRing, "=laurent_series_ring(",
-      jlNMRing()$R, ",", string(prec), ",_"", string(x),"_")"]))
+    -- Use a tuple to avoid defining x in the Julia main namespace
+    -- to avoid reusing previous Ring when redefining x,
+    -- FriCAS will not always reconstruct the new Ring in Julia.
+    tuple : Boolean := jbinbfunc("isa", jobject(jlNMRing()$R)$JLObject,
+      jobject("Tuple")$JLObject)
+    if tuple then
+      jlEvalString(concat([NULSRing, "=laurent_series_ring(",
+        jlNMRing()$R, "[1],", string(prec), ",_"", string(x),"_")"]))
+    else
+      jlEvalString(concat([NULSRing, "=laurent_series_ring(",
+        jlNMRing()$R, ",", string(prec), ",_"", string(x),"_")"]))
 
     0 == jlref(concat(["zero(", NULSRing, "[1])"]))
     1 == jlref(concat(["one(", NULSRing, "[1])"]))
+    monomial?(s) == junbfunc("is_monomial", s)
 
     a : R * b : % == jbinfunc("*",a,b)
     a : % * b : R == jbinfunc("*",a,b)
-    i : INT  * b : % == jlref(concat [string(i),"*" ,getind(b)])
-    a : % * i : INT  == jlref(concat [getind(a),"*" , string(i)])
-    i : NNI  * b : % == jlref(concat [string(i),"*" ,getind(b)])
-    a : % * i : NNI  == jlref(concat [getind(a),"*" , string(i)])
-    i : PI  * b : % == jlref(concat [string(i),"*" ,getind(b)])
-    a : % * i : PI == jlref(concat [getind(a),"*" , string(i)])
-    a : % ^ i : PI  == jlref(concat [getind(a),"^", string(i)])
-    a : % ^ i : NNI  == jlref(concat [getind(a),"^", string(i)])
-    a : % ^ i : INT  == jlref(concat [getind(a),"^", string(i)])
+    i : INT  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : INT  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    i : NNI  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : NNI  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    i : PI  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : PI == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % ^ i : PI  == make_jlref_wcall2_integer("^", a, i)$Lisp
+    a : % ^ i : NNI  == make_jlref_wcall2_integer("^", a, i)$Lisp
+    a : % ^ i : INT  == make_jlref_wcall2_integer("^", a, i)$Lisp
     if R has Algebra NMFraction(NMInteger) then
       exp(s) == junfunc("exp", s)
       log(s) == junfunc("log", s)
       s1 : % / s2 : R == jbinfunc("/", s1, s2)
       s1 : % * s2 : R == jbinfunc("*", s1, s2)
       s1 : % * s2 : Fraction(INT) ==
-        jlref(concat [getind(s1), "*",
-          string(numer s2) "//", string(denom(s2))])
+        jbinfunc("*", s1, coerce(coerce(s2)@NMFraction(NMInteger))@R)
       s1 : % + s2 : Fraction(INT) ==
-        jlref(concat [getind(s1), "+",
-          string(numer s2) "//", string(denom(s2))])
+        jbinfunc("+", s1, coerce(coerce(s2)@NMFraction(NMInteger))@R)
       s1 : % - s2 : Fraction(INT) ==
-        jlref(concat [getind(s1), "-",
-          string(numer s2) "//", string(denom(s2))])
+        jbinfunc("-", s1, coerce(coerce(s2)@NMFraction(NMInteger))@R)
       s1 : % / s2 : NMInteger == jbinfunc("/", s1, s2)
-      s1 : % / s2 : INT == jlref(concat [getind(s1), "/", string(s2)])
+      s1 : % / s2 : INT == make_jlref_wcall2_integer("/", s1, s2)$Lisp
     exactDivide(p,q) == jbinfunc("divexact", p, q)
     (p1:% exquo p2:%) ==
       ret : JLObjTuple := jbinfunc("divides", p1, p2)
       not junbfunc("first", ret) => "failed"
       junfunc("last", ret)@%
 
-    characteristic() ==
-      jlEvalString(concat(["characteristic(", NULSRing, "[1])"]))
+    characteristic() == characteristic()$R
     variable(s : %) == x
     coefficient(s : %, n : INT) ==
-      jlref(concat ["coeff(", getind(s),",", string(n) ")"])$R
-    valuation(s) == jlEvalString(concat ["valuation(",getind(s),")"])
+      make_jlref_wcall2_integer("coeff", s, n)$Lisp
+    valuation(s) == jl_call1_int64_wrapped_index("valuation", jlId(s))$Lisp
 
     reSlash := jlRegex("//")
     subSlash := jlSubstitute("/")
@@ -378,8 +379,6 @@ NMUnivariatePuiseuxSeries(R, x, prec) : Exports == Implementation where
   Exports ==> Join(NMCommutativeRing,
         PowerSeriesCategory(R, Fraction(INT), SingletonAsOrderedSet)) with
     DifferentialRing
-    monomial? : % -> Boolean
-    ++ monomial?(f) tests if f is a single monomial.
     "*"   : (%, INT) -> %
     ++ s * n is the product of s with an integer.
     "*"   : (%, NNI) -> %
@@ -406,7 +405,7 @@ NMUnivariatePuiseuxSeries(R, x, prec) : Exports == Implementation where
       "+" : (%, Fraction(INT)) -> %
       ++ x + n is the addition operation.
       "-" : (%, Fraction(INT)) -> %
-      ++ x - n is the addition operation.
+      ++ x - n is the subtraction operation.
     variable : % -> Symbol
     ++ variable(f) returns the (unique) Puiseux series variable of
     ++ the power series f.
@@ -436,35 +435,41 @@ NMUnivariatePuiseuxSeries(R, x, prec) : Exports == Implementation where
     jlInitialize(true)
 
     tmp : SExpression := devaluate(R)$Lisp
-    op_of_Ring : Symbol := CAR(tmp)$Lisp
 
-    NRing : String := string(op_of_Ring)
-    NUPSXRing := concat(["NUPXS", FORMAT(false, "~a", tmp)$Lisp,
-        string(prec) , string(x)])
+    rstr : String := FORMAT(false, "~a", tmp)$Lisp
+    NUPSXRing := concat(["NUPXS", rstr,
+        "__", string(prec), "__", string(x)])
     NUPSXRing := jlRegexReplace(NUPSXRing,jlRegex("[(|)|\s\:]"),
       jlSubstitute(""))
 
     -- Set up the ring
-    -- Use a tuple to do not define x in the Julia main namespace
-    ++ to avoid reusing previous Ring when redefining x,
-    ++ FriCAS will not always reconstruct the new Ring in Julia.
-    jlEvalString(concat([NUPSXRing, "=puiseux_series_ring(",
-      jlNMRing()$R, ",", string(prec), ",_"", string(x),"_")"]))
+    -- Use a tuple to avoid defining x in the Julia main namespace
+    -- to avoid reusing previous Ring when redefining x,
+    -- FriCAS will not always reconstruct the new Ring in Julia.
+    tuple : Boolean := jbinbfunc("isa", jobject(jlNMRing()$R)$JLObject,
+      jobject("Tuple")$JLObject)
+    if tuple then
+      jlEvalString(concat([NUPSXRing, "=puiseux_series_ring(",
+        jlNMRing()$R, "[1],", string(prec), ",_"", string(x),"_")"]))
+    else
+      jlEvalString(concat([NUPSXRing, "=puiseux_series_ring(",
+        jlNMRing()$R, ",", string(prec), ",_"", string(x),"_")"]))
 
     0 == jlref(concat(["zero(", NUPSXRing, "[1])"]))
     1 == jlref(concat(["one(", NUPSXRing, "[1])"]))
+    monomial?(s) == junbfunc("is_monomial", s)
 
     a : R * b : % == jbinfunc("*",a,b)
     a : % * b : R == jbinfunc("*",a,b)
-    i : INT  * b : % == jlref(concat [string(i),"*" ,getind(b)])
-    a : % * i : INT  == jlref(concat [getind(a),"*" , string(i)])
-    i : NNI  * b : % == jlref(concat [string(i),"*" ,getind(b)])
-    a : % * i : NNI  == jlref(concat [getind(a),"*" , string(i)])
-    i : PI  * b : % == jlref(concat [string(i),"*" ,getind(b)])
-    a : % * i : PI == jlref(concat [getind(a),"*" , string(i)])
-    a : % ^ i : PI  == jlref(concat [getind(a),"^", string(i)])
-    a : % ^ i : NNI  == jlref(concat [getind(a),"^", string(i)])
-    a : % ^ i : INT  == jlref(concat [getind(a),"^", string(i)])
+    i : INT  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : INT  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    i : NNI  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : NNI  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    i : PI  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : PI == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % ^ i : PI  == make_jlref_wcall2_integer("^", a, i)$Lisp
+    a : % ^ i : NNI  == make_jlref_wcall2_integer("^", a, i)$Lisp
+    a : % ^ i : INT  == make_jlref_wcall2_integer("^", a, i)$Lisp
     a : % ^ q : Fraction(INT)  ==
       jlref(concat [getind(a),"^(", string(numer q),"//", string(denom q),")"])
     if R has Algebra NMFraction(NMInteger) then
@@ -473,34 +478,30 @@ NMUnivariatePuiseuxSeries(R, x, prec) : Exports == Implementation where
       s1 : % / s2 : R == jbinfunc("/", s1, s2)
       s1 : % * s2 : R == jbinfunc("*", s1, s2)
       s1 : % * s2 : Fraction(INT) ==
-        jlref(concat [getind(s1), "*",
-          string(numer s2) "//", string(denom(s2))])
+        jbinfunc("*", s1, coerce(coerce(s2)@NMFraction(NMInteger))@R)
       s1 : % + s2 : Fraction(INT) ==
-        jlref(concat [getind(s1), "+",
-          string(numer s2) "//", string(denom(s2))])
+        jbinfunc("+", s1, coerce(coerce(s2)@NMFraction(NMInteger))@R)
       s1 : % - s2 : Fraction(INT) ==
-        jlref(concat [getind(s1), "-",
-          string(numer s2) "//", string(denom(s2))])
+        jbinfunc("-", s1, coerce(coerce(s2)@NMFraction(NMInteger))@R)
       s1 : % / s2 : NMInteger == jbinfunc("/", s1, s2)
-      s1 : % / s2 : INT == jlref(concat [getind(s1), "/", string(s2)])
+      s1 : % / s2 : INT == make_jlref_wcall2_integer("/", s1, s2)$Lisp
     exactDivide(p,q) == jbinfunc("divexact", p, q)
     (p1:% exquo p2:%) ==
       ret : JLObjTuple := jbinfunc("divides", p1, p2)
       not junbfunc("first", ret) => "failed"
       junfunc("last", ret)@%
 
-    characteristic() ==
-      jlEvalString(concat(["characteristic(", NUPSXRing, "[1])"]))
+    characteristic() == characteristic()$R
     variable(s : %) == x
     coefficient(s : %, n : INT) ==
-      jlref(concat ["coeff(", getind(s),",", string(n) ")"])$R
+      make_jlref_wcall2_integer("coeff", s, n)$Lisp
     coefficient(s: %, q: Fraction(INT)) ==
       jlref(concat ["coeff(", getind(s),",",
         string(numer q),"//",string(denom q) ,")"])$R
     valuation(s) ==
-      v : JLObject := jlref(concat(["valuation(", getind(s), ")"]))$JLObject
-      num : INT := jlEvalString(concat(["numerator(", getind(v), ")"]))@INT
-      den : INT := jlEvalString(concat(["denominator(", getind(v), ")"]))@INT
+      v : JLObject := junfunc("valuation", s)
+      num : INT := jl_call1_int64_wrapped_index("numerator", jlId(v))$Lisp
+      den : INT := jl_call1_int64_wrapped_index("denominator", jlId(v))$Lisp
       num / den
 
     reSlash := jlRegex("//")
