@@ -2,7 +2,6 @@
 ++ Special functions computed using Julia's ecosystem.
 JLFloatSpecialFunctions() : Exports == Implementation where
   JF ==> JLFloat
-  getind(a) ==> concat(["getindex(refs,", string(jlId(a)), ")"])
   Exports ==> with
 
     ldexp : (JF, Integer) -> JF
@@ -20,7 +19,7 @@ JLFloatSpecialFunctions() : Exports == Implementation where
     cospi : JF -> JF
     ++ cospi(x) computes cos(pi*x) more accurately.
     cosc  : JF -> JF
-    ++ cosc(x) computes cos(pi*x)/x−sin(pi*x)/(pi*x^2)
+    ++ cosc(x) computes cos(pi*x)/x-sin(pi*x)/(pi*x^2)
     ++ if x~=0, and 0 if x=0 i.e. the derivative of sinc(x).
     tand  : JF -> JF
     ++ tand(x) computes tangent of x, where x is in degrees.
@@ -56,7 +55,7 @@ JLFloatSpecialFunctions() : Exports == Implementation where
 
   Implementation ==> add
 
-    ldexp(x,n) == jlref(concat(["ldexp(", getind(x), ",", string(n), ")"]))$JF
+    ldexp(x, n) == make_jlref_wcall2_integer("ldexp", x, n)$Lisp
 
     sinpi(x) == jlApply("sinpi", x)
     sinc(x)  == jlApply("sinc", x)

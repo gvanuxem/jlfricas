@@ -17,7 +17,7 @@ JLFloatSpecialFunctions2() : Exports == Implementation where
     Gamma : (JF, JF) -> JF
     ++ Gamma(a,z) computes upper incomplete gamma function \Gamma(a,z).
     logGamma : (JF, JF) -> JF
-    ++ logGamma(a,z) computes accurate log(gamma(a,x)) for large arguments.
+    ++ logGamma(a,z) computes accurate log(gamma(a,z)) for large arguments.
     Beta : (JF, JF) -> JF
     ++ Beta(x,y) computes beta function at x,y.
     logBeta : (JF, JF) -> JF
@@ -30,7 +30,7 @@ JLFloatSpecialFunctions2() : Exports == Implementation where
     Ei : JF -> JF
     ++ Ei(x) computes exponential integral Ei(x).
 
-    -- Error Functions, Dawson’s and Fresnel Integrals
+    -- Error Functions
 
     erf : JF -> JF
     ++ erf(x) computes error function at x.
@@ -96,7 +96,7 @@ JLFloatSpecialFunctions2() : Exports == Implementation where
     expint(nu, z) == jlApply("expint", nu, z)
     Ei(x) == jlApply("expinti", x)
 
-    -- Error Functions, Dawson’s and Fresnel Integrals
+    -- Error Functions
 
     erf(x) == jlApply("erf", x)
     erf(x,y) == jlApply("erf", x, y)
@@ -123,6 +123,4 @@ JLFloatSpecialFunctions2() : Exports == Implementation where
 
     eta(x) == jlApply("eta", x)
     riemannZeta(x) == jlApply("zeta", x)
-
-
 
