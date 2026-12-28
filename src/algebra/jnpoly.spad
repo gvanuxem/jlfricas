@@ -33,6 +33,9 @@ NMGeneralizedPolynomialCategory(R : NMRing, VarSet : OrderedSet) : Category ==
 ++ Univariate polynomial domain using the Nemo Julia package
 ++ Author: G. Vanuxem
 ++ Date Created: March, 2024
+++ Description: This domain uses the Nemo Julia package to
+++ represent univariate polynomials. It is a wrapper around the
+++ Nemo univariate polynomial type.
 ++ Nested polynomials Fatemans's benchmark:
 ++ \example{R:=NUP(NINT,'x)}
 ++ \example{x:=x::R}
@@ -71,10 +74,10 @@ NMUnivariatePolynomial(R : NMRing, x : Symbol):
     term? : % -> Boolean
     ++ term?(p) checks whether or not p is a one term polynomial.
     termRecursive? : % -> Boolean
-    ++ termRecursive?(p) checks whether or not p as one term,
+    ++ termRecursive?(p) checks whether or not p is one term,
     ++ recursively (all scalar types).
     monic? : % -> Boolean
-    ++ monic?(p) checks whether or not p  monic.
+    ++ monic?(p) checks whether or not p is monic.
     square? : % -> Boolean
     ++ square?(p) checks whether or not p is a perfect square.
     if R has IntegerNumberSystem or R has
@@ -201,8 +204,11 @@ NMUnivariatePolynomial(R : NMRing, x : Symbol):
     NUPRing := jlRegexReplace(NUPRing,jlRegex("[(|)|\s]"),
       jlSubstitute(""))
 
+    reSkip := jlRegex("[\[|{|O]")
+    reSlash := jlRegex("//")
+    subSlash := jlSubstitute("/")
     strToPoly(s : String) : Union(Polynomial(Fraction Integer), "failed") ==
-      jlRegexMatch?(s, jlRegex("[\[|{|O]")) => "failed"
+      jlRegexMatch?(s, reSkip) => "failed"
       str := concat("0$Polynomial(Fraction Integer)+", s)
       af := parse(str)$InputForm
       av := interpret_in_new_env(af)$InputForm
@@ -240,10 +246,12 @@ NMUnivariatePolynomial(R : NMRing, x : Symbol):
           getind(p),")"]))$JLVector(NMAlgebraicNumber)
       minimalPolynomial(p : NMAlgebraicNumber) : % ==
         jlref(concat(["minpoly(", NUPRing, "[1],", getind(p),")"]))
-      p : % + q : Fraction(Integer) == jbinfunc("+", p, coerce(q)@NRAT)
-      p : % * q : Fraction(Integer) == jbinfunc("*", p, coerce(q)@NRAT)
-      q : Fraction(Integer) + p : % == jbinfunc("+", coerce(q)@NRAT, p)
-      q : Fraction(Integer) * p : % == jbinfunc("*", coerce(q)@NRAT, p)
+    if R has Algebra(NMFraction(NMInteger)) then
+      p : % + q : Fraction(Integer) == jbinfunc("+", p, coerce(coerce(q)@NRAT)@R)
+      p : % * q : Fraction(Integer) == jbinfunc("*", p, coerce(coerce(q)@NRAT)@R)
+      q : Fraction(Integer) + p : % == jbinfunc("+", coerce(coerce(q)@NRAT)@R, p)
+      q : Fraction(Integer) * p : % == jbinfunc("*", coerce(coerce(q)@NRAT)@R, p)
+    if R is NMFraction(NMInteger) then
       (p / q) : % == jbinfunc("/" ,p, q)
 
     jnup(up) : % ==
@@ -310,18 +318,20 @@ NMUnivariatePolynomial(R : NMRing, x : Symbol):
         junfunc("last", ret)@%
       p/(r : R) == inv(r)*p
       unitNormal(p) ==
+        zero? p => [1, 0, 1]
         unitC : R := junfunc("canonical_unit", p)
         a := inv unitC
         [unitC::%, p * a , a::%]
       unitCanonical(p) ==
+        zero? p => 0
         a : R := junfunc("canonical_unit", p)
         p * inv a
     else
       recip(p) ==
-        unit?(p) => p
-        "failed"
-    characteristic() ==
-      jlEvalString(concat(["characteristic(", NUPRing,"[1])"]))
+        ret : JLObjTuple := jbinfunc("divides", 1, p)
+        not junbfunc("first", ret) => "failed"
+        junfunc("last", ret)@%
+    characteristic() == characteristic()$R
     -- monomial(coef, exp) is implemented above
     reductum(p) == junfunc("tail",p)
     gcd(p1,p2)  == jbinfunc("gcd",p1,p2)
@@ -330,7 +340,7 @@ NMUnivariatePolynomial(R : NMRing, x : Symbol):
     primitivePart(p) == junfunc("primpart", p)
     discriminant(p) == junfunc("discriminant", p)
     resultant(p1, p2) == jbinfunc("resultant", p1, p2)
-    length(p) == parsei(string(junfunc("length", p)))
+    length(p) == jl_call1_int64_wrapped_index("length", jlId(p))$Lisp
     factor(p : %) : NMFactored(%) == factor(p)$NMFactored(%)
     factor(p : %) : Factored(%) == factor(p)$NMFactored(%)
 
@@ -347,6 +357,7 @@ NMUnivariatePolynomial(R : NMRing, x : Symbol):
       junfunc("constant_coefficient", p)
     degree(p) == jl_call1_int64_wrapped_index("degree", jlId(p))$Lisp
     minimumDegree(p) ==
+      zero? p => 0
       jlEvalString(concat(["findfirst(!iszero, _
         collect(coefficients(", getind(p),")))-1"]))@NNI
     leadingTerm(p) ==
@@ -414,7 +425,7 @@ NMUnivariatePolynomial(R : NMRing, x : Symbol):
     coerce(c : R) ==  jlref(concat([NUPRing,"[1](",getind(c),")"]))
     coerce(p : %) : OutputForm ==
       --outputForm(listOfTerms(p) pretend SUP, outputForm x) -- too expensive
-      str := jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
+      str := jlRegexReplace(string(p), reSlash, subSlash)
       nprint => message(str)
       (ret := strToPoly(str)) case "failed" => message(str)
       coerce(ret)
@@ -423,6 +434,9 @@ NMUnivariatePolynomial(R : NMRing, x : Symbol):
 ++ Univariate laurent polynomial domain using the AbstractAlgebra Julia package
 ++ Author: G. Vanuxem
 ++ Date Created: Dec, 2024
+++ Description: This domain uses the AbstractAlgebra Julia package to
++++ represent univariate laurent polynomials. It is a wrapper around the
++++ AbstractAlgebra univariate laurent polynomial type.
 -- TODO: eval, elt, subst, compose, evaluate
 -- TODO: *term*, truncate, mullow, *degree, reverse, integrate,
 -- constantMonomial checks
@@ -532,9 +546,12 @@ NMUnivariateLaurentPolynomial(R : NMRing, x : Symbol):
       q : Fraction(Integer) * p : % == jbinfunc("*", coerce(q)@NRAT, p)
       (p  / q) : % == jbinfunc("/" ,p, q)
 
+    reSlash := jlRegex("//")
+    subSlash := jlSubstitute("/")
     jlNMRing() == NULPRing
     jlObject() == jlEvalString(concat(["string(", NULPRing,")"]))@String
 
+    characteristic() == characteristic()$R
     0 == jlref(concat(["zero(", NULPRing, "[1])"]))
     1 == jlref(concat(["one(", NULPRing, "[1])"]))
     p1 = p2 == jbinbfunc("==", p1, p2)
@@ -549,15 +566,15 @@ NMUnivariateLaurentPolynomial(R : NMRing, x : Symbol):
 
     a : R * b : % == jbinfunc("*",a,b)
     a : % * b : R == jbinfunc("*",a,b)
-    i : INT  * b : % == jbinfunc("*", coerce(i)@NINT, b)
-    a : % * i : INT  == jbinfunc("*", a, coerce(i)@NINT)
-    i : NNI  * b : % == jbinfunc("*", coerce(i)@NINT, b)
-    a : % * i : NNI  == jbinfunc("*", a, coerce(i)@NINT)
-    i : PI  * b : % == jbinfunc("*", coerce(i)@NINT, b)
-    a : % * i : PI == jbinfunc("*", a, coerce(i)@NINT)
-    a : % ^ i : PI  == jbinfunc("^", a, coerce(i pretend Integer)@NINT)
-    a : % ^ i : NNI  == jbinfunc("^", a, coerce(i pretend Integer)@NINT)
-    a : % ^ i : Integer  == jbinfunc("^", a, coerce(i)@NINT)
+    i : INT  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : INT  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    i : NNI  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : NNI  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    i : PI  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : PI == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % ^ i : PI  == make_jlref_wcall2_integer("^", a, i)$Lisp
+    a : % ^ i : NNI  == make_jlref_wcall2_integer("^", a, i)$Lisp
+    a : % ^ i : Integer  == make_jlref_wcall2_integer("^", a, i)$Lisp
     exactDivide(p,q) == jbinfunc("divexact", p, q)
     (p1:% exquo p2:%) ==
       ret : JLObjTuple := jbinfunc("divides", p1, p2)
@@ -571,7 +588,7 @@ NMUnivariateLaurentPolynomial(R : NMRing, x : Symbol):
     --pseudoRemainder(p1,p2) == jbinfunc("pseudorem",p1,p2)
     if R has DivisionRing then
       recip(p) ==
-        ret : JLObjTuple := jbinfunc("divides", 1$R, p)
+        ret : JLObjTuple := jbinfunc("divides", 1$%, p)
         not junbfunc("first", ret) => "failed"
         junfunc("last", ret)@%
       p/r : R == inv(r)*p -- TODO
@@ -584,8 +601,9 @@ NMUnivariateLaurentPolynomial(R : NMRing, x : Symbol):
         p * inv a
     else
       recip(p) ==
-        unit?(p) => p
-        "failed"
+        ret : JLObjTuple := jbinfunc("divides", 1$%, p)
+        not junbfunc("first", ret) => "failed"
+        junfunc("last", ret)@%
 
     -- Using Nemo factorisation (can be different, over rationals for example)
     -- another method is used for NUP
@@ -598,23 +616,23 @@ NMUnivariateLaurentPolynomial(R : NMRing, x : Symbol):
     reductum(p) == junfunc("tail",p)
     gcd(p1,p2)  == jbinfunc("gcd",p1,p2)
     lcm(p1,p2)  == jbinfunc("lcm",p1,p2)
-    content(p : %)  == jlref(concat(["content(", getind(p), ")"]))$R
-    length(p) == jlEvalString(concat(["length(", getind(p), ")"]))@NNI
+    content(p : %)  == junfunc("content", p)
+    length(p) == jl_call1_int64_wrapped_index("length", jlId(p))$Lisp
     factor(p : %) : NMFactored(%) == factor(p)$NMFactored(%)
     -- error no method degree
     factor(p : %) : Factored(%) == factor(p)$NMFactored(%)
 
     coefficient(p : %, n : NNI) ==
-      jlref(concat ["coeff(", getind(p),",", string(n), ")"])$R
+      make_jlref_wcall2_integer("coeff", p, n)$Lisp
     coefficients(p : %, r : Segment(Integer)) ==
       jlref(concat ["coeff.(", getind(p),",",
         string(low(r)),":", string(high(r)), ")"])$JLVector(R)
     leadingCoefficient(p : %) ==
       junfunc("leading_coefficient", p)
     trailingCoefficient(p) ==
-      jlref(concat ["trailing_coefficient(", getind(p),")"])$R
+      junfunc("trailing_coefficient", p)
     constantCoefficient(p) ==
-      jlref(concat ["constant_coefficient(", getind(p),")"])$R
+      junfunc("constant_coefficient", p)
     --degree(p) == jlEvalString(concat(["degree(", getind(p),")"]))@NNI
     minimumDegree(p) : INT == jlEvalString(concat [getind(p), ".mindeg"])
 
@@ -632,7 +650,7 @@ NMUnivariateLaurentPolynomial(R : NMRing, x : Symbol):
     coerce(i : Integer) == jlref(concat([NULPRing,"[1](",string(i),")"]))
     coerce(c : R) == jlref(concat [NULPRing,"[1](", getind(c),")"])
     coerce(p : %) : OutputForm ==
-      message jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
+      message jlRegexReplace(string(p), reSlash, subSlash)
 
 )abbrev domain INPOLY InnerNMPolynomial
 ++ Generic sparse multivariate polynomial domain using
@@ -737,13 +755,6 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
     import from JLStringUtilities
     jlInitialize(true)
 
-    strToPoly(s : String) : Union(Expression(Fraction Integer), "failed") ==
-      jlRegexMatch?(s, jlRegex("[\[|{|O]")) => "failed"
-      str := concat("0$Expression(Fraction Integer)+", s)
-      af := parse(str)$InputForm
-      av := interpret_in_new_env(af)$InputForm
-      retractIfCan(av)$AnyFunctions1(Expression(Fraction Integer))
-
     nprint := false
     jlNMOutput(flag) ==
       oldnp := nprint
@@ -769,8 +780,11 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
       jlEvalString(concat([NUNPRing, "=universal_polynomial_ring(",
         jlNMRing()$R,";internal_ordering=", string(Ordering),")"]))
 
+    reSkip := jlRegex("[\[|{|O]")
+    reSlash := jlRegex("//")
+    subSlash := jlSubstitute("/")
     strToPoly(s : String) : Union(Polynomial(Fraction Integer), "failed") ==
-      jlRegexMatch?(s, jlRegex("[\[|{|O]")) => "failed"
+      jlRegexMatch?(s, reSkip) => "failed"
       str := concat("0$Polynomial(Fraction Integer)+", s)
       af := parse(str)$InputForm
       av := interpret_in_new_env(af)$InputForm
@@ -805,12 +819,12 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
 
     a : R * b : % == jbinfunc("*",a,b)
     a : % * b : R == jbinfunc("*",a,b)
-    i : INT  * b : % == jbinfunc("*", coerce(i)@NINT, b)
-    a : % * i : INT  == jbinfunc("*", a, coerce(i)@NINT)
-    a : % * i : PI  == jbinfunc("*", a, coerce(i pretend Integer)@NINT)
-    a : % * i : NNI  == jbinfunc("*", a, coerce(i pretend Integer)@NINT)
-    a : % ^ i : PI  == jbinfunc("^", a, coerce(i pretend Integer)@NINT)
-    a : % ^ i : NNI  == jbinfunc("^", a, coerce(i pretend Integer)@NINT)
+    i : INT  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : INT  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % * i : PI  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % * i : NNI  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % ^ i : PI  == make_jlref_wcall2_integer("^", a, i)$Lisp
+    a : % ^ i : NNI  == make_jlref_wcall2_integer("^", a, i)$Lisp
     exactDivide(p,q) == jbinfunc("divexact", p, q)
 
     monomial(c : R, k : IndexedExponents(Symbol)) : % ==
@@ -834,8 +848,7 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
       ret : JLObjTuple := jbinfunc("divides", p1, p2)
       not junbfunc("first", ret) => "failed"
       junfunc("last", ret)@%
-    characteristic() ==
-      jlEvalString(concat(["characteristic(", NUNPRing,"[1])"]))
+    characteristic() == characteristic()$R
     reductum(p) == junfunc("tail",p)
     differentiate(p : %, v : Symbol) : % == jbinfunc("derivative", p, v::%)
 
@@ -879,8 +892,8 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
     ringSymbols(p : %) : List(Symbol) ==
       l : List(Symbol) := []
       v : JLVector(JLObject) := jlref(concat ["symbols(parent(getindex(refs,", string(jlId(p)), ")))"])$JLVector(JLObject)
-      for i in 1..#v repeat
-        l := concat(l, string(v.i)::Symbol)
+      for i in #v..1 by -1 repeat
+        l := cons(string(qelt(v, i))::Symbol, l)
       l
     mainVariable(p : %) : Union(Symbol, "failed") ==
       junbfunc("is_constant", p) => "failed"
@@ -893,7 +906,7 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
       for i in 1..#v repeat
         l := concat!(l, string(v.i)::Symbol)
       l
-    length(p) == jlEvalString(concat(["length(", getind(p),")"]))
+    length(p) == jl_call1_int64_wrapped_index("length", jlId(p))$Lisp
 
     coefficients(p) : JLVector(R) ==
       jlref(concat ["collect(coefficients(", getind(p),"))"])
@@ -904,23 +917,21 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
     leadingMonomial(p) == junfunc("leading_term", p)
     leadingCoefficient(p : %) ==
       junfunc("leading_coefficient", p)
-    trailingCoefficient(p) ==
-      jlref(concat ["trailing_coefficient(", getind(p),")"])$R
-    constantCoefficient(p) ==
-      jlref(concat ["constant_coefficient(", getind(p),")"])$R
+    trailingCoefficient(p) == junfunc("trailing_coefficient", p)
+    constantCoefficient(p) == junfunc("constant_coefficient", p)
     monomials(p) : List(%) ==
       vmon := jlref(concat ["collect(terms(", getind(p),"))"])$JLVector(%)
       l : List(%) := []
-      for i in 1..#vmon repeat
-        l := concat(l, vmon.i)
+      for i in #vmon..1 by -1 repeat
+        l := cons(qelt(vmon, i), l)
       l
     monomials(p) : JLVector(%) ==
       jlref(concat ["collect(terms(", getind(p),"))"])$JLVector(%)
     primitiveMonomials(p) : List(%) ==
       terms := jlref(concat ["collect(monomials(", getind(p),"))"])$JLVector(%)
       l : List(%) := []
-      for i in 1..#terms repeat
-        l := concat(l, terms.i)
+      for i in #terms..1 by -1 repeat
+        l := cons(qelt(terms, i), l)
       l
 
     -- TODO to FriCAS array returns
@@ -983,16 +994,19 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
       jlEvalString(concat(["degree(", getind(p),",", string(index),")"]))@NNI
 
     recip(p) ==
-      unit?(p) => p
-      "failed"
+      ret : JLObjTuple := jbinfunc("divides", 1$%, p)
+      not junbfunc("first", ret) => "failed"
+      junfunc("last", ret)@%
 
     if R has DivisionRing then
       p/r : R == inv(r)*p
       unitNormal(p) ==
+        zero? p => [1, 0, 1]
         unitC : R := junfunc("canonical_unit", p)
         a := inv unitC
         [unitC::%, p * a , a::%]
       unitCanonical(p) ==
+        zero? p => 0
         a : R := junfunc("canonical_unit", p)
         p * inv a
 
@@ -1002,7 +1016,7 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
     --  jlref(ret)
 
     retractIfCan(p : %) : Union(R,"failed") ==
-      junbfunc("is_constant", p) => jlref(string(p))$R
+      junbfunc("is_constant", p) => constantCoefficient(p)
       "failed"
 
     coerce(v : Symbol) ==
@@ -1011,7 +1025,7 @@ InnerNMPolynomial(R : NMRing, Ordering : JLSymbol) : Exports == Implementation w
     coerce(c : R) == jlref(concat([NUNPRing, "(", getind(c),")"]))
     coerce(p : %) : OutputForm ==
       -- reverse order (TODO)
-      str := jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
+      str := jlRegexReplace(string(p), reSlash, subSlash)
       nprint => message(str)
       (ret := strToPoly(str)) case "failed" => message(str)
       coerce(ret)
@@ -1055,17 +1069,17 @@ NMPolynomial(R : NMRing) == InnerNMPolynomial(R, coerce("lex")@JLSymbol)
 ++ used for internal storage can be one of :lex, :deglex or :degrevlex.
 ++ See \url{https://en.wikipedia.org/wiki/Monomial_order}
 ++  For example:
-++   VarSet: List Symbol:=[x,y,z]
-++   V := OrderedVariableList(VarSet)
-++   -- eventually, for later use
-++   -- See SparseMultivariatePolynomial
-++   -- E := IndexedExponents V
-++   PRing := NMP(NINT,VarSet, "lex")
-++   x := x::V::PRing
-++   y := y::V::PRing
-++   z := z:f:V::PRing
-++   p:=x*2+3*y^2+17*z^13
-++   p^7
+++   \example{VarSet: List Symbol:=[x,y,z]}
+++   \example{V := OrderedVariableList(VarSet)}
+++   \example{-- eventually, for later use}
+++   \example{-- See SparseMultivariatePolynomial}
+++   \example{E := IndexedExponents V}
+++   \example{PRing := NMP(NINT,VarSet, "lex")}
+++   \example{x := x::V::PRing}
+++   \example{y := y::V::PRing}
+++   \example{z := z:f:V::PRing}
+++   \example{p:=x*2+3*y^2+17*z^13}
+++   \example{p^7}
 InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
           Ordering : JLSymbol) : Exports == Implementation where
   INT       ==> Integer
@@ -1088,7 +1102,7 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
     ++ monomial?(p) checks whether or not p is a monomial.
     monomialRecursive? : % -> Boolean
     ++ monomialRecursive?(p) checks whether or not p is
-    ++ monomial recurisvely (all scalar types).
+    ++ monomial recursively (all scalar types).
     term? : % -> Boolean
     ++ term?(p) checks whether or not p is a one term polynomial.
     termRecursive? : % -> Boolean
@@ -1110,7 +1124,7 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
       ++ number q (Fraction(Integer))
       "*" : (Fraction(Integer), %) -> %
       ++ q * p is the product of p with a rational
-      ++ q (Fraction(Intger))
+      ++ q (Fraction(Integer))
     "*"      : (%, PositiveInteger) -> %
     ++ * is the positive integer multiplication.
     "*"      : (%, NonNegativeInteger) -> %
@@ -1145,17 +1159,17 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
     degree   : (%, PI) -> NNI
     ++ degree(p,i) returns the degree of the i-th variable.
     length   : % -> NNI
-    ++ length(p) retruns the number of terms of p.
+    ++ length(p) returns the number of terms of p.
     coefficients : % -> JLVector(R)
     ++ coefficients(p) returns a Julia vector of coefficients of p.
     monomials : % -> JLVector(%)
     ++ monomials(p) returns the list of non-zero monomials of p
-    ++ includind its coefficients.
+    ++ including its coefficients.
     primitiveMonomials : % -> JLVector(%)
     ++ primitiveMonomials(p) returns the list of non-zero
     ++ primitive monomials of p i.e. not including its coefficients.
     trailingCoefficient : % -> R
-    ++ trailingCoefficient(p) returns the trailing coefficientof p.
+    ++ trailingCoefficient(p) returns the trailing coefficient of p.
     constantCoefficient : % -> R
     ++ constantCoefficient(p) returns the constant of p.
     internalOrdering : () -> JLObject
@@ -1168,7 +1182,7 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
     leading_monomial : % -> %
     ++ leading_monomial(lp) returns the leading monomial.
     leading_exponent_vector : % -> JLVector(JLObjInt64)
-    ++ leading_exponent_vector(lp) returns the of leading exponent.
+    ++ leading_exponent_vector(lp) returns the leading exponent.
     jlNMOutput : Boolean -> Boolean
     ++ jlNMOutput(bool) controls the output mode.
     ++ Returns the previous output mode.
@@ -1203,9 +1217,11 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
     -- vars for polynomial_ring() arguments
     jvars := first lines formatExpression(lvars::OutputForm)$Format1D
 
-    -- Our Julia ring
-
-    NMPRing := concat([NMPRing, concat(lvars)])
+    -- Our Julia ring (delimited by '_' to avoid collisions like [a,bc] vs [ab,c])
+    varKey : String := ""
+    for vn in lvars repeat
+      varKey := concat([varKey, "__", vn])
+    NMPRing := concat([NMPRing, varKey])
 
     -- Set up the ring
     tuple : Boolean := jbinbfunc("isa", jobject(jlNMRing()$R)$JLObject,
@@ -1219,8 +1235,11 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
         jlNMRing()$R,",", jvars,";internal_ordering=",
           string(Ordering),")"])$String)
 
+    reSkip := jlRegex("[\[|{|O]")
+    reSlash := jlRegex("//")
+    subSlash := jlSubstitute("/")
     strToPoly(s : String) : Union(Polynomial(Fraction Integer), "failed") ==
-      jlRegexMatch?(s, jlRegex("[\[|{|O]")) => "failed"
+      jlRegexMatch?(s, reSkip) => "failed"
       str := concat("0$Polynomial(Fraction Integer)+", s)
       af := parse(str)$InputForm
       av := interpret_in_new_env(af)$InputForm
@@ -1267,12 +1286,12 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
 
     a : R * b : % == jbinfunc("*",a,b)
     a : % * b : R == jbinfunc("*",a,b)
-    i : INT  * b : % == jbinfunc("*", coerce(i)@NINT, b)
-    a : % * i : INT  == jbinfunc("*", a, coerce(i)@NINT)
-    a : % * i : PI  == jbinfunc("*", a, coerce(i pretend Integer)@NINT)
-    a : % * i : NNI  == jbinfunc("*", a, coerce(i pretend Integer)@NINT)
-    a : % ^ i : PI  == jbinfunc("^", a, coerce(i pretend Integer)@NINT)
-    a : % ^ i : NNI  == jbinfunc("^", a, coerce(i pretend Integer)@NINT)
+    i : INT  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : INT  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % * i : PI  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % * i : NNI  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % ^ i : PI  == make_jlref_wcall2_integer("^", a, i)$Lisp
+    a : % ^ i : NNI  == make_jlref_wcall2_integer("^", a, i)$Lisp
     exactDivide(p,q) == jbinfunc("divexact", p, q)
 
     monomial(c : R, k : IndexedExponents(OrderedVariableList(VarSet))) : % ==
@@ -1296,8 +1315,7 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
       ret : JLObjTuple := jbinfunc("divides", p1, p2)
       not junbfunc("first", ret) => "failed"
       junfunc("last", ret)@%
-    characteristic() ==
-      jlEvalString(concat(["characteristic(", NMPRing,"[1])"]))
+    characteristic() == characteristic()$R
     reductum(p) == junfunc("tail",p)
     differentiate(p : %, v : OrderedVariableList(VarSet)) : % ==
       jbinfunc("derivative", p, v::%)
@@ -1350,7 +1368,7 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
       sym : String := jlEvalString(concat ["string(vars(",getind(p),")[1])"])
       variable(sym::Symbol)$OrderedVariableList(VarSet)
     variables(p) == enumerate()$OrderedVariableList(VarSet)
-    length(p) == jlEvalString(concat(["length(", getind(p),")"]))
+    length(p) == jl_call1_int64_wrapped_index("length", jlId(p))$Lisp
     shiftLeft(p,n) == jlref(concat ["shift_left(", getind(p),",", string(n),")"])
     shiftRight(p,n) == jlref(concat ["shift_right(", getind(p),",", string(n),")"])
     shiftLeft!(p,n) ==
@@ -1369,23 +1387,21 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
     leadingMonomial(p) == junfunc("leading_term", p)
     leadingCoefficient(p : %) ==
       junfunc("leading_coefficient", p)
-    trailingCoefficient(p) ==
-      jlref(concat ["trailing_coefficient(", getind(p),")"])$R
-    constantCoefficient(p) ==
-      jlref(concat ["constant_coefficient(", getind(p),")"])$R
+    trailingCoefficient(p) == junfunc("trailing_coefficient", p)
+    constantCoefficient(p) == junfunc("constant_coefficient", p)
     monomials(p) : List(%) ==
       vmon := jlref(concat ["collect(terms(", getind(p),"))"])$JLVector(%)
       l : List(%) := []
-      for i in 1..#vmon repeat
-        l := concat(l, vmon.i)
+      for i in #vmon..1 by -1 repeat
+        l := cons(qelt(vmon, i), l)
       l
     monomials(p) : JLVector(%) ==
       jlref(concat ["collect(terms(", getind(p),"))"])$JLVector(%)
     primitiveMonomials(p) : List(%) ==
       terms := jlref(concat ["collect(monomials(", getind(p),"))"])$JLVector(%)
       l : List(%) := []
-      for i in 1..#terms repeat
-        l := concat(l, terms.i)
+      for i in #terms..1 by -1 repeat
+        l := cons(qelt(terms, i), l)
       l
     -- TODO to FriCAS array returns
     primitiveMonomials(p) : JLVector(%) ==
@@ -1458,8 +1474,9 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
     leading_exponent_vector(p) == junfunc("leading_exponent_vector", p)
 
     recip(p) ==
-      unit?(p) => p
-      "failed"
+      ret : JLObjTuple := jbinfunc("divides", 1$%, p)
+      not junbfunc("first", ret) => "failed"
+      junfunc("last", ret)@%
     if R has DivisionRing then
       p/r : R == inv(r)*p
       unitNormal(p) ==
@@ -1476,7 +1493,7 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
       jlref(ret)
 
     retractIfCan(p : %) : Union(R,"failed") ==
-      junbfunc("is_constant", p) => jlref(string(p))$R
+      junbfunc("is_constant", p) => constantCoefficient(p)
       "failed"
 
     coerce(v : OrderedVariableList(VarSet)) ==
@@ -1486,7 +1503,7 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
     coerce(c : R) == jlref(concat([NMPRing, "[1](", getind(c),")"]))
     coerce(p : %) : OutputForm ==
       -- reverse order (TODO)
-      str := jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
+      str := jlRegexReplace(string(p), reSlash, subSlash)
       nprint => message(str)
       (ret := strToPoly(str)) case "failed" => message(str)
       coerce(ret)
@@ -1510,17 +1527,17 @@ InnerNMMultivariatePolynomial(R : NMRing, VarSet : List Symbol,
 ++ used for internal storage is lexicographic. See
 ++ \url{https://en.wikipedia.org/wiki/Monomial_order}
 ++  For example:
-++   VarSet: List Symbol:=[x,y,z]
-++   V := OrderedVariableList(VarSet)
-++   -- eventually, for later use
-++   -- See SparseMultivariatePolynomial
-++   -- E := IndexedExponents V
-++   PRing := NMP(NINT,VarSet)
-++   x := x::V::PRing
-++   y := y::V::PRing
-++   z := z:f:V::PRing
-++   p:=x*2+3*y^2+17*z^13
-++   p^7
+++   \example{VarSet: List Symbol:=[x,y,z]}
+++   \example{V := OrderedVariableList(VarSet)}
+++   \example{-- eventually, for later use}
+++   \example{-- See SparseMultivariatePolynomial}
+++   \example{E := IndexedExponents V}
+++   \example{PRing := NMP(NINT,VarSet)}
+++   \example{x := x::V::PRing}
+++   \example{y := y::V::PRing}
+++   \example{z := z:f:V::PRing}
+++   \example{p:=x*2+3*y^2+17*z^13}
+++   \example{p^7}
 NMMultivariatePolynomial(R : NMRing, VarSet : List Symbol) ==
           InnerNMMultivariatePolynomial(R, VarSet, coerce("lex")@JLSymbol)
 
@@ -1542,17 +1559,17 @@ NMMultivariatePolynomial(R : NMRing, VarSet : List Symbol) ==
 ++ but the variables are assumed to commute. The monomial ordering
 ++ used for internal storage can be one of :lex, :deglex or :degrevlex.
 ++  For example:
-++   VarSet: List Symbol:=[x,y,z]
-++   V := OrderedVariableList(VarSet)
-++   -- eventually, for later use
-++   -- See SparseMultivariatePolynomial
-++   -- E := IndexedExponents V
-++   LPRing := NMLP(NINT,VarSet)
-++   x := x::V::LPRing
-++   y := y::V::LPRing
-++   z := z::V::LPRing
-++   p:=x*2+3*y^2+17*z^-13
-++   p^7
+++   \example{VarSet: List Symbol:=[x,y,z]}
+++   \example{V := OrderedVariableList(VarSet)}
+++   \example{-- eventually, for later use}
+++   \example{-- See SparseMultivariatePolynomial}
+++   \example{E := IndexedExponents V}
+++   \example{LPRing := NMLP(NINT,VarSet)}
+++   \example{x := x::V::LPRing}
+++   \example{y := y::V::LPRing}
+++   \example{z := z::V::LPRing}
+++   \example{p:=x*2+3*y^2+17*z^-13}
+++   \example{p^7}
 -- TODO: eval, elt, subst, compose, evaluate
 NMMultivariateLaurentPolynomial(R : NMRing,
     VarSet : List Symbol) : Exports == Implementation where
@@ -1578,7 +1595,7 @@ NMMultivariateLaurentPolynomial(R : NMRing,
     --++ monomial?(p) checks whether or not p is a monomial.
     monomialRecursive? : % -> Boolean
     ++ monomialRecursive?(p) checks whether or not p is
-    ++ monomial recurisvely (all scalar types).
+    ++ monomial recursively (all scalar types).
     --term? : % -> Boolean
     --++ term?(p) checks whether or not p is a one term polynomial.
     termRecursive? : % -> Boolean
@@ -1619,15 +1636,15 @@ NMMultivariateLaurentPolynomial(R : NMRing,
     degree   : (%, PI) -> NNI
     ++ degree(p,i) returns the degree of the i-th variable.
     length   : % -> NNI
-    ++ length(p) retruns the number of terms of p.
+    ++ length(p) returns the number of terms of p.
     monomials : % -> JLVector(%)
     ++ monomials(p) returns the list of non-zero monomials of p
-    ++ includind its coefficients.
+    ++ including its coefficients.
     primitiveMonomials : % -> JLVector(%)
     ++ primitiveMonomials(p) returns the list of non-zero
     ++ primitive monomials of p, i.e. not including its coefficients.
     --trailingCoefficient : % -> R
-    --++ trailingCoefficient(p) returns the trailing coefficientof p.
+    --++ trailingCoefficient(p) returns the trailing coefficient of p.
     constantCoefficient : % -> R
     ++ constantCoefficient(p) returns the constant of p.
     symbols : () -> JLVector(JLObject)
@@ -1654,7 +1671,7 @@ NMMultivariateLaurentPolynomial(R : NMRing,
     leading_term : % -> %
     ++ leading_term(lp) returns the leading term.
     leading_exponent_vector : % -> JLVector(JLObjInt64)
-    ++ leading_exponent_vector(lp) returns the of leading exponent.
+    ++ leading_exponent_vector(lp) returns the leading exponent.
 
     coerce : % ->
       NMMultivariateLaurentPolynomial(NMInteger, VarSet)
@@ -1702,8 +1719,11 @@ NMMultivariateLaurentPolynomial(R : NMRing,
     -- vars for polynomial_ring() arguments
     jvars := first lines formatExpression(lvars::OutputForm)$Format1D
 
-    -- Our Julia ring
-    NMLPRing := concat([NMLPRing, concat(lvars)])
+    -- Our Julia ring (delimited by '_' to avoid collisions like [a,bc] vs [ab,c])
+    varKey : String := ""
+    for vn in lvars repeat
+      varKey := concat([varKey, "__", vn])
+    NMLPRing := concat([NMLPRing, varKey])
 
     -- Set up the ring
     tuple : Boolean := jbinbfunc("isa", jobject(jlNMRing()$R)$JLObject,
@@ -1722,6 +1742,8 @@ NMMultivariateLaurentPolynomial(R : NMRing,
       q : Fraction(Integer) * p : % == jbinfunc("*", coerce(q)@NRAT, p)
       (p / q) : % == jbinfunc("/", p, q)
 
+    reSlash := jlRegex("//")
+    subSlash := jlSubstitute("/")
     jlNMRing() == NMLPRing
     jlObject() == jlEvalString(concat(["string(", NMLPRing,")"]))@String
 
@@ -1760,12 +1782,12 @@ NMMultivariateLaurentPolynomial(R : NMRing,
 
     a : R * b : % == jbinfunc("*",a,b)
     a : % * b : R == jbinfunc("*",a,b)
-    i : INT  * b : % == jbinfunc("*", coerce(i)@NINT, b)
-    a : % * i : INT  == jbinfunc("*", a, coerce(i)@NINT)
-    a : % * i : PI  == jbinfunc("*", a, coerce(i pretend Integer)@NINT)
-    a : % * i : NNI  == jbinfunc("*", a, coerce(i pretend Integer)@NINT)
-    a : % ^ i : PI  == jbinfunc("^", a, coerce(i pretend Integer)@NINT)
-    a : % ^ i : NNI  == jbinfunc("^", a, coerce(i pretend Integer)@NINT)
+    i : INT  * b : % == make_jlref_integer_wcall2("*", i, b)$Lisp
+    a : % * i : INT  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % * i : PI  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % * i : NNI  == make_jlref_wcall2_integer("*", a, i)$Lisp
+    a : % ^ i : PI  == make_jlref_wcall2_integer("^", a, i)$Lisp
+    a : % ^ i : NNI  == make_jlref_wcall2_integer("^", a, i)$Lisp
     a : % ^ i : INT  == jbinfunc("^", a, coerce(i pretend Integer)@NINT)
     exactDivide(p,q) == jbinfunc("divexact", p, q)
 
@@ -1808,13 +1830,13 @@ NMMultivariateLaurentPolynomial(R : NMRing,
     leading_exponent_vector(p) == junfunc("leading_exponent_vector", p)
 
     coerce(p) : NMMultivariateLaurentPolynomial(NMInteger,VarSet) ==
-      jlref(concat ["change_base_ring(ZZ,", getind(p), ")"])
+      jlref(concat ["change_base_ring(", jlNMRing()$NMInteger, ",", getind(p), ")"])
     coerce(p) : NMMultivariateLaurentPolynomial(NMFraction(NMInteger),VarSet) ==
-      jlref(concat ["change_base_ring(QQ,", getind(p), ")"])
+      jlref(concat ["change_base_ring(", jlNMRing()$NMFraction(NMInteger), ",", getind(p), ")"])
     coerce(p) : NMMultivariateLaurentPolynomial(NMRealField,VarSet) ==
-      jlref(concat ["change_base_ring(NRF,", getind(p), ")"])
+      jlref(concat ["change_base_ring(", jlNMRing()$NMRealField, ",", getind(p), ")"])
     coerce(p) : NMMultivariateLaurentPolynomial(NMComplexField,VarSet) ==
-      jlref(concat ["change_base_ring(NCF,", getind(p), ")"])
+      jlref(concat ["change_base_ring(", jlNMRing()$NMComplexField, ",", getind(p), ")"])
     mapCoefficients(func, p) ==
       jlref(concat ["map_coefficients(", getind(func),",", getind(p),")"])
 
@@ -1823,8 +1845,7 @@ NMMultivariateLaurentPolynomial(R : NMRing,
     --derivative(p, x)
     --derivative(p, i::Int)
 
-    characteristic() == -- TODO
-      jlEvalString(concat(["characteristic(", NMLPRing,"[1])"]))
+    characteristic() == characteristic()$R
 
     (p1:% exquo p2:%) ==
       ret : JLObjTuple := jbinfunc("divides", p1, p2)
@@ -1855,7 +1876,7 @@ NMMultivariateLaurentPolynomial(R : NMRing,
           return qelt(ovlVars, j)
       "failed"
     variables(p) == enumerate()$OrderedVariableList(VarSet)
-    length(p) == jlEvalString(concat(["length(", getind(p),")"]))
+    length(p) == jl_call1_int64_wrapped_index("length", jlId(p))$Lisp
     leadingMonomial(p) == junfunc("leading_term", p)
     leadingCoefficient(p : %) ==
       junfunc("leading_coefficient", p)
@@ -1942,7 +1963,7 @@ NMMultivariateLaurentPolynomial(R : NMRing,
 
     if R has DivisionRing then
       recip(p) ==
-        ret : JLObjTuple := jbinfunc("divides", 1$R, p)
+        ret : JLObjTuple := jbinfunc("divides", 1$%, p)
         not junbfunc("first", ret) => "failed"
         junfunc("last",ret) pretend %
       p/(r : R) == inv(r)*p
@@ -1955,8 +1976,9 @@ NMMultivariateLaurentPolynomial(R : NMRing,
         p * inv a
     else
       recip(p) ==
-        unit?(p) => p
-        "failed"
+        ret : JLObjTuple := jbinfunc("divides", 1$%, p)
+        not junbfunc("first", ret) => "failed"
+        junfunc("last", ret)@%
 
     jmp2nmp(mp) : % ==
       p: String := first(lines formatExpression(mp::OutputForm)$Format1D)
@@ -1973,7 +1995,7 @@ NMMultivariateLaurentPolynomial(R : NMRing,
     coerce(i : Integer) == jlref(concat([NMLPRing, "[1](", string(i), ")"]))
     coerce(c : R) == jlref(concat([NMLPRing, "[1](", getind(c),")"]))
     coerce(p : %) : OutputForm ==
-      message jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
+      message jlRegexReplace(string(p), reSlash, subSlash)
 
 )abbrev domain NMPP NMPuiseuxPolynomial
 ++ Multivariate Puiseux polynomial domain using Julia AbstractAlgebra/Nemo
@@ -2046,7 +2068,10 @@ NMPuiseuxPolynomial(R : NMField, VarSet : List Symbol) :
     tmp : SExpression := devaluate(R)$Lisp
     lvars := map(v +-> string(v), VarSet)$ListFunctions2(Symbol, String)
     jvars := first lines formatExpression(lvars::OutputForm)$Format1D
-    NPPRing := jlRegexReplace(concat(["MPP", FORMAT(false, "~a", tmp)$Lisp, concat(lvars)]),
+    varKey : String := ""
+    for vn in lvars repeat
+      varKey := concat([varKey, "__", vn])
+    NPPRing := jlRegexReplace(concat(["MPP", FORMAT(false, "~a", tmp)$Lisp, varKey]),
       jlRegex("[(|)|\s]"), jlSubstitute(""))
 
     tuple : Boolean := jbinbfunc("isa", jobject(jlNMRing()$R)$JLObject,
@@ -2056,6 +2081,8 @@ NMPuiseuxPolynomial(R : NMField, VarSet : List Symbol) :
     else
       jlEvalString(concat([NPPRing, "=puiseux_polynomial_ring(", jlNMRing()$R, ",", jvars, ")"]))@Void
 
+    reSlash := jlRegex("//")
+    subSlash := jlSubstitute("/")
     jlNMRing() == NPPRing
     jlObject() == jlEvalString(concat(["string(", NPPRing, ")"]))@String
 
@@ -2068,15 +2095,15 @@ NMPuiseuxPolynomial(R : NMField, VarSet : List Symbol) :
     unit?(p) == junbfunc("is_unit", p)
     p : % * r : R == jbinfunc("*", p, r)
     r : R * p : % == jbinfunc("*", r, p)
-    p : % * i : Integer == jlref(concat([getind(p), "*", string(i)]))
-    i : Integer * p : % == jlref(concat([string(i), "*", getind(p)]))
+    p : % * i : Integer == make_jlref_wcall2_integer("*", p, i)$Lisp
+    i : Integer * p : % == make_jlref_integer_wcall2("*", i, p)$Lisp
     p : % ^ q : Fraction(Integer) ==
       jlref(concat([getind(p), "^(", string(numer(q)), "//", string(denom(q)), ")"]))
-    p : % ^ i : Integer == jlref(concat([getind(p), "^", string(i)]))
-    length(p) == jlEvalString(concat(["length(", getind(p), ")"]))@NNI
+    p : % ^ i : Integer == make_jlref_wcall2_integer("^", p, i)$Lisp
+    length(p) == jl_call1_int64_wrapped_index("length", jlId(p))$Lisp
     coefficients(p) == jlref(concat(["collect(coefficients(", getind(p), "))"]))
     leadingCoefficient(p) == junfunc("leading_coefficient", p)
-    constantCoefficient(p) == jlref(concat(["constant_coefficient(", getind(p), ")"]))$R
+    constantCoefficient(p) == junfunc("constant_coefficient", p)
     gens() == jlref(concat(["gens(", NPPRing, "[1])"]))
     generator(i) == jlref(concat(["gen(", NPPRing, "[1],", string(i), ")"]))
     differentiate(p : %, v : OVL) : % == jbinfunc("derivative", p, v::%)
@@ -2089,7 +2116,7 @@ NMPuiseuxPolynomial(R : NMField, VarSet : List Symbol) :
     coerce(i : Integer) == jlref(concat([NPPRing, "[1](", string(i), ")"]))
     coerce(r : R) == jlref(concat([NPPRing, "[1](", getind(r), ")"]))
     coerce(p : %) : OutputForm ==
-      message jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
+      message jlRegexReplace(string(p), reSlash, subSlash)
 
 )abbrev domain NULPOLY NMUniversalLaurentPolynomial
 ++ Universal multivariate Laurent polynomial domain using Julia AbstractAlgebra/Nemo
@@ -2155,6 +2182,8 @@ NMUniversalLaurentPolynomial(R : NMRing) : Exports == Implementation where
     else
       jlEvalString(concat([ULPRing, "=universal_laurent_polynomial_ring(", jlNMRing()$R, ")"]))@Void
 
+    reSlash := jlRegex("//")
+    subSlash := jlSubstitute("/")
     jlNMRing() == ULPRing
     jlObject() == jlEvalString(concat(["string(", ULPRing, ")"]))@String
 
@@ -2165,13 +2194,13 @@ NMUniversalLaurentPolynomial(R : NMRing) : Exports == Implementation where
     unit?(p) == junbfunc("is_unit", p)
     p : % * r : R == jbinfunc("*", p, r)
     r : R * p : % == jbinfunc("*", r, p)
-    p : % * i : Integer == jlref(concat([getind(p), "*", string(i)]))
-    i : Integer * p : % == jlref(concat([string(i), "*", getind(p)]))
-    p : % ^ i : Integer == jlref(concat([getind(p), "^", string(i)]))
-    length(p) == jlEvalString(concat(["length(", getind(p), ")"]))@NNI
+    p : % * i : Integer == make_jlref_wcall2_integer("*", p, i)$Lisp
+    i : Integer * p : % == make_jlref_integer_wcall2("*", i, p)$Lisp
+    p : % ^ i : Integer == make_jlref_wcall2_integer("^", p, i)$Lisp
+    length(p) == jl_call1_int64_wrapped_index("length", jlId(p))$Lisp
     coefficients(p) == jlref(concat(["collect(coefficients(", getind(p), "))"]))
     leadingCoefficient(p) == junfunc("leading_coefficient", p)
-    constantCoefficient(p) == jlref(concat(["constant_coefficient(", getind(p), ")"]))$R
+    constantCoefficient(p) == junfunc("constant_coefficient", p)
     differentiate(p : %, v : Symbol) : % == jbinfunc("derivative", p, v::%)
     retractIfCan(p : %) : Union(R, "failed") ==
       constant?(p) => constantCoefficient(p)
@@ -2181,5 +2210,5 @@ NMUniversalLaurentPolynomial(R : NMRing) : Exports == Implementation where
     coerce(i : Integer) == jlref(concat([ULPRing, "(", string(i), ")"]))
     coerce(r : R) == jlref(concat([ULPRing, "(", getind(r), ")"]))
     coerce(p : %) : OutputForm ==
-      message jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/"))
+      message jlRegexReplace(string(p), reSlash, subSlash)
 

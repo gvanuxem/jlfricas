@@ -639,6 +639,11 @@ JLObjRational() : Exports == Implementation where
     import from JLStringUtilities
     jlInitialize(true)
 
+    reDoubleSlash := jlRegex("//")
+    subSlash := jlSubstitute("/")
+    reSlash := jlRegex("/")
+    subDoubleSlash := jlSubstitute("//")
+
     0 == jlref("zero(Rational{BigInt})")
     1 == jlref("one(Rational{BigInt})")
     x < y  == jbinbfunc("<",x,y)
@@ -674,8 +679,8 @@ JLObjRational() : Exports == Implementation where
       jlref(concat ["(BigInt(", string(numer p), ") // BigInt(",
         string(denom p), "))"])
     coerce(str : String) : % ==
-      s : String := jlRegexReplace(str, jlRegex "//", jlString "/")
-      jlref(concat ["Rational{BigInt}(", jlRegexReplace(s, jlRegex "/", jlString "//"), ")"])
+      s : String := jlRegexReplace(str, reDoubleSlash, subSlash)
+      jlref(concat ["Rational{BigInt}(", jlRegexReplace(s, reSlash, subDoubleSlash), ")"])
     jrational(num : Integer, den : Integer) : % ==
       jlref(concat ["(BigInt(", string(num), ") // BigInt(",
         string(den), "))"])
@@ -683,8 +688,8 @@ JLObjRational() : Exports == Implementation where
       jlref(concat ["(BigInt(", string(numer p), ") // BigInt(",
         string(denom p), "))"])
     jrational(str : String) : % ==
-      s : String := jlRegexReplace(str, jlRegex "//", jlString "/")
-      jlref(concat ["Rational{BigInt}(", jlRegexReplace(s, jlRegex "/", jlString "//"), ")"])
+      s : String := jlRegexReplace(str, reDoubleSlash, subSlash)
+      jlref(concat ["Rational{BigInt}(", jlRegexReplace(s, reSlash, subDoubleSlash), ")"])
     coerce(p : %) : OutputForm ==
       ret : Fraction(Integer) := numerator(p)/denominator(p)
       coerce(ret)

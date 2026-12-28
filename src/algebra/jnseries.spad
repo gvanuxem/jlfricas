@@ -126,6 +126,8 @@ NMUnivariatePowerSeries(R, x, prec, abs) : Exports == Implementation where
       jlref(concat ["coeff(", getind(s),",", string(n) ")"])$R
     valuation(s) == jlEvalString(concat ["valuation(", getind(s),")"])
 
+    reSlash := jlRegex("//")
+    subSlash := jlSubstitute("/")
     jlNMRing() == NUPSRing
     jlObject() == jlEvalString(concat ["string(", NUPSRing,")"])@String
 
@@ -185,7 +187,7 @@ NMUnivariatePowerSeries(R, x, prec, abs) : Exports == Implementation where
     coerce(i : Integer) == jlref(concat([NUPSRing,"[1](",string(i),")"]))
     coerce(c : R) == jlref(concat([NUPSRing,"[1](", getind(c),")"]))
     coerce(p : %) : OutputForm ==
-      message(jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/")))
+      message(jlRegexReplace(string(p), reSlash, subSlash))
 
 )abbrev domain NULS NMUnivariateLaurentSeries
 ++ Nemo univariate Laurent series ring using the Nemo Julia package
@@ -327,6 +329,8 @@ NMUnivariateLaurentSeries(R, x, prec) : Exports == Implementation where
       jlref(concat ["coeff(", getind(s),",", string(n) ")"])$R
     valuation(s) == jlEvalString(concat ["valuation(",getind(s),")"])
 
+    reSlash := jlRegex("//")
+    subSlash := jlSubstitute("/")
     jlNMRing() == NULSRing
     jlObject() == jlEvalString(concat ["string(",NULSRing,")"])@String
 
@@ -340,7 +344,7 @@ NMUnivariateLaurentSeries(R, x, prec) : Exports == Implementation where
     coerce(i : Integer) == jlref(concat([NULSRing,"[1](",string(i),")"]))
     coerce(c : R) == jlref(concat([NULSRing,"[1](", getind(c),")"]))
     coerce(p : %) : OutputForm ==
-      message(jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/")))
+      message(jlRegexReplace(string(p), reSlash, subSlash))
 
 )abbrev domain NUPXS NMUnivariatePuiseuxSeries
 ++ Nemo univariate Puiseux series ring using the Nemo Julia package
@@ -499,6 +503,8 @@ NMUnivariatePuiseuxSeries(R, x, prec) : Exports == Implementation where
       den : INT := jlEvalString(concat(["denominator(", getind(v), ")"]))@INT
       num / den
 
+    reSlash := jlRegex("//")
+    subSlash := jlSubstitute("/")
     jlNMRing() == NUPSXRing
     jlObject() == jlEvalString(concat ["string(",NUPSXRing,")"])@String
 
@@ -512,4 +518,4 @@ NMUnivariatePuiseuxSeries(R, x, prec) : Exports == Implementation where
     coerce(i : Integer) == jlref(concat([NUPSXRing,"[1](",string(i),")"]))
     coerce(c : R) == jlref(concat([NUPSXRing,"[1](", getind(c),")"]))
     coerce(p : %) : OutputForm ==
-      message(jlRegexReplace(string(p), jlRegex("//"), jlSubstitute("/")))
+      message(jlRegexReplace(string(p), reSlash, subSlash))
