@@ -27,25 +27,25 @@ JLObjPy() : Exports == Implementation where
     ++ qelt(obj, ind) returns the element at index ind of obj.
     jlPyApply : (String, %) -> %
     ++ jlPyApply(func, pyobj) applies the Python function func
-    ++ form the module __main__ to the Python object pyobj.
+    ++ from the module __main__ to the Python object pyobj.
     jlPyApply : (String, %, %) -> %
     ++ jlPyApply(func, pyobj1, pyobj2) applies the Python function func
-    ++ form the module __main__ to the Python objects pyobj1 and pyobj2.
+    ++ from the module __main__ to the Python objects pyobj1 and pyobj2.
     jlPyApply : (String, %, %, %) -> %
     ++ jlPyApply(func, pyobj1, pyobj2, pyobj3) applies the Python function func
-    ++ form the module __main__ to the Python objects pyobj1, pyobj2 and pyobj3.
+    ++ from the module __main__ to the Python objects pyobj1, pyobj2 and pyobj3.
     jlPyApply : (String, %, %, %, %) -> %
     ++ jlPyApply(func, pyobj1, pyobj2, pyobj3, pyobj4) applies the Python function func
-    ++ form the module __main__ to the Python objects pyobj1, pyobj2, pyobj3 and pyobj4.
+    ++ from the module __main__ to the Python objects pyobj1, pyobj2, pyobj3 and pyobj4.
     jlPyApply : (String, %, %, %, %, %) -> %
     ++ jlPyApply(func, pyobj1, pyobj2, pyobj3, pyobj4, pyobj5) applies the Python function func
-    ++ form the module __main__ to the Python objects pyobj1, pyobj2, pyobj3, pyobj4 and pyobj5.
+    ++ from the module __main__ to the Python objects pyobj1, pyobj2, pyobj3, pyobj4 and pyobj5.
     jlPyApply : (String, String, %) -> %
     ++ jlPyApply(mod, func, pyobj) applies the Python function func
     ++ from the module mod to the Python object pyobj.
     ++ For example:
     ++ Numpy needs to be installed, see the Julia package CondaPkg.
-    ++ \example{jlPyApply("numpy", "array", jpyobj("[1,2,3]"))}
+    ++ \example{jlPyApply("numpy", "array", jpython("[1,2,3]"))}
     ++ creates a numpy array from the Python list [1,2,3].
     ++ jlPyApply("math", "sqrt", 2) computes the square root of 2.
     jlPyApply : (String, String, %, %) -> %
@@ -116,31 +116,27 @@ JLObjPy() : Exports == Implementation where
       jlref(concat(["pyimport(_"", pmod, "_")"]))
 
     elt(obj : %, jsy : JLSymbol) ==
-      defined : String := concat(["hasproperty(", getind(obj), ",",
-        str := string(jsy), ")"])
-      not jlEvalString(defined)@Boolean =>
+      str := string(jsy)
+      not jl_hasproperty_wrapped_index(jlId(obj), str)$Lisp =>
         error concat("elt: undefined symbol ", str)
-      jlref(concat(["getproperty(", getind(obj), ",", string(jsy), ")"]))
+      make_jlref_wgetproperty(obj, str)$Lisp
     qelt(obj : %, jsy : JLSymbol) ==
-      jlref(concat(["get(", getind(obj), ",", string(jsy), ", missing)"]))
+      make_jlref_wgetproperty(obj, string(jsy))$Lisp
     elt(obj : %, ind : Integer) ==
-      jlref(concat([getind(obj), "[", string(ind), "]"]))
+      make_jlref_wgetindex_int64(obj, ind)$Lisp
     qelt(obj : %, ind : Integer) ==
-      jlref(concat([getind(obj), "[", string(ind), "]"]))
+      make_jlref_wgetindex_int64(obj, ind)$Lisp
 
     jlPyApply(func : String, pyobj : %) ==
-      jlref(concat([func, "(", getind(pyobj), ")"]))
+      jlPyApply("__main__", func, pyobj)
     jlPyApply(func : String, pyobj1 : %, pyobj2 : %) ==
-      jlref(concat([func, "(", getind(pyobj1), ",", getind(pyobj2), ")"]))
+      jlPyApply("__main__", func, pyobj1, pyobj2)
     jlPyApply(func : String, pyobj1 : %, pyobj2 : %, pyobj3 : %) ==
-      jlref(concat([func, "(", getind(pyobj1), ",", getind(pyobj2), ",",
-        getind(pyobj3), ")"]))
+      jlPyApply("__main__", func, pyobj1, pyobj2, pyobj3)
     jlPyApply(func : String, pyobj1 : %, pyobj2 : %, pyobj3 : %, pyobj4 : %) ==
-      jlref(concat([func, "(", getind(pyobj1), ",", getind(pyobj2), ",",
-        getind(pyobj3), ",", getind(pyobj4), ")"]))
+      jlPyApply("__main__", func, pyobj1, pyobj2, pyobj3, pyobj4)
     jlPyApply(func : String, pyobj1 : %, pyobj2 : %, pyobj3 : %, pyobj4 : %, pyobj5 : %) ==
-      jlref(concat([func, "(", getind(pyobj1), ",", getind(pyobj2), ",",
-        getind(pyobj3), ",", getind(pyobj4), ",", getind(pyobj5), ")"]))
+      jlPyApply("__main__", func, pyobj1, pyobj2, pyobj3, pyobj4, pyobj5)
 
     jlPyApply(m : String, func : String, pyobj : %) ==
       jlref(concat(["pyimport(_"", m, "_").", func, "(", getind(pyobj), ")"]))
@@ -177,7 +173,8 @@ JLObjPy() : Exports == Implementation where
     jlPyRepr(pyobj : %) == junfunc("pyrepr", pyobj)
     jlPyConvert(type, pyobj) ==
       jlref(concat(["pyconvert(", type, ",", getind(pyobj),")"]))
-    jlPyDocumentation(obj) == jlref(concat(["pyhelp(_"", obj, "_")"]))
+    jlPyDocumentation(obj) ==
+      jlEvalString(concat(["pyhelp(_"", obj, "_")"]))@Void
     coerce(i : Integer) == jlref(concat(["Py(", string(i),")"]))
     coerce(str : String) == jlref(concat(["Py(_"", str, "_")"]))
     coerce(f : Float) ==
@@ -188,7 +185,7 @@ JLObjPy() : Exports == Implementation where
         outputSpacing(tmp)
     jpython(obj : JLObject) == junfunc("pyjl", obj)
     jpython(str : String) == jlref(concat(["Py(", str, ")"]))
-    coerce(pyobj : %) : OutputForm == jl_string_getindex(jlId pyobj)$Lisp
+    coerce(pyobj : %) : OutputForm == message(jl_string_getindex(jlId pyobj)$Lisp)
 
 -- Too unstable support of Cython in PythonCall, disabled for now
 -- )abbrev package JPYPARI JLPyPari
