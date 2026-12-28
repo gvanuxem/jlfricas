@@ -29,13 +29,19 @@ JLObjectType() : Category == JLType() with
     ++ Convenience function for use in the interpreter (jlref).
     ++ For example: jlGetJuliaIndex(df) => "getindex(refs,10)"
     jlDump : JLObject -> Void
-    ++ jlDump(obj) dumps (shows) the Julia object (internal structure with type).
+    ++ jlDump(obj) dumps (shows) the Julia object (internal structure with types).
     mutable? : % -> Boolean
     ++ mutable?(obj) checks whether or not obj is mutable.
     nothing? : % -> Boolean
     ++ nothing?(obj) checks whether or not obj is nothing.
     missing? : % -> Boolean
     ++ missing?(obj) checks whether or not obj is missing.
+    jlCopy : % -> %
+    ++ jlCopy(obj) returns a shallow copy of obj if it supports it
+    ++ i.e. the outer structure is copied but the internal structure is not.
+    jlDeepCopy : % -> %
+    ++ jlDeepCopy(obj) returns a deep copy of obj if it supports it
+    ++ i.e. the outer and the inner structure are copied.
     jlDisplay : % -> Void
     ++ jlDisplay(v) pretty prints v (à la Julia).
     jlPrint : % -> Void
@@ -127,6 +133,8 @@ JLObjectType() : Category == JLType() with
     nothing?(x) == jl_call1_bool_wrapped_index("isnothing", jlId(x))$Lisp
     missing?(x) == jl_call1_bool_wrapped_index("ismissing", jlId(x))$Lisp
 
+    jlCopy(x) == junfunc("copy", x)
+    jlDeepCopy(x) == junfunc("deepcopy", x)    
     jlDisplay(v) ==
       jl_call1_void_wrapped_index("display", jlId(v))$Lisp
     jlPrint(v) ==
