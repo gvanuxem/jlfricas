@@ -92,8 +92,9 @@ Julia WS arbitrary precision complex numbers using WS Transport Protocol.
  jlAbout : % -> Void    jlApply : (String, %, %, %, %, %) -> JLObject
  jlApply : (String, %, %, %, %) -> JLObject    jlApply : (String, %, %, %) -> JLObject
  jlApply : (String, %, %) -> JLObject    jlApply : (String, %) -> JLObject
- jlApprox? : (%, %) -> Boolean    jlDisplay : % -> Void
- jlDump : JLObject -> Void    jlEval : % -> %
+ jlApprox? : (%, %) -> Boolean    jlCopy : % -> %
+ jlDeepCopy : % -> %    jlDisplay : % -> Void
+ jlDump : % -> Void    jlEval : % -> %
  jlFieldNames : % -> JLObject    jlGetField : (%, JLSymbol) -> JLObject
  jlGetJuliaIndex : % -> String    jlGetProperty : (%, JLSymbol) -> JLObject
  jlHead : % -> WSSymbol    jlId : % -> Integer
@@ -225,7 +226,7 @@ Julia WS arbitrary precision complex numbers using WS Transport Protocol.
 | [`enumerate`](#enumerate) | Operation defined in WSAPComplex |
 | [`erf`](#erf) | erf(z) computes the error function of z. |
 | [`erfc`](#erfc) | erfc(z) returns the complementary error function of z. |
-| [`erfi`](#erfi) | Where: Options : JLObjDict erfi(x) denotes -%i*erf(%i*x) |
+| [`erfi`](#erfi) | erfi(x) denotes -%i*erf(%i*x) |
 | [`euclideanSize`](#euclideansize) | euclideanSize(x) returns the euclidean size of the element x. Error: if x is zero. |
 | [`eval`](#eval) | Where: R : NMRing x : Symbol eval(f, x, v) replaces x by v in f. |
 | [`exp`](#exp) | exp() returns the WSAPReal ℯ (%e or exp(1)). |
@@ -254,8 +255,10 @@ Julia WS arbitrary precision complex numbers using WS Transport Protocol.
 | [`jlAbout`](#jlabout) | jlAbout(obj) displays Julia information about obj if you have About.jl installed in Julia. |
 | [`jlApply`](#jlapply) | jlApply(func, obj) applies the function func with obj as parameter and returns the result ... |
 | [`jlApprox?`](#jlapprox) | jlApprox?(x,y) computes inexact equality comparison with WS default parameters (Equal). |
+| [`jlCopy`](#jlcopy) | jlCopy(obj) returns a shallow copy of obj if it supports it the outer structure is copied ... |
+| [`jlDeepCopy`](#jldeepcopy) | jlDeepCopy(obj) returns a deep copy of obj if it supports it the outer and the inner struc... |
 | [`jlDisplay`](#jldisplay) | jlDisplay(v) pretty prints v (à la Julia). |
-| [`jlDump`](#jldump) | jlDump(obj) dumps (shows) the Julia object (internal structure with type). |
+| [`jlDump`](#jldump) | jlDump(obj) dumps (shows) the Julia object (internal structure with types). |
 | [`jlEval`](#jleval) | jlEval(expr) evaluates expr using the WS Transport Protocol. |
 | [`jlFieldNames`](#jlfieldnames) | jlFieldNames(obj) returns the field names of obj. |
 | [`jlGetField`](#jlgetfield) | jlGetField(obj, sym) returns the property/element sym of obj. |
@@ -1138,7 +1141,7 @@ erf(z) computes the error function of z.
 
 ##### `erf` : `% -> %`
 
-Where: Options : JLObjDict erf(x) returns the error function of x, 2 / sqrt(%pi) times the integral of exp(-x^2) dx.
+erf(x) returns the error function of x, 2 / sqrt(%pi) times the integral of exp(-x^2) dx.
 
 - **From**: `LiouvillianFunctionCategory`
 
@@ -1150,7 +1153,7 @@ erfc(z) returns the complementary error function of z.
 
 #### `erfi` <a id="erfi"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jws.spad#L1615)\]
 
-Where: Options : JLObjDict erfi(x) denotes -%i*erf(%i*x)
+erfi(x) denotes -%i*erf(%i*x)
 
 - **Signature**: `% -> %`
 - **From**: `LiouvillianFunctionCategory`
@@ -1532,6 +1535,20 @@ jlApprox?(x,y) computes inexact equality comparison with WS default parameters (
 
 - **Signature**: `(%, %) -> Boolean`
 
+#### `jlCopy` <a id="jlcopy"></a>
+
+jlCopy(obj) returns a shallow copy of obj if it supports it the outer structure is copied but the internal structure is not.
+
+- **Signature**: `% -> %`
+- **From**: [`JLObjectType`](JLObjectType.md)
+
+#### `jlDeepCopy` <a id="jldeepcopy"></a>
+
+jlDeepCopy(obj) returns a deep copy of obj if it supports it the outer and the inner structure are copied.
+
+- **Signature**: `% -> %`
+- **From**: [`JLObjectType`](JLObjectType.md)
+
 #### `jlDisplay` <a id="jldisplay"></a>
 
 jlDisplay(v) pretty prints v (à la Julia).
@@ -1541,9 +1558,9 @@ jlDisplay(v) pretty prints v (à la Julia).
 
 #### `jlDump` <a id="jldump"></a>
 
-jlDump(obj) dumps (shows) the Julia object (internal structure with type).
+jlDump(obj) dumps (shows) the Julia object (internal structure with types).
 
-- **Signature**: `JLObject -> Void`
+- **Signature**: `% -> Void`
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 #### `jlEval` <a id="jleval"></a>

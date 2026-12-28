@@ -244,6 +244,8 @@ For architectural details, transport modes (StdIO and TCP/Unix sockets), and pro
 |-------------|--------------|-------------|
 | [JLUtilityFunctions](constructors/JLUtilityFunctions.md) | `JUF` | Core Lisp-Julia memory bridge and evaluation routines |
 | [JLStringUtilities](constructors/JLStringUtilities.md) | `JSTRU` | Fast string operations via Julia |
+| [JLF32ArrayFunctions](constructors/JLF32ArrayFunctions.md) | `JF32AF` | Utility package for Julia functions applied to 32-bit arrays |
+| [JLF64ArrayFunctions](constructors/JLF64ArrayFunctions.md) | `JF64AF` | Utility package for Julia functions applied to 64-bit arrays |
 | [JLF32LinearAlgebra](constructors/JLF32LinearAlgebra.md) | `JF32LA` | LAPACK & BLAS linear algebra for Float32 |
 | [JLF64LinearAlgebra](constructors/JLF64LinearAlgebra.md) | `JF64LA` | LAPACK & BLAS linear algebra for Float64 |
 | [JLCF32LinearAlgebra](constructors/JLCF32LinearAlgebra.md) | `JCF32LA` | LAPACK & BLAS linear algebra for ComplexF32 |
@@ -278,6 +280,12 @@ For architectural details, transport modes (StdIO and TCP/Unix sockets), and pro
 | [NMField](constructors/NMField.md) | `NFIELD` | Category for Nemo field structures |
 | [NMPolynomialCategory](constructors/NMPolynomialCategory.md) | `NPC` | Category for polynomials over Nemo coefficients |
 | [NMUnivariatePolynomialCategory](constructors/NMUnivariatePolynomialCategory.md) | `NUPC` | Category for univariate polynomials over Nemo |
+| [NMGeneralizedPolynomialCategory](constructors/NMGeneralizedPolynomialCategory.md) | `NGPCAT` | Category for generalized Nemo polynomials (Puiseux and universal Laurent) |
+| [NMBallFieldCategory](constructors/NMBallFieldCategory.md) | `NBALLC` | Shared category for Arb/Acb ball and field domains |
+| [NMRealBallCategory](constructors/NMRealBallCategory.md) | `NRBALLC` | Shared category for Arb real ball and field domains |
+| [NMComplexBallCategory](constructors/NMComplexBallCategory.md) | `NCBALLC` | Shared category for Acb complex ball and field domains |
+| [NMExactCalciumFieldCategory](constructors/NMExactCalciumFieldCategory.md) | `NECFC` | Shared category for exact Calcium real/complex fields |
+| [NMNumberFieldCategory](constructors/NMNumberFieldCategory.md) | `NNFCAT` | Category for algebraic number fields via Nemo |
 | [NMPadicNumberCategory](constructors/NMPadicNumberCategory.md) | `NPADICC` | Category for p-adic number representations |
 
 #### Domains
@@ -304,6 +312,16 @@ For architectural details, transport modes (StdIO and TCP/Unix sockets), and pro
 | [NMMultivariatePolynomial](constructors/NMMultivariatePolynomial.md) | `NMP` | Fast multivariate polynomials via FLINT |
 | [NMUnivariateLaurentPolynomial](constructors/NMUnivariateLaurentPolynomial.md) | `NULP` | Univariate Laurent polynomials |
 | [NMMultivariateLaurentPolynomial](constructors/NMMultivariateLaurentPolynomial.md) | `NMLP` | Multivariate Laurent polynomials |
+| [NMPuiseuxPolynomial](constructors/NMPuiseuxPolynomial.md) | `NMPP` | Multivariate Puiseux polynomials with rational exponents |
+| [NMUniversalLaurentPolynomial](constructors/NMUniversalLaurentPolynomial.md) | `NULPOLY` | Universal multivariate Laurent polynomials over Nemo rings |
+| [NMNumberField](constructors/NMNumberField.md) | `NNFIELD` | Simple algebraic number fields via Nemo |
+| [NMCyclotomicField](constructors/NMCyclotomicField.md) | `NCYCF` | Cyclotomic number fields $\mathbb{Q}(\exp(2\pi i/n))$ via Nemo |
+| [NMCyclotomicRealSubfield](constructors/NMCyclotomicRealSubfield.md) | `NCYCRSF` | Maximal real subfields of cyclotomic fields via Nemo |
+| [NMRationalFunctionField](constructors/NMRationalFunctionField.md) | `NRFF` | Univariate rational function fields via AbstractAlgebra / Nemo |
+| [NMMultivariateRationalFunctionField](constructors/NMMultivariateRationalFunctionField.md) | `NMRFF` | Multivariate rational function fields via AbstractAlgebra / Nemo |
+| [NMFunctionField](constructors/NMFunctionField.md) | `NFUNFLD` | Simple algebraic function fields over rational function fields |
+| [NMFactoredFractionField](constructors/NMFactoredFractionField.md) | `NFFRAC` | Factored fraction fields via AbstractAlgebra / Nemo |
+| [NMTotalRingOfFractions](constructors/NMTotalRingOfFractions.md) | `NTOTFRAC` | Total ring of fractions over commutative Nemo rings |
 | [NMUnivariatePowerSeries](constructors/NMUnivariatePowerSeries.md) | `NUPS` | Truncated power series over Nemo rings |
 | [NMUnivariateLaurentSeries](constructors/NMUnivariateLaurentSeries.md) | `NULS` | Laurent series expansions over Nemo rings |
 | [NMUnivariatePuiseuxSeries](constructors/NMUnivariatePuiseuxSeries.md) | `NUPXS` | Fractional-exponent Puiseux series |

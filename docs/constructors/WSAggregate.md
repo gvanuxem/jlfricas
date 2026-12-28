@@ -25,8 +25,9 @@ Julia WS aggregate (WS list) using the MathLink Julia package.
  jWSInterpret : String -> %    jlAbout : % -> Void
  jlApply : (String, %, %, %, %, %) -> JLObject    jlApply : (String, %, %, %, %) -> JLObject
  jlApply : (String, %, %, %) -> JLObject    jlApply : (String, %, %) -> JLObject
- jlApply : (String, %) -> JLObject    jlDisplay : % -> Void
- jlDump : JLObject -> Void    jlEval : % -> %
+ jlApply : (String, %) -> JLObject    jlCopy : % -> %
+ jlDeepCopy : % -> %    jlDisplay : % -> Void
+ jlDump : % -> Void    jlEval : % -> %
  jlFieldNames : % -> JLObject    jlGetField : (%, JLSymbol) -> JLObject
  jlGetJuliaIndex : % -> String    jlGetProperty : (%, JLSymbol) -> JLObject
  jlHead : % -> WSSymbol    jlId : % -> Integer
@@ -84,8 +85,10 @@ Julia WS aggregate (WS list) using the MathLink Julia package.
 | [`jWSInterpret`](#jwsinterpret) | jWSInterpret(form) interprets form. |
 | [`jlAbout`](#jlabout) | jlAbout(obj) displays Julia information about obj if you have About.jl installed in Julia. |
 | [`jlApply`](#jlapply) | jlApply(func, obj) applies the function func with obj as parameter and returns the result ... |
+| [`jlCopy`](#jlcopy) | jlCopy(obj) returns a shallow copy of obj if it supports it the outer structure is copied ... |
+| [`jlDeepCopy`](#jldeepcopy) | jlDeepCopy(obj) returns a deep copy of obj if it supports it the outer and the inner struc... |
 | [`jlDisplay`](#jldisplay) | jlDisplay(v) pretty prints v (à la Julia). |
-| [`jlDump`](#jldump) | jlDump(obj) dumps (shows) the Julia object (internal structure with type). |
+| [`jlDump`](#jldump) | jlDump(obj) dumps (shows) the Julia object (internal structure with types). |
 | [`jlEval`](#jleval) | jlEval(expr) evaluates expr using the WS Transport Protocol. |
 | [`jlFieldNames`](#jlfieldnames) | jlFieldNames(obj) returns the field names of obj. |
 | [`jlGetField`](#jlgetfield) | jlGetField(obj, sym) returns the property/element sym of obj. |
@@ -335,6 +338,20 @@ jlApply(func, obj1, obj2, obj3, obj4, obj5) applies the function func with obj1,
 
 - **From**: [`JLObjectType`](JLObjectType.md)
 
+#### `jlCopy` <a id="jlcopy"></a>
+
+jlCopy(obj) returns a shallow copy of obj if it supports it the outer structure is copied but the internal structure is not.
+
+- **Signature**: `% -> %`
+- **From**: [`JLObjectType`](JLObjectType.md)
+
+#### `jlDeepCopy` <a id="jldeepcopy"></a>
+
+jlDeepCopy(obj) returns a deep copy of obj if it supports it the outer and the inner structure are copied.
+
+- **Signature**: `% -> %`
+- **From**: [`JLObjectType`](JLObjectType.md)
+
 #### `jlDisplay` <a id="jldisplay"></a>
 
 jlDisplay(v) pretty prints v (à la Julia).
@@ -344,9 +361,9 @@ jlDisplay(v) pretty prints v (à la Julia).
 
 #### `jlDump` <a id="jldump"></a>
 
-jlDump(obj) dumps (shows) the Julia object (internal structure with type).
+jlDump(obj) dumps (shows) the Julia object (internal structure with types).
 
-- **Signature**: `JLObject -> Void`
+- **Signature**: `% -> Void`
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 #### `jlEval` <a id="jleval"></a>

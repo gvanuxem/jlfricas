@@ -8,7 +8,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 
 **WSExpression is a domain constructor.**  
 **Abbreviation for WSExpression is WSEXPR**  
-**525 names for 853 operations in this domain.**
+**527 names for 855 operations in this domain.**
 
 ## Signatures
 
@@ -229,8 +229,9 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
  jlAbout : % -> Void    jlApply : (String, %) -> JLObject
  jlApply : (String, %, %) -> JLObject    jlApply : (String, %, %, %) -> JLObject
  jlApply : (String, %, %, %, %) -> JLObject    jlApply : (String, %, %, %, %, %) -> JLObject
+ jlCopy : % -> %    jlDeepCopy : % -> %
  jlDisplay : % -> Void    jlDisplay : WSExpression -> WSExpression
- jlDisplay : (WSExpression, WSExpression) -> WSExpression    jlDump : JLObject -> Void
+ jlDisplay : (WSExpression, WSExpression) -> WSExpression    jlDump : % -> Void
  jlEval : % -> %    jlEval : (%, String) -> %
  jlEval : (%, String, String) -> %    jlEval : (%, String, String, String) -> %
  jlFieldNames : % -> JLObject    jlGetField : (%, JLSymbol) -> JLObject
@@ -476,11 +477,11 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`acoth`](#acoth) | acoth(x) returns the hyperbolic arc-cotangent of x. |
 | [`acsc`](#acsc) | acsc(x) returns the arc-cosecant of x. |
 | [`acsch`](#acsch) | acsch(x) returns the hyperbolic arc-cosecant of x. |
-| [`airyAi`](#airyai) | airyAi(x) is the Airy function Ai(x). |
-| [`airyAiPrime`](#airyaiprime) | airyAiPrime(x) is the derivative of the Airy function Ai(x). |
+| [`airyAi`](#airyai) | Where: R : NMRealBallCategory airyAi(x) is the Airy function Ai(x). |
+| [`airyAiPrime`](#airyaiprime) | Where: R : NMRealBallCategory airyAiPrime(x) is the derivative of the Airy function Ai(x). |
 | [`airyAiZero`](#airyaizero) | airyAiZero(n) is the n-th zero of the Airy function `Ai(z)`. |
-| [`airyBi`](#airybi) | airyBi(x) is the Airy function Bi(x). |
-| [`airyBiPrime`](#airybiprime) | airyBiPrime(x) is the derivative of the Airy function Bi(x). |
+| [`airyBi`](#airybi) | Where: R : NMRealBallCategory airyBi(x) is the Airy function Bi(x). |
+| [`airyBiPrime`](#airybiprime) | Where: R : NMRealBallCategory airyBiPrime(x) is the derivative of the Airy function Bi(x). |
 | [`airyBiZero`](#airybizero) | airyBiZero(n) is the n-th zero of the Airy function `Bi(z)`. |
 | [`algtower`](#algtower) | algtower(f) is algtower([f]) |
 | [`angerJ`](#angerj) | angerJ(v, n, z) is the associated Anger J function. |
@@ -503,11 +504,11 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`baseForm`](#baseform) | baseForm(x, n) returns the printed representation of x in base b. |
 | [`basis`](#basis) | basis() returns the fixed R-module basis. |
 | [`belong?`](#belong) | Where: R : Join(ComparableRepresentation,IntegralDomain) F : Join(FunctionSpace(R),Radical... |
-| [`besselI`](#besseli) | besselI(v, z) is the modified Bessel function of the first kind. |
-| [`besselJ`](#besselj) | besselJ(v, z) is the Bessel function of the first kind. |
+| [`besselI`](#besseli) | Where: R : NMRealBallCategory besselI(v, z) is the modified Bessel function of the first k... |
+| [`besselJ`](#besselj) | Where: R : NMRealBallCategory besselJ(v, z) is the Bessel function of the first kind. |
 | [`besselJZero`](#besseljzero) | besselJZero(n,x) returns the n-th zero of the Bessel J n-th function. |
-| [`besselK`](#besselk) | besselK(v, z) is the modified Bessel function of the second kind. |
-| [`besselY`](#bessely) | besselY(v, z) is the Bessel function of the second kind. |
+| [`besselK`](#besselk) | Where: R : NMRealBallCategory besselK(v, z) is the modified Bessel function of the second ... |
+| [`besselY`](#bessely) | Where: R : NMRealBallCategory besselY(v, z) is the Bessel function of the second kind. |
 | [`besselYZero`](#besselyzero) | besselYZero(n,x) returns the n-th zero of the Bessel Y n-th function. |
 | [`betaRegularized`](#betaregularized) | betaRegularized(x,a,b) computes the regularized incomplete Beta function. |
 | [`binomial`](#binomial) | binomial(n, r) returns the (n, r) binomial coefficient (often denoted in the literature by... |
@@ -575,7 +576,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`engineeringForm`](#engineeringform) | engineeringForm(x) returns the printed representation of x in engineering form. |
 | [`erf`](#erf) | erf(x,x1) computes the generalized error function. |
 | [`erfc`](#erfc) | erfc(x) computes the complementary error function. |
-| [`erfi`](#erfi) | Where: Options : JLObjDict erfi(x) denotes -%i*erf(%i*x) |
+| [`erfi`](#erfi) | erfi(x) denotes -%i*erf(%i*x) |
 | [`euclideanSize`](#euclideansize) | euclideanSize(x) returns the euclidean size of the element x. Error: if x is zero. |
 | [`eulerE`](#eulere) | eulerE(n) returns the Euler number En. |
 | [`eulerGamma`](#eulergamma) | eulerGamma() returns Euler's constant Gamma(γ). |
@@ -695,8 +696,10 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`jacobiZeta`](#jacobizeta) | jacobiZeta(ϕ,m) computes the Jacobi Zeta function. |
 | [`jlAbout`](#jlabout) | jlAbout(obj) displays Julia information about obj if you have About.jl installed in Julia. |
 | [`jlApply`](#jlapply) | jlApply(func, obj) applies the function func with obj as parameter and returns the result ... |
+| [`jlCopy`](#jlcopy) | jlCopy(obj) returns a shallow copy of obj if it supports it the outer structure is copied ... |
+| [`jlDeepCopy`](#jldeepcopy) | jlDeepCopy(obj) returns a deep copy of obj if it supports it the outer and the inner struc... |
 | [`jlDisplay`](#jldisplay) | jlDisplay(expr) returns the traditional form of expr. This is equivalent to: jWSExpression... |
-| [`jlDump`](#jldump) | jlDump(obj) dumps (shows) the Julia object (internal structure with type). |
+| [`jlDump`](#jldump) | jlDump(obj) dumps (shows) the Julia object (internal structure with types). |
 | [`jlEval`](#jleval) | jlEval(expr, param) evaluates expression expr with param as parameter(s). See also `eval` ... |
 | [`jlFieldNames`](#jlfieldnames) | jlFieldNames(obj) returns the field names of obj. |
 | [`jlGetField`](#jlgetfield) | jlGetField(obj, sym) returns the property/element sym of obj. |
@@ -818,7 +821,7 @@ Julia WS expressions using the MathLink Julia package. It supports the Eltable c
 | [`pi`](#pi) | pi() returns the constant pi. |
 | [`plenaryPower`](#plenarypower) | plenaryPower(a, n) is recursively defined to be plenaryPower(a, n-1)*plenaryPower(a, n-1) ... |
 | [`pochhammer`](#pochhammer) | pochhammer(a,n) returns the Pochhammer symbol. |
-| [`polygamma`](#polygamma) | polygamma(k, x) is the k-th derivative of digamma(x), (often written psi(k, x) in the lite... |
+| [`polygamma`](#polygamma) | Where: R : NMRealBallCategory polygamma(k, x) is the k-th derivative of digamma(x), (often... |
 | [`polylog`](#polylog) | polylog(n,p,x) is the Nielsen generalized polylogarithm function. |
 | [`polynomial?`](#polynomial) | polynomial?(p,x) checks whether or not p is a polynomial in x. |
 | [`polynomialExpression?`](#polynomialexpression) | polynomialExpression?(p,x) checks whether or not p is a polynomial expression in x. |
@@ -1302,14 +1305,14 @@ acsch(x) returns the hyperbolic arc-cosecant of x.
 
 #### `airyAi` <a id="airyai"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1515)\]
 
-airyAi(x) is the Airy function Ai(x).
+Where: R : NMRealBallCategory airyAi(x) is the Airy function Ai(x).
 
 - **Signature**: `% -> %`
 - **From**: `SpecialFunctionCategory`
 
 #### `airyAiPrime` <a id="airyaiprime"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1521)\]
 
-airyAiPrime(x) is the derivative of the Airy function Ai(x).
+Where: R : NMRealBallCategory airyAiPrime(x) is the derivative of the Airy function Ai(x).
 
 - **Signature**: `% -> %`
 - **From**: `SpecialFunctionCategory`
@@ -1326,14 +1329,14 @@ airyAiZero(n,x) is the n-th zero of the Airy function `Ai(z)` less than x.
 
 #### `airyBi` <a id="airybi"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1518)\]
 
-airyBi(x) is the Airy function Bi(x).
+Where: R : NMRealBallCategory airyBi(x) is the Airy function Bi(x).
 
 - **Signature**: `% -> %`
 - **From**: `SpecialFunctionCategory`
 
 #### `airyBiPrime` <a id="airybiprime"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1522)\]
 
-airyBiPrime(x) is the derivative of the Airy function Bi(x).
+Where: R : NMRealBallCategory airyBiPrime(x) is the derivative of the Airy function Bi(x).
 
 - **Signature**: `% -> %`
 - **From**: `SpecialFunctionCategory`
@@ -1557,14 +1560,14 @@ Where: R : Join(ComparableRepresentation,IntegralDomain) F : Join(FunctionSpace(
 
 #### `besselI` <a id="besseli"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1530)\]
 
-besselI(v, z) is the modified Bessel function of the first kind.
+Where: R : NMRealBallCategory besselI(v, z) is the modified Bessel function of the first kind.
 
 - **Signature**: `(%, %) -> %`
 - **From**: `SpecialFunctionCategory`
 
 #### `besselJ` <a id="besselj"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1526)\]
 
-besselJ(v, z) is the Bessel function of the first kind.
+Where: R : NMRealBallCategory besselJ(v, z) is the Bessel function of the first kind.
 
 - **Signature**: `(%, %) -> %`
 - **From**: `SpecialFunctionCategory`
@@ -1577,14 +1580,14 @@ besselJZero(n,x) returns the n-th zero of the Bessel J n-th function.
 
 #### `besselK` <a id="besselk"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1531)\]
 
-besselK(v, z) is the modified Bessel function of the second kind.
+Where: R : NMRealBallCategory besselK(v, z) is the modified Bessel function of the second kind.
 
 - **Signature**: `(%, %) -> %`
 - **From**: `SpecialFunctionCategory`
 
 #### `besselY` <a id="bessely"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1528)\]
 
-besselY(v, z) is the Bessel function of the second kind.
+Where: R : NMRealBallCategory besselY(v, z) is the Bessel function of the second kind.
 
 - **Signature**: `(%, %) -> %`
 - **From**: `SpecialFunctionCategory`
@@ -2531,7 +2534,7 @@ erf(x,x1) computes the generalized error function.
 
 ##### `erf` : `% -> %`
 
-Where: Options : JLObjDict erf(x) returns the error function of x, 2 / sqrt(%pi) times the integral of exp(-x^2) dx.
+erf(x) returns the error function of x, 2 / sqrt(%pi) times the integral of exp(-x^2) dx.
 
 - **From**: `LiouvillianFunctionCategory`
 
@@ -2543,7 +2546,7 @@ erfc(x) computes the complementary error function.
 
 #### `erfi` <a id="erfi"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1465)\]
 
-Where: Options : JLObjDict erfi(x) denotes -%i*erf(%i*x)
+erfi(x) denotes -%i*erf(%i*x)
 
 - **Signature**: `% -> %`
 - **From**: `LiouvillianFunctionCategory`
@@ -3962,6 +3965,20 @@ jlApply(func, obj1, obj2, obj3, obj4, obj5) applies the function func with obj1,
 
 - **From**: [`JLObjectType`](JLObjectType.md)
 
+#### `jlCopy` <a id="jlcopy"></a>
+
+jlCopy(obj) returns a shallow copy of obj if it supports it the outer structure is copied but the internal structure is not.
+
+- **Signature**: `% -> %`
+- **From**: [`JLObjectType`](JLObjectType.md)
+
+#### `jlDeepCopy` <a id="jldeepcopy"></a>
+
+jlDeepCopy(obj) returns a deep copy of obj if it supports it the outer and the inner structure are copied.
+
+- **Signature**: `% -> %`
+- **From**: [`JLObjectType`](JLObjectType.md)
+
 #### `jlDisplay` <a id="jldisplay"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1045)\]
 
 ##### `jlDisplay` : `WSExpression -> WSExpression`
@@ -3980,9 +3997,9 @@ jlDisplay(v) pretty prints v (à la Julia).
 
 #### `jlDump` <a id="jldump"></a>
 
-jlDump(obj) dumps (shows) the Julia object (internal structure with type).
+jlDump(obj) dumps (shows) the Julia object (internal structure with types).
 
-- **Signature**: `JLObject -> Void`
+- **Signature**: `% -> Void`
 - **From**: [`JLObjectType`](JLObjectType.md)
 
 #### `jlEval` <a id="jleval"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1007)\]
@@ -5180,7 +5197,7 @@ pochhammer(a,n) returns the Pochhammer symbol.
 
 #### `polygamma` <a id="polygamma"></a> &nbsp; \[[source](https://github.com/gvanuxem/jlfricas/blob/master/src/algebra/jwsexpr.spad#L1508)\]
 
-polygamma(k, x) is the k-th derivative of digamma(x), (often written psi(k, x) in the literature).
+Where: R : NMRealBallCategory polygamma(k, x) is the k-th derivative of digamma(x), (often written psi(k, x) in the literature).
 
 - **Signature**: `(%, %) -> %`
 - **From**: `SpecialFunctionCategory`
