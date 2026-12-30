@@ -465,6 +465,58 @@ WSExpression() : Exports == Implementation where
     minimize : (%, %, %) -> %
     ++ minimize(expr, vars, dom) is the WS symbolic minimization function.
     ++ dom restricts the domain of variables, for example, Integers.
+    minimumValue : (%, %) -> %
+    ++ minimumValue(expr, vars) symbolically minimizes expression function expr
+    ++ with respect to vars. expr can contain constraints if it is a WS list
+    ++ of constraints with function to minimize as the first element.
+    ++ Global optimization function otherwise.
+    minimumValue : (%, Symbol) -> %
+    ++ minimumValue(expr, sym) symbolically minimizes expression function expr
+    ++ with respect to sym. expr can contain constraints if it is a WS list
+    ++ of constraints with function to minimize as the first element.
+    ++ Global optimization function otherwise.
+    minimumValue : (%, %, %) -> %
+    ++ minimumValue(expr, vars, dom) is the WS symbolic minimum value function
+    ++ where dom restricts the domain of variables, for example, Integers.
+    ++ See also minimize.
+    maximumValue : (%, %) -> %
+    ++ maximumValue(expr, vars) symbolically maximizes expression function expr
+    ++ with respect to vars. expr can contain constraints if it is a WS list
+    ++ of constraints with function to maximize as the first element.
+    ++ Global optimization function otherwise.
+    maximumValue : (%, Symbol) -> %
+    ++ maximumValue(expr, sym) symbolically maximizes expression function expr
+    ++ with respect to sym. expr can contain constraints if it is a WS list
+    ++ of constraints with function to maximize as the first element.
+    ++ Global optimization function otherwise.
+    maximumValue : (%, %, %) -> %
+    ++ maximumValue(expr, vars, dom) is the WS symbolic maximum value function
+    ++ where dom restricts the domain of variables, for example, Integers.
+    ++ See also maximize.
+    argumentMinimum : (%, %) -> %
+    ++ argumentMinimum(expr, vars) finds the argument of the minimum of
+    ++ expression function expr with respect to vars.
+    ++ See also minimize.
+    argumentMinimum : (%, Symbol) -> %
+    ++ argumentMinimum(expr, sym) finds the argument of the minimum of
+    ++ expression function expr with respect to sym.
+    ++ See also minimize.
+    argumentMinimum : (%, %, %) -> %
+    ++ argumentMinimum(expr, vars, dom) finds the argument of the minimum of
+    ++ expression function expr with respect to vars and vars restricted to the domain dom.
+    ++ See also minimize.
+    argumentMaximum : (%, %) -> %
+    ++ argumentMaximum(expr, vars) finds the argument of the maximum of
+    ++ expression function expr with respect to vars.
+    ++ See also maximize.
+    argumentMaximum : (%, Symbol) -> %
+    ++ argumentMaximum(expr, sym) finds the argument of the maximum of
+    ++ expression function expr with respect to sym.
+    ++ See also maximize.
+    argumentMaximum : (%, %, %) -> %
+    ++ argumentMaximum(expr, vars, dom) finds the argument of the maximum of
+    ++ expression function expr with respect to vars and vars restricted to the domain dom.
+    ++ See also maximize.
     numericMinimize : (%, %) -> %
     ++ numericMinimize(expr, vars) minimizes numerically the expression
     ++ function expr with respect to vars. For example,
@@ -1166,6 +1218,12 @@ WSExpression() : Exports == Implementation where
     ++ coerce(expr) coerces expr to a WSInteger if possible.
     coerce : % -> WSRational
     ++ coerce(expr) coerces expr to a WSRational if possible.
+    coerce : Polynomial(Integer) -> %
+    ++ coerce(p) coerces p to a WSExpression.
+    coerce : Polynomial(Fraction(Integer)) -> %
+    ++ coerce(p) coerces p to a WSExpression.
+    coerce : Polynomial(Float) -> %
+    ++ coerce(p) coerces p to a WSExpression.
     convert : Polynomial(Integer) -> %
     ++ convert(p) converts p to a WSExpression.
     convert : Polynomial(Fraction(Integer)) -> %
@@ -1407,6 +1465,10 @@ WSExpression() : Exports == Implementation where
     x : % * y : Fraction(Integer) == jbinop("*", x, coerce(y)@WSRational)
     x : Fraction(Integer) * y : % == jbinop("*", coerce(x)@WSRational, y)
     x : % / y : % == jbinop("/", x, y)
+    inv(x) == jbinop("/", 1, x)
+    recip(x) ==
+      zero?(x) => "failed"
+      inv(x)
     x : % ^ y : % == jbinop("^", x, y)
     x : % ^ y : Integer == jbinop("^", x, jWSExpression(y))
     x : % ^ y : PositiveInteger == jbinop("^", x, jWSExpression(y::Integer))
@@ -1734,6 +1796,27 @@ WSExpression() : Exports == Implementation where
       jbinfunc("Minimize", expr, jWSExpression(string(sym)))
     minimize(expr, vars : %, dom : %) ==
       jterfunc("Minimize", expr, vars, dom)
+    
+    minimumValue(expr, vars : %) == jbinfunc("MinValue", expr, vars)
+    minimumValue(expr : %, sym : Symbol) ==
+      jbinfunc("MinValue", expr, jWSExpression(string(sym)))
+    minimumValue(expr, vars : %, dom : %) ==
+      jterfunc("MinValue", expr, vars, dom)
+    maximumValue(expr, vars : %) == jbinfunc("MaxValue", expr, vars)
+    maximumValue(expr : %, sym : Symbol) ==
+      jbinfunc("MaxValue", expr, jWSExpression(string(sym)))
+    maximumValue(expr, vars : %, dom : %) ==
+      jterfunc("MaxValue", expr, vars, dom)
+    argumentMinimum(expr :%, dom : %) == jbinfunc("ArgMin", expr, dom)
+    argumentMinimum(expr : %, sym : Symbol) ==
+      jbinfunc("ArgMin", expr, jWSExpression(string(sym)))
+    argumentMinimum(expr, vars : %, dom : %) ==
+      jterfunc("ArgMin", expr, vars, dom)
+    argumentMaximum(expr :%, dom : %) == jbinfunc("ArgMax", expr, dom)
+    argumentMaximum(expr : %, sym : Symbol) ==
+      jbinfunc("ArgMax", expr, jWSExpression(string(sym)))
+    argumentMaximum(expr, vars : %, dom : %) ==
+      jterfunc("ArgMax", expr, vars, dom)
 
     numericMinimize(expr, vars : %) == jbinfunc("NMinimize", expr, vars)
     numericMinimize(expr : %, sym : Symbol) ==
@@ -2158,6 +2241,9 @@ WSExpression() : Exports == Implementation where
       error "Not a rational number"
     coerce(eq : Equation(%)) == jWSEqual(lhs(eq), rhs(eq))
 
+    coerce(p : Polynomial(Integer)) == convert(p)
+    coerce(p : Polynomial(Fraction(Integer))) == convert(p)
+    coerce(p : Polynomial(Float)) == convert(p)
     convert(p: Polynomial(Integer)) ==
       jWSExpression(first(lines formatExpression(p::OutputForm)$Format1D))
     convert(p: Polynomial(Fraction(Integer))) ==
